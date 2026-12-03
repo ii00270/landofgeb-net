@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Land of Geb · refine layer (draft, 3 Dec 2026)
+   Same theme: Anton + Plex Mono, black and white, the neon trio.
+   What changes: smaller type, hairlines instead of heavy borders, small round
+   controls instead of blocks, no offset shadows, tighter spacing.
+   Loaded last on every page, so it wins. Remove the <link> to undo it all.
+   ========================================================================== */
+:root{
+  --rf-r:14px; --rf-r-sm:10px;
+  --rf-hair:1px solid var(--t-line);
+  --rf-glass:color-mix(in srgb,var(--t-surface-strong) 72%,transparent);
+  --rf-soft:0 1px 0 rgba(255,255,255,.5) inset,0 10px 30px rgba(20,18,14,.06);
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --rf-soft:0 1px 0 rgba(255,255,255,.05) inset,0 10px 30px rgba(0,0,0,.4) } }
+:root[data-theme="dark"]{ --rf-soft:0 1px 0 rgba(255,255,255,.05) inset,0 10px 30px rgba(0,0,0,.4) }
+
+/* ── type: smaller, calmer ── */
+.hero h1,.hero h1.fun,
+.intro h1,.rq-hero h1,.bk-hero h1,.shophead h1{font-size:clamp(38px,5.2vw,68px) !important;line-height:.98 !important;letter-spacing:.005em}
+.step-head h2,.groups h2,.cta h2,.scope h2,.stages h2,.sec-top h2,.people h2,.rm-head h2,.os-sec h2.big{font-size:clamp(26px,3.4vw,42px) !important;line-height:1 !important}
+.g-q,.g-res h3,.d-title,.bd-info h3,.rq-done h2{font-size:clamp(22px,2.6vw,32px) !important;line-height:1.02 !important}
+.price-big{font-size:clamp(64px,9vw,120px) !important;line-height:.9 !important}
+.dial-active b{font-size:clamp(44px,6vw,76px) !important}
+.hero .pos{font-size:clamp(14px,1.3vw,16px) !important;font-weight:500 !important}
+.contact h2{font-size:clamp(34px,5.4vw,76px) !important;line-height:.92 !important}
+.seven .n{font-size:30px !important}
+.path .n{font-size:36px !important}
+.rp-n{font-size:24px !important}
+.rp-foot b{font-size:24px !important}
+body{font-size:12.5px}
+
+/* ── rhythm: less air ── */
+.hero{min-height:min(calc(100vh - 57px),640px) !important}
+.hero-copy{gap:16px !important;padding-top:clamp(28px,6vh,64px) !important;padding-bottom:clamp(28px,6vh,64px) !important}
+.step{padding-top:44px !important;padding-bottom:44px !important}
+.step-head{margin-bottom:24px !important}
+.sec-head{padding-top:36px !important}
+.contact{padding-top:52px !important;padding-bottom:44px !important}
+
+/* ── the top bar: slim, frosted ── */
+.bar{padding-top:8px !important;padding-bottom:8px !important;gap:18px !important;background:var(--rf-glass) !important;-webkit-backdrop-filter:blur(14px) saturate(1.2) !important;backdrop-filter:blur(14px) saturate(1.2) !important}
+.mark{font-size:17px !important}
+.mark-glyph{width:17px !important;height:23px !important}
+.clock{font-size:11px !important;line-height:1.3 !important}
+.burger{width:36px !important;height:36px !important;border-radius:50% !important;border-color:var(--t-line-strong) !important;gap:5px !important}
+.burger i{width:15px !important;height:1.5px !important}
+.burger:hover{box-shadow:none !important;border-color:var(--t-ink) !important}
+body.menu-open .burger i:nth-child(1){transform:translateY(6.5px) rotate(45deg) !important}
+body.menu-open .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg) !important}
+.t-theme{transform:scale(.9)}
+
+/* ── controls: small and round, no block shadows ── */
+.btn,.c-btn,.rq-btn,button.btn{border-radius:999px !important;min-height:34px;padding:0 16px !important;font-size:10.5px !important;letter-spacing:.1em !important;gap:10px !important;
+  border-color:var(--t-line-strong);transition:background .25s,color .25s,box-shadow .35s,border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn.solid,.c-btn.solid{border-color:var(--t-ink)}
+.btn:hover,.c-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,45,149,.20) !important}
+.btn.ghost:hover{box-shadow:none !important}
+.arrow{width:10px !important;height:10px !important}
+input,select,textarea{border-radius:var(--rf-r-sm) !important}
+
+/* ── panels: hairline, soft corners, glass ── */
+.guide,.report,.rq-done,.rq-card,.card,.coord,.d-card,.plan,.tier,.dial,.bd-card,.prod,.product,.cart,.shop-card{border-radius:var(--rf-r) !important}
+.guide,.report{border-color:var(--t-line-strong) !important;box-shadow:var(--rf-soft)}
+.guide::before,.report::before{height:2px !important;border-radius:var(--rf-r) var(--rf-r) 0 0}
+.coord{box-shadow:none !important;border-color:var(--t-line-strong) !important;background:var(--rf-glass) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.g-opt{border-radius:var(--rf-r-sm) !important;padding:12px 14px !important}
+.g-body{min-height:300px !important;padding:22px 22px 24px !important}
+.seven{border:0 !important;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr)) !important}
+.seven li{border:var(--rf-hair) !important;border-radius:var(--rf-r) !important;overflow:hidden;background:var(--rf-glass);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.seven li:hover{transform:translateY(-2px);box-shadow:var(--rf-soft)}
+.seven a{padding:16px 16px 18px !important}
+.path{border-top:var(--rf-hair) !important}
+.rp-row,.rp-head,.rp-foot div{padding-left:18px !important;padding-right:18px !important}
+.faq summary{font-size:13px !important;padding:14px 32px 14px 0 !important}
+.fit h3{font-size:clamp(22px,2.4vw,30px) !important}
+
+/* ── the hamburger menu: smaller links ── */
+.menu-links a{font-size:clamp(28px,min(5vw,7.5vh),56px) !important}
+.menu-links a small{font-size:11px !important}
+.c-mail{font-size:clamp(16px,2vw,22px) !important}
+
+/* ── footer: quieter ── */
+footer{padding-top:28px !important;padding-bottom:28px !important;font-size:12px}
+
+/* ── leaderboard (Team page) ── */
+.lb-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.lb-pill{appearance:none;border:1px solid var(--t-line-strong);background:transparent;color:var(--t-muted);font:500 10.5px var(--t-font-mono);letter-spacing:.1em;text-transform:uppercase;padding:0 14px;min-height:30px;border-radius:999px;cursor:pointer;transition:all .25s}
+.lb-pill:hover{color:var(--t-ink);border-color:var(--t-ink)}
+.lb-pill[aria-pressed="true"]{background:var(--t-ink);color:var(--t-bg);border-color:var(--t-ink)}
+.lb{border:var(--rf-hair);border-radius:var(--rf-r);background:var(--rf-glass);box-shadow:var(--rf-soft);padding:2px 14px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lb-row{display:grid;grid-template-columns:34px minmax(0,1.3fr) 82px minmax(0,1.2fr) 90px;gap:12px;align-items:center;padding:11px 6px;border-top:var(--rf-hair);font-size:12.5px;min-height:44px}
+.lb-row:first-child{border-top:0}
+.lb-row[hidden]{display:none}
+.lb-head{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-muted);min-height:36px}
+.lb-row:not(.lb-head):hover{background:linear-gradient(90deg,rgba(255,234,0,.09),rgba(255,122,26,.06) 50%,rgba(255,45,149,.06));border-radius:10px}
+.lb-rk{color:var(--t-muted)}
+.lb-nm{font-weight:600;color:var(--t-ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.lb-nm small{font-weight:400;color:var(--t-muted);font-size:11.5px}
+.lb-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t-muted);border:1px solid var(--t-line-strong);border-radius:999px;padding:1px 9px;justify-self:start}
+.lb-tag.ex{border-style:dashed}
+.lb-w{display:flex;gap:10px;align-items:center;min-width:0;color:var(--t-text)}
+.lb-w a,.lb-w button{font:inherit;font-size:11.5px;color:var(--t-ink);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--t-line-strong)}
+.lb-w a:hover,.lb-w button:hover{border-color:var(--t-ink)}
+.lb-fg{text-align:right;font-family:var(--t-font-display);font-size:18px;color:var(--t-ink)}
+.lb-note{margin-top:12px;font-size:11.5px;color:var(--t-muted);display:flex;gap:8px;align-items:center}
+.lb-note i{width:7px;height:7px;border-radius:50%;background:var(--t-faint);flex:none}
+@media (max-width:860px){
+  .lb-row{grid-template-columns:26px minmax(0,1fr) auto;row-gap:6px}
+  .lb-head{display:none}
+  .lb-tag{grid-column:2;grid-row:2}
+  .lb-w{grid-column:2 / 4;grid-row:3}
+  .lb-fg{grid-column:3;grid-row:1}
+}
+
+/* ── second pass ── */
+footer .co{border:var(--rf-hair) !important;border-radius:var(--rf-r);padding:16px 18px !important;box-shadow:none !important}
+.rq-hero,.intro,.shophead,.bk-hero{border-bottom:var(--rf-hair) !important}
+.pv .lb-note{font-size:11.5px;margin-top:12px}
+.pv .lb-pill{margin:0}
+
+/* ── third pass: shop, chips, form fields ── */
+.card:hover{box-shadow:var(--rf-soft) !important;transform:translateY(-2px) !important}
+.cartbtn{border-radius:999px !important;box-shadow:0 10px 26px rgba(0,0,0,.25) !important;padding:10px 16px !important;border-color:transparent !important}
+.chip,.size,.swatch,.opt,.tagbtn,.toc a,.toc button,.rq-pills a{border-radius:999px !important}
+.size{min-width:34px !important;padding:4px 10px !important;border-color:var(--t-line-strong) !important;font-size:11px !important}
+.chip{padding:6px 14px !important;font-size:11px !important}
+.rq-wrap input,.rq-wrap select,.rq-wrap textarea,.rq-field input,.rq-field select,.rq-field textarea{border-color:var(--t-line-strong) !important}
+.os-toc a,.os-nav a,.jump a,.pills a,.tags span,.tag,.chips span{border-radius:999px !important}
+.dark .btn.ghost{border-color:var(--t-band-line) !important}
+.os-tabs a{border-radius:999px !important;padding:6px 14px !important;font-size:10.5px !important}
+
+/* the three "ways we help" cards: neon label in Anton, a little more room for the sentence */
+.seven.ways{grid-template-columns:repeat(auto-fit,minmax(260px,1fr)) !important}
+.seven.ways .n{font-size:26px !important;text-transform:uppercase;letter-spacing:.02em}
+.seven.ways b{font-size:14px}
+
+/* the new three-part headline reads as one sentence, not five stacked lines */
+.hero h1.fun{font-size:clamp(32px,4.3vw,58px) !important;line-height:1.02 !important}
+.hero h1.fun span{display:inline !important}
+.hero h1.fun span::after{content:' '}
