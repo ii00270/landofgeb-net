@@ -17,6 +17,7 @@ window.gebTime = (d = new Date()) => {
     ['index.html', 'Home'],
     ['services.html', 'Services'],
     ['about.html', 'About'],
+    ['why-crypto.html', 'Why crypto'],
     ['team.html', 'Team'],
     ['https://www.bixxville.xyz', 'Bixxville'],
     ['shop.html', 'Shop'],

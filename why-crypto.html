@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land of Geb — Why crypto</title>
+<meta name="description" content="Why Land of Geb uses digital money: a walk through the history, the numbers, both sides of the argument, and how we use it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>(function(){try{var t=localStorage.getItem('bx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{
+  --ink:var(--t-ink);
+  --body:var(--t-text);
+  --soft:var(--t-muted);
+  --faint:var(--t-faint);
+  --bg:var(--t-bg);
+  --card:var(--t-surface);
+  --line:var(--t-line);
+  --yellow:var(--t-yellow);
+  --orange:var(--t-orange);
+  --pink:var(--t-pink);
+  --neon:var(--t-neon);
+  --mono:var(--t-font-mono);
+  --display:var(--t-font-display);
+  --gutter:var(--t-gutter);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--body);font-family:var(--mono);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink);color:var(--t-on-neon)}
+.idx{font-size:12px;letter-spacing:.08em;color:var(--soft)}
+.neon-text{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:14px 20px;border:1px solid var(--ink);font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,background .25s,color .25s;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{box-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--yellow)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.arrow{width:12px;height:12px;flex:none}
+
+/* ── top bar (same as the home page) ── */
+.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:28px;
+  padding:14px var(--gutter);background:var(--t-bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);background:var(--neon)}
+.mark{font-family:var(--display);font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink)}
+.mark-glyph{width:21px;height:28px;background:currentColor;display:inline-block;flex:none;-webkit-mask:url(img/land-of-geb-mark.svg) center/contain no-repeat;mask:url(img/land-of-geb-mark.svg) center/contain no-repeat}
+.nav{display:flex;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.clock{font-size:12px;line-height:1.4;color:var(--soft);text-align:right;white-space:nowrap}
+.clock b{color:var(--ink);font-weight:500}
+
+footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:var(--gutter);border-top:1px solid var(--line);background:var(--t-surface-strong)}
+.co{font-size:12.5px;line-height:1.75;border:1px solid var(--ink);padding:12px 14px;overflow-wrap:anywhere;color:var(--ink)}
+.co b{font-weight:600}
+.f-col h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:12px;color:var(--ink)}
+.f-col a{display:block;color:var(--body);margin-bottom:6px}
+.f-col a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
+.fine{grid-column:1 / -1;font-size:12px;color:var(--soft);max-width:780px}
+.base{display:flex;justify-content:space-between;gap:16px;padding:14px var(--gutter);border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:var(--t-surface-strong)}
+
+
+.rq-hero{padding:48px var(--gutter) 28px;border-bottom:1px solid var(--ink)}
+.rq-hero .idx{margin-bottom:14px}
+.rq-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(52px,8vw,124px);line-height:.88;text-transform:uppercase;color:var(--ink)}
+.rq-hero .d-lead{margin-top:14px;max-width:640px;font-size:16px}
+.rq-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--gutter);padding:32px var(--gutter) 56px;align-items:start}
+.rq-form{display:grid;gap:18px;max-width:700px}
+.rq-g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rq-f > label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.rq-f > label small{letter-spacing:.04em;text-transform:none;font-size:12px}
+.rq-f input[type=text],.rq-f input[type=email],.rq-f input[type=tel],.rq-f select,.rq-f textarea{width:100%;font-family:var(--mono);font-size:15px;color:var(--ink);background:var(--bg);
+  border:1px solid var(--t-line-strong);border-radius:0;padding:12px;appearance:none;-webkit-appearance:none}
+.rq-f select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.rq-f textarea{min-height:140px;resize:vertical;line-height:1.55}
+.rq-f input:focus,.rq-f select:focus,.rq-f textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:var(--ink)}
+.rq-chk{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.6;color:var(--ink);cursor:pointer}
+.rq-chk input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--t-pink)}
+.rq-chk a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.rq-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.rq-msg{font-size:14px;color:var(--ink);min-height:1.5em}
+.rq-msg.err{border-left:3px solid var(--pink);padding-left:12px}
+.rq-form .btn{justify-self:start}
+.rq-form .btn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.rq-side{border:1px solid var(--line);background:var(--card);padding:22px}
+.rq-side h2{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.rq-side ol{list-style:none;counter-reset:s;border-top:1px solid var(--ink)}
+.rq-side li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.rq-side li::before{content:counter(s,decimal-leading-zero);font-weight:600}
+.rq-side p{font-size:13px;color:var(--soft);margin-top:14px}
+.rq-side p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.rq-done{border:1px solid var(--ink);background:var(--card);padding:28px;max-width:700px}
+.rq-done h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,4vw,56px);line-height:.95;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+.rq-done p{font-size:15px;color:var(--ink);max-width:520px}
+.rq-done p + p{margin-top:10px;color:var(--soft);font-size:13.5px}
+.rq-nojs{display:none;padding:24px var(--gutter);font-size:15px;color:var(--ink)}
+.no-js .rq-nojs{display:block}
+.no-js .rq-form{display:none}
+.pv{padding:40px var(--gutter) 56px;max-width:calc(780px + 2 * var(--gutter))}
+.pv h2{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:30px 0 10px}
+.pv p,.pv li{font-size:15px;color:var(--ink);margin-bottom:10px}
+.pv ul{list-style:none;border-top:1px solid var(--line);margin-bottom:10px}
+.pv li{padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.pv a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.pv .stamp{font-size:12px;color:var(--soft);margin-top:30px}
+@media (max-width:960px){
+  .bar{grid-template-columns:1fr auto;gap:14px}
+  .nav,.clock{display:none}
+  .rq-wrap{grid-template-columns:1fr}
+  .rq-g2{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .base{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+<link rel="stylesheet" href="refine.css">
+<style>
+.wc{padding:44px var(--gutter);border-top:1px solid var(--t-line);max-width:1180px;margin:0 auto}
+.wc-head{max-width:760px;margin-bottom:22px}
+.wc h2{font-family:var(--t-font-display);font-weight:400;font-size:clamp(26px,3.4vw,42px);line-height:1;text-transform:uppercase;margin:8px 0 12px}
+.wc p{font-size:13px;color:var(--t-text);max-width:640px}
+.wc-draft{display:flex;gap:8px;align-items:center;font-size:11.5px !important;color:var(--t-muted) !important;margin-top:12px}
+.wc-draft i{width:7px;height:7px;border-radius:50%;background:var(--t-orange);flex:none}
+.glass-ish{border:1px solid var(--t-line);border-radius:14px;background:color-mix(in srgb,var(--t-surface-strong) 72%,transparent);box-shadow:0 10px 30px rgba(20,18,14,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.era{display:flex;height:6px;border-radius:99px;overflow:hidden;margin:6px 0 12px;gap:2px}
+.era i{flex:var(--w);background:var(--t-line-strong);transition:background .4s}
+.era i.on{background:var(--t-neon)}
+.rail{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:none;appearance:none;border:1px solid var(--t-line-strong);background:transparent;color:var(--t-muted);font:500 11px var(--t-font-mono);letter-spacing:.04em;padding:0 12px;min-height:32px;border-radius:999px;cursor:pointer;transition:all .25s}
+.rail button:hover{color:var(--t-ink);border-color:var(--t-ink)}
+.rail button[aria-selected="true"]{background:var(--t-ink);color:var(--t-bg);border-color:var(--t-ink)}
+.stop{padding:26px 28px;min-height:230px;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.stop .yr{font-family:var(--t-font-display);font-size:clamp(44px,6.4vw,84px);line-height:.9;background:var(--t-neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stop .yr.long{font-size:clamp(30px,4.2vw,54px);line-height:1}
+.stop .era-n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-muted);margin-top:8px}
+.stop h3{font-family:var(--t-font-display);font-weight:400;font-size:clamp(22px,2.6vw,32px);text-transform:uppercase;line-height:1.02;margin-bottom:10px}
+.stop p{font-size:13px;max-width:560px;margin-bottom:8px}
+.stop .why{color:var(--t-muted)}
+.stop .why b{color:var(--t-ink);font-weight:500}
+.stop .srcl{font-size:11.5px;margin-top:10px;color:var(--t-muted)}
+.stop .srcl a{color:var(--t-ink);text-decoration:underline;text-decoration-color:var(--t-pink);text-underline-offset:3px}
+.stop.fade{animation:wcin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes wcin{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+@media (max-width:760px){.stop{grid-template-columns:1fr;gap:10px;padding:20px}}
+.calc{border:1px solid var(--t-line);border-radius:14px;padding:22px;background:color-mix(in srgb,var(--t-surface-strong) 72%,transparent);max-width:760px}
+.calc-in{display:grid;gap:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--t-muted)}
+.calc-in b{font-family:var(--t-font-display);font-weight:400;font-size:34px;color:var(--t-ink);letter-spacing:0}
+.calc input[type=range]{width:100%;accent-color:var(--t-pink)}
+.calc-rates{display:flex;gap:10px 22px;flex-wrap:wrap;margin:16px 0;font-size:12px;color:var(--t-muted)}
+.calc-rates input{width:70px;border:1px solid var(--t-line-strong);background:transparent;color:var(--t-ink);font:inherit;padding:5px 8px;border-radius:8px;margin:0 4px}
+.bars{display:grid;gap:10px;margin:8px 0 14px}
+.bar-row{display:grid;grid-template-columns:140px 1fr 70px;gap:12px;align-items:center;font-size:12px}
+.bar-t{height:10px;border-radius:99px;background:var(--t-line);overflow:hidden}
+.bar-t i{display:block;height:100%;width:0;border-radius:99px;background:var(--t-ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar-t i.g{background:var(--t-neon)}
+.bar-t i.m{background:var(--t-muted)}
+.bar-row b{text-align:right;font-family:var(--t-font-display);font-weight:400;font-size:20px}
+.calc-out{font-size:13px;color:var(--t-ink) !important;margin:6px 0 0}
+.fine-note{font-size:11.5px !important;color:var(--t-muted) !important;margin-top:14px;max-width:720px}
+@media (max-width:560px){.bar-row{grid-template-columns:96px 1fr 58px}}
+.top10{list-style:none;counter-reset:t;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;max-width:900px}
+.top10 li{counter-increment:t;border:1px solid var(--t-line-strong);border-radius:999px;padding:3px 12px;font-size:11.5px}
+.top10 li::before{content:counter(t) " ";color:var(--t-muted);margin-right:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px}
+.tile{border:1px solid var(--t-line);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--t-surface-strong) 72%,transparent)}
+.tile b{display:block;font-family:var(--t-font-display);font-weight:400;font-size:44px;line-height:1;background:var(--t-neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile span{display:block;font-weight:600;margin-top:6px}
+.tile small{display:block;color:var(--t-muted);font-size:11.5px;margin-top:2px;line-height:1.45}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.case ul{list-style:none;display:grid;gap:10px;max-width:760px}
+.case li{border:1px solid var(--t-line);border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.6;background:color-mix(in srgb,var(--t-surface-strong) 72%,transparent)}
+.case li b{color:var(--t-ink);font-weight:600}
+.case[hidden]{display:none}
+.us{list-style:none;counter-reset:u;display:grid;gap:10px;max-width:760px}
+.us li{counter-increment:u;display:grid;grid-template-columns:34px 1fr;gap:6px 14px;border:1px solid var(--t-line);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--t-surface-strong) 72%,transparent)}
+.us li::before{content:counter(u);font-family:var(--t-font-display);font-size:24px;grid-row:1 / 3;line-height:1}
+.us li b{color:var(--t-ink);font-weight:600}
+.us li span{font-size:13px;color:var(--t-text)}
+.us a,.wc a:not(.btn){text-decoration:underline;text-decoration-color:var(--t-pink);text-underline-offset:3px}
+.not{margin-top:16px;border:1px dashed var(--t-line-strong);border-radius:12px;padding:14px 16px;font-size:12.5px;max-width:760px}
+.src{display:grid;gap:0;border:1px solid var(--t-line);border-radius:14px;overflow:hidden;max-width:980px}
+.src-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 150px;gap:14px;padding:12px 16px;border-top:1px solid var(--t-line);font-size:12px;align-items:start}
+.src-row:first-child{border-top:0}
+.src-row.h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-muted)}
+.src-row a{color:var(--t-ink);text-decoration:underline;text-decoration-color:var(--t-pink);text-underline-offset:3px}
+.st{font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--t-line-strong);border-radius:999px;padding:2px 10px;justify-self:start;white-space:nowrap}
+.st.ok{border-color:var(--t-green);color:var(--t-green)}
+.st.cov{border-color:var(--t-orange)}
+.st.todo{border-style:dashed;color:var(--t-muted)}
+.st.ref{border-color:var(--t-green);border-style:dashed;color:var(--t-green)}
+.st.blk{border-color:var(--t-pink)}
+.st.no{color:var(--t-muted);text-decoration:line-through}
+@media (max-width:760px){.src-row{grid-template-columns:1fr;gap:6px}}
+@media (prefers-reduced-motion:reduce){.stop.fade{animation:none}.bar-t i{transition:none}}
+</style>
+
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js', 'js');</script>
+
+<header class="bar" id="bar">
+  <a class="mark" href="index.html" aria-label="Land of Geb — home"><span class="mark-glyph"></span>LAND OF GEB_</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="https://www.bixxville.xyz" target="_blank" rel="noopener">Bixxville</a>
+  </nav>
+  <div class="clock">CHRISTIANSTED<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
+  <a class="btn solid shop-link" href="shop.html">Shop <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+</header>
+
+<main>
+  <section class="rq-hero">
+    <div class="idx">Why crypto</div>
+    <h1>Money moves on<br>whatever tools exist</h1>
+    <p class="d-lead">We use digital money because our team is spread across the world and getting paid matters. Here is the history, the numbers, both sides, and how we use it.</p>
+    <p class="wc-draft"><i></i>Every fact links to its source. The Sources panel at the end shows how each one was checked.</p>
+    <div class="hero-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <a class="btn solid" href="#history">Walk through the history <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1v10M1 6l5 5 5-5"/></svg></a>
+      <a class="btn ghost" href="about.html#record">See our own record <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 1 · history -->
+  <section class="wc" id="history">
+    <div class="wc-head"><div class="idx">01 — The walk</div><h2>Over twenty-six centuries,<br><span class="neon-text">eleven stops.</span></h2>
+      <p>Pick a stop, press play, or use the arrow keys. Each stop is one change in how value moves.</p></div>
+    <div class="era" id="era" aria-hidden="true"></div>
+    <div class="rail" id="rail" role="tablist" aria-label="Years"></div>
+    <div class="stop glass-ish" id="stop" aria-live="polite"></div>
+    <div class="ctl"><button class="btn ghost" id="prev" type="button">&larr; Back</button><button class="btn solid" id="play" type="button">Play the walk</button><button class="btn ghost" id="next" type="button">Next &rarr;</button></div>
+  </section>
+
+  <!-- 2 · cost -->
+  <section class="wc" id="cost">
+    <div class="wc-head"><div class="idx">02 — The cost of sending</div><h2>What does it cost<br><span class="neon-text">to send money home?</span></h2>
+      <p>The World Bank tracks what it costs to send $200 across borders. The United Nations goal is under 3 percent by 2030, with no route above 5 percent. Move the slider to see what the gap means in dollars.</p></div>
+    <div class="calc">
+      <label class="calc-in">Amount sent <b id="amtv">$200</b><input id="amt" type="range" min="50" max="2000" step="50" value="200" aria-label="Amount sent in dollars"></label>
+      <div class="calc-rates">
+        <label>Global average, Q3 2025 <input id="r1" type="number" min="0" max="30" step="0.01" value="6.36"> %</label>
+        <label>Digital remittances, Q3 2025 <input id="r3" type="number" min="0" max="30" step="0.01" value="4.59"> %</label>
+        <label>UN 2030 goal <input id="r2" type="number" min="0" max="30" step="0.01" value="3"> %</label>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Global average</span><div class="bar-t"><i id="b1"></i></div><b id="c1">$12.72</b></div>
+        <div class="bar-row"><span>Digital remittances</span><div class="bar-t"><i id="b3" class="m"></i></div><b id="c3">$9.18</b></div>
+        <div class="bar-row"><span>UN 2030 goal</span><div class="bar-t"><i id="b2" class="g"></i></div><b id="c2">$6.00</b></div>
+      </div>
+      <p class="calc-out" id="cout"></p>
+      <p class="fine-note">Figures: the UN's progress page, reporting World Bank Remittance Prices Worldwide data for Q3 2025: 6.36 percent global average, 4.59 percent for digital remittances. Some industry reports say stablecoin transfers cost far less. Research sources disagree, so we do not quote a number for them. Your real cost depends on the route. You can change any rate.</p>
+    </div>
+  </section>
+
+  <!-- 3 · where -->
+  <section class="wc" id="where">
+    <div class="wc-head"><div class="idx">03 — Where it is happening</div><h2>Not a niche.<br><span class="neon-text">Not everywhere either.</span></h2>
+      <p>Chainalysis ranks 151 countries by how much digital money people and businesses use. Its 2025 report found emerging markets at the front.</p></div>
+    <div class="tiles">
+      <div class="tile"><b>1st</b><span>India</span><small>Top of the 2025 ranking of 151 countries</small></div>
+      <div class="tile"><b>2nd</b><span>United States</span><small>Fourth in the 2024 ranking</small></div>
+      <div class="tile"><b>+69%</b><span>Asia-Pacific</span><small>Crypto value received: $1.4 trillion to $2.36 trillion, in the 12 months to June 2025</small></div>
+    </div>
+    <ol class="top10" aria-label="Top ten, in order"><li>India</li><li>United States</li><li>Pakistan</li><li>Vietnam</li><li>Brazil</li><li>Nigeria</li><li>Indonesia</li><li>Ukraine</li><li>Philippines</li><li>Russia</li></ol>
+    <p class="fine-note">Chainalysis credits the Asia-Pacific growth mainly to India, Vietnam and Pakistan. It names remittances, access to dollars through stablecoins and mobile-first finance as drivers of emerging-market adoption in general. Its 2025 index dropped the retail DeFi measure and added an institutional one, so compare it with earlier years carefully. Figures are total transaction volume, not people.</p>
+  </section>
+
+  <!-- 4 · both sides -->
+  <section class="wc" id="sides">
+    <div class="wc-head"><div class="idx">04 — Both sides</div><h2>What supporters say.<br><span class="neon-text">What critics say.</span></h2></div>
+    <div class="tabs" role="tablist" aria-label="Case for and against">
+      <button class="lb-pill" type="button" role="tab" data-t="for" aria-pressed="true">The case for</button>
+      <button class="lb-pill" type="button" role="tab" data-t="against" aria-pressed="false">The case against</button>
+    </div>
+    <div class="case" id="case-for">
+      <ul>
+        <li><b>Digital is cheaper.</b> In Q3 2025, digital remittances averaged 4.59 percent against 7.3 percent for non-digital ones, in World Bank data reported by the United Nations. Crypto and stablecoins are one kind of digital route. Some industry reports claim bigger savings, but research sources disagree, so we do not quote a number for them.</li>
+        <li><b>A way in where banks are thin.</b> Chainalysis links adoption in emerging markets to remittances, access to dollars and mobile-first finance.</li>
+        <li><b>Rules are arriving.</b> The United States signed the GENIUS Act on 18 July 2025 (Public Law 119-27), a federal framework for payment stablecoins. It takes effect on the earlier of 18 months after enactment, which is 18 January 2027, or 120 days after final rules.</li>
+      </ul>
+    </div>
+    <div class="case" id="case-against" hidden>
+      <ul>
+        <li><b>The central banks' bank is cautious.</b> The Bank for International Settlements said in June 2026 that today's stablecoin designs fall short on key properties of money and have structural flaws. It names five: a common unit of account, singleness, elasticity of liquidity, interoperability and financial integrity.</li>
+        <li><b>Dollarization.</b> The same report warns of "stablecoin dollarisation" in emerging economies, where strong demand for foreign stablecoins could reshape capital flows, move exchange rates and challenge a country's control of its own money.</li>
+        <li><b>The alternative on the table.</b> The BIS proposes a "unified ledger" that could bring together tokenised central bank reserves, tokenised commercial bank money and other supervised private money, with safeguards in place.</li>
+      </ul>
+    </div>
+    <p class="fine-note">We show both because the honest picture has both. The shift is real and still early, and the rules are still being written.</p>
+  </section>
+
+  <!-- 5 · us -->
+  <section class="wc" id="us">
+    <div class="wc-head"><div class="idx">05 — How we use it</div><h2>Why Land of Geb<br><span class="neon-text">works this way.</span></h2></div>
+    <ol class="us">
+      <li><b>Our people are everywhere.</b><span>A skilled team spread across the world needs one way to be paid that does not depend on where anyone lives or banks.</span></li>
+      <li><b>Money waits for the work.</b><span>The client funds the job. The money is held, not paid out. It is released only after someone other than the worker has checked the work and the client approves.</span></li>
+      <li><b>You can check it.</b><span>We ran a real job, start to finish, on the Hedera main network on 30 and 31 October 2026. It used real money, $1, and every step is a public record. <a href="about.html#record">See the record.</a></span></li>
+    </ol>
+    <p class="fine-note"><b>Not proven yet:</b> jobs with more than one line of work, refunds, and an outside audit of the contract. We will say so when that changes.</p>
+    <div class="not"><b>What we do not do.</b> We do not give investment or financial advice, we do not trade, and we do not tell anyone what to buy or what a price will do. This page explains how we get paid and why. It is information, not advice.</div>
+  </section>
+
+  <!-- 6 · sources -->
+  <section class="wc" id="sources">
+    <div class="wc-head"><div class="idx">06 — Sources</div><h2>Where this<br><span class="neon-text">comes from.</span></h2>
+      <p>Status shows how each source was checked: read at the original, or on a reference page.</p></div>
+    <div class="src" id="src"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="co">
+    <b>Land of Geb, LLC</b><br>
+    Registered in Pennsylvania.<br>
+    Operating in Christiansted, St. Croix, U.S. Virgin Islands.<br>
+    Local time: <span id="sysdate">—</span>
+  </div>
+  <div class="f-col">
+    <h4>Land of Geb</h4>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="team.html">Team</a>
+    <a href="os.html">About the OS</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="shop.html">Shop</a>
+  </div>
+  <div class="f-col">
+    <h4>Contact &amp; network</h4>
+    <a href="mailto:bixxville@proton.me">bixxville@proton.me</a>
+    <a href="https://www.bixxville.xyz" target="_blank" rel="noopener">bixxville.xyz</a>
+  </div>
+  <p class="fine">Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.</p>
+</footer>
+<div class="base">
+  <span>Land of Geb, LLC · Christiansted, St. Croix · U.S. Virgin Islands</span>
+  <span>© <span id="yr"></span> Land of Geb, LLC</span>
+</div>
+
+
+<script src="site.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const tick = () => { const t = gebTime(); $('clock').textContent = `${t.date}, ${t.time}`; $('sysdate').textContent = t.full; $('yr').textContent = t.year; };
+  tick(); setInterval(tick, 15000);
+})();
+</script>
+
+<script>
+(() => {
+  // ── data ─────────────────────────────────────────────────────────────
+  // st: ok = read at the original or an official source; ref = checked on a reference page (Wikipedia); cov = news coverage only; blk = site blocked our reader; todo = source still to add; no = not used
+  const ERAS = [['Before banks', 3], ['Coins and paper', 2], ['The modern system', 3], ['Digital money', 3]];
+  const STOPS = [
+    { y:'7th century BCE', era:0, t:'The first coins', p:'In Lydia, in what is now Turkey, rulers begin striking coins of electrum, a natural gold and silver alloy, with a stamp. Value no longer has to be weighed and argued over at every sale.', why:'A stamp from an authority makes a lump of metal something strangers will accept.', src:'Reference: Wikipedia, Lydia and Coin', href:'https://en.wikipedia.org/wiki/Coin', st:'ref' },
+    { y:'11th century', era:1, t:'Paper money', p:'In Sichuan, China, merchants begin issuing paper notes, called jiaozi, to replace heavy iron coins. The Song government takes over the notes in 1023 and issues its first standard series in 1024.', why:'Money can be a promise that people trust, not only a metal.', src:'Reference: Wikipedia, Jiaozi (currency)', href:'https://en.wikipedia.org/wiki/Jiaozi_(currency)', st:'ref' },
+    { y:'1944', era:2, t:'Bretton Woods', p:'Delegates from 44 nations meet in July 1944. The US dollar is fixed to gold at $35 an ounce, and other currencies are fixed to the dollar.', why:'One currency becomes the anchor for trade between countries, and it still is.', src:'Federal Reserve History, Bretton Woods', href:'https://www.federalreservehistory.org/essays/bretton-woods-created', st:'ok' },
+    { y:'1971', era:2, t:'The dollar leaves gold', p:'On the evening of 15 August 1971, President Nixon announces an end to exchanging dollars for gold. Money is now backed by law and trust, not metal.', why:'Modern money is a system of trust. The question becomes who runs the system.', src:'Federal Reserve History, Gold convertibility ends', href:'https://www.federalreservehistory.org/essays/gold-convertibility-ends', st:'ok' },
+    { y:'1973', era:2, t:'SWIFT', p:'Banks found SWIFT in Brussels on 3 May 1973. Its first message is sent on 9 May 1977. It becomes the main messaging network through which international payments are started.', why:'Sending money across borders has meant messages and steps between many banks.', src:'Reference: Wikipedia, SWIFT', href:'https://en.wikipedia.org/wiki/SWIFT', st:'ref' },
+    { y:'2008 to 2009', era:3, t:'Bitcoin', p:'On 31 October 2008 a paper describing a way to move value between people, with no bank in the middle, is shared on a cryptography mailing list. The network starts on 3 January 2009.', why:'For the first time, value can move peer to peer on a public record, anywhere there is internet.', src:'Satoshi Nakamoto Institute (the 31 Oct 2008 email); Wikipedia, Bitcoin', href:'https://satoshi.nakamotoinstitute.org/emails/cryptography/1/', st:'ok' },
+    { y:'2015', era:3, t:'Ethereum', p:'Ethereum goes live on 30 July 2015. It is a public network built for smart contracts: rules that run on the public record by themselves.', why:'Payment can follow a rule. Money can be held and released only when a condition is met.', src:'ethereum.org, History; Wikipedia, Ethereum', href:'https://ethereum.org/en/history/', st:'ref' },
+    { y:'2019', era:3, t:'Hedera opens', p:'Hedera opens its mainnet to everyone on 16 September 2019, with a cryptocurrency service, smart contracts and a file service. It is the network Land of Geb uses.', why:'A fast public ledger that suits business payments and a small team.', src:'Hedera, Open Access announcement, 16 Sep 2019', href:'https://hedera.com/blog/decentralized-applications-go-live-on-hedera-hashgraph-as-mainnet-opens-to-public', st:'ok' },
+    { y:'2025', era:3, t:'The GENIUS Act', p:'On 18 July 2025 the United States signs the first federal law for payment stablecoins (Public Law 119-27). It takes effect on the earlier of 18 months after enactment, 18 January 2027, or 120 days after final rules.', why:'Dollar-backed digital money gets rules, which a business can plan around.', src:'Enacted text, govinfo.gov, Public Law 119-27', href:'https://www.govinfo.gov/app/details/PLAW-119publ27', st:'ok' },
+    { y:'June 2026', era:3, t:'The central banks respond', p:'The Bank for International Settlements says today\'s stablecoin designs fall short on key properties of money and warns of dollarisation in emerging economies. It proposes a "unified ledger" of regulated digital money instead.', why:'The shift is real, and the people who run the old system have a plan of their own.', src:'BIS press release, 23 June 2026', href:'https://www.bis.org/press/p260623.htm', st:'ok' },
+    { y:'Oct 2026', era:3, t:'Our own job on the record', p:'Land of Geb runs one real job, start to finish, on the Hedera main network: funded, delivered, checked by an auditor, approved, paid. The test used $1 and every step is public.', why:'We do not ask you to take our word for it.', src:'Our record', href:'about.html#record', st:'ok' },
+  ];
+  const SRC = [
+    ['BIS, press release 23 Jun 2026 and Annual Economic Report chapter', 'Both sides: stablecoin criticism, five properties, dollarisation, unified ledger. (The press release says the full report follows on 28 June.)', 'https://www.bis.org/press/p260623.htm', 'ok'],
+    ['United Nations, Goal 10 progress (reports World Bank data)', 'Target 10.c wording; Q3 2025 cost to send $200: 6.36 percent global, 4.59 percent digital', 'https://sdgs.un.org/goals/goal10', 'ok'],
+    ['World Bank blog, Cutting the cost of sending money home (1 Jul 2026)', 'Around 6 percent today; digital about 4 percent, cash about 7 percent', 'https://blogs.worldbank.org/en/psd/cutting-the-cost-of-sending-money-home--fast-payment-systems--di', 'ok'],
+        ['Chainalysis, 2025 Global Crypto Adoption Index (Sep 2025)', 'India 1st, US 2nd, top ten in order, Asia-Pacific +69 percent, methodology change', 'https://www.chainalysis.com/blog/2025-global-crypto-adoption-index/', 'ok'],
+    ['Chainalysis, 2024 Global Crypto Adoption Index (Sep 2024)', 'US ranked 4th in 2024', 'https://www.chainalysis.com/blog/2024-global-crypto-adoption-index/', 'ok'],
+    ['GENIUS Act, enacted text (govinfo.gov, Public Law 119-27)', 'Signed 18 July 2025; effective-date rule (Section 20)', 'https://www.govinfo.gov/app/details/PLAW-119publ27', 'ok'],
+            ['Hedera, Open Access announcement (16 Sep 2019)', 'Date the public network opened, with smart contracts', 'https://hedera.com/blog/decentralized-applications-go-live-on-hedera-hashgraph-as-mainnet-opens-to-public', 'ok'],
+    ['Federal Reserve History: Bretton Woods; Gold convertibility ends', 'Stops for 1944 and 1971', 'https://www.federalreservehistory.org/essays/gold-convertibility-ends', 'ok'],
+    ['Satoshi Nakamoto Institute, the 31 Oct 2008 email', 'Bitcoin paper date', 'https://satoshi.nakamotoinstitute.org/emails/cryptography/1/', 'ok'],
+    ['Wikipedia: Coin, Lydia, Jiaozi, SWIFT, Bitcoin, Ethereum; ethereum.org History', 'First coins, Song paper money, SWIFT dates, Bitcoin start, Ethereum launch (reference pages, not primary)', 'https://en.wikipedia.org/wiki/SWIFT', 'ref'],
+        ['Land of Geb record, Hedera main network, 30 to 31 Oct 2026', 'Our own job', 'about.html#record', 'ok'],
+  ];
+  const LBL = { ok:'Checked', ref:'Checked, reference page', cov:'Seen in coverage', blk:'Could not read', todo:'To cite', no:'Not used' };
+
+  // ── the walk ─────────────────────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+  const era = $('era'), rail = $('rail'), stop = $('stop');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  era.innerHTML = ERAS.map(e => `<i style="--w:${e[1]}" title="${esc(e[0])}"></i>`).join('');
+  rail.innerHTML = STOPS.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="false">${esc(s.y)}</button>`).join('');
+  let cur = 0, timer = null;
+  const show = (i, scroll) => {
+    cur = (i + STOPS.length) % STOPS.length;
+    const s = STOPS[cur];
+    rail.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === cur)));
+    era.querySelectorAll('i').forEach((e, k) => e.classList.toggle('on', k <= s.era));
+    const link = s.href ? `<a href="${esc(s.href)}"${s.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(s.src)}</a>` : esc(s.src);
+    stop.innerHTML = `<div><div class="yr${s.y.length > 9 ? ' long' : ''}">${esc(s.y)}</div><div class="era-n">${esc(ERAS[s.era][0])} · ${cur + 1} of ${STOPS.length}</div></div>
+      <div><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><p class="why"><b>Why it matters:</b> ${esc(s.why)}</p><p class="srcl">Source: ${link} · ${LBL[s.st]}</p></div>`;
+    stop.classList.remove('fade'); void stop.offsetWidth; stop.classList.add('fade');
+    if (scroll) { const b = rail.children[cur]; b && b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  };
+  const stopPlay = () => { clearInterval(timer); timer = null; $('play').textContent = 'Play the walk'; };
+  const startPlay = () => { if (cur === STOPS.length - 1) show(0, true); $('play').textContent = 'Pause'; timer = setInterval(() => { if (cur === STOPS.length - 1) stopPlay(); else show(cur + 1, true); }, 6000); };
+  rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stopPlay(); show(+b.dataset.i, true); } });
+  $('prev').addEventListener('click', () => { stopPlay(); show(cur - 1, true); });
+  $('next').addEventListener('click', () => { stopPlay(); show(cur + 1, true); });
+  $('play').addEventListener('click', () => timer ? stopPlay() : startPlay());
+  $('history').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stopPlay(); show(cur + 1, true); } if (e.key === 'ArrowLeft') { stopPlay(); show(cur - 1, true); } });
+  show(0, false);
+
+  // ── the calculator ───────────────────────────────────────────────────
+  const money = n => '$' + n.toFixed(2);
+  const calc = () => {
+    const a = +$('amt').value, r1 = Math.max(0, +$('r1').value || 0), r2 = Math.max(0, +$('r2').value || 0), r3 = Math.max(0, +$('r3').value || 0);
+    const c1 = a * r1 / 100, c2 = a * r2 / 100, c3 = a * r3 / 100, mx = Math.max(c1, c2, c3, 0.01);
+    $('amtv').textContent = '$' + a.toLocaleString('en-US');
+    $('c1').textContent = money(c1); $('c2').textContent = money(c2); $('c3').textContent = money(c3);
+    $('b1').style.width = (c1 / mx * 100) + '%'; $('b2').style.width = (c2 / mx * 100) + '%'; $('b3').style.width = (c3 / mx * 100) + '%';
+    const diff = c1 - c2;
+    $('cout').textContent = diff > 0
+      ? `Sending $${a.toLocaleString('en-US')} at the global average of ${r1}% costs ${money(c1)}. At the UN goal of ${r2}% it would cost ${money(c2)}: ${money(diff)} less. A family sending this every month would keep ${money(diff * 12)} a year.`
+      : `At these rates the global average is not above the goal.`;
+  };
+  ['amt', 'r1', 'r2', 'r3'].forEach(id => $(id).addEventListener('input', calc)); calc();
+
+  // ── both sides ───────────────────────────────────────────────────────
+  const tabs = [...document.querySelectorAll('.tabs .lb-pill')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(o => o.setAttribute('aria-pressed', String(o === t)));
+    $('case-for').hidden = t.dataset.t !== 'for'; $('case-against').hidden = t.dataset.t !== 'against';
+  }));
+
+  // ── sources ──────────────────────────────────────────────────────────
+  $('src').innerHTML = `<div class="src-row h"><span>Source</span><span>Used for</span><span>Status</span></div>` + SRC.map(r =>
+    `<div class="src-row"><span>${r[2] ? `<a href="${esc(r[2])}"${r[2].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(r[0])}</a>` : esc(r[0])}</span><span>${esc(r[1])}</span><span class="st ${r[3]}">${LBL[r[3]]}</span></div>`).join('');
+})();
+</script>
+</body>
+</html>
