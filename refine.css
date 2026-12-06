@@ -55,7 +55,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg
 .btn,.c-btn,.rq-btn,button.btn{border-radius:999px !important;min-height:34px;padding:0 16px !important;font-size:10.5px !important;letter-spacing:.1em !important;gap:10px !important;
   border-color:var(--t-line-strong);transition:background .25s,color .25s,box-shadow .35s,border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
 .btn.solid,.c-btn.solid{border-color:var(--t-ink)}
-.btn:hover,.c-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,45,149,.20) !important}
+.btn:hover,.c-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(42,135,143,.20) !important}
 .btn.ghost:hover{box-shadow:none !important}
 .arrow{width:10px !important;height:10px !important}
 input,select,textarea{border-radius:var(--rf-r-sm) !important}
@@ -94,7 +94,7 @@ footer{padding-top:28px !important;padding-bottom:28px !important;font-size:12px
 .lb-row:first-child{border-top:0}
 .lb-row[hidden]{display:none}
 .lb-head{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-muted);min-height:36px}
-.lb-row:not(.lb-head):hover{background:linear-gradient(90deg,rgba(255,234,0,.09),rgba(255,122,26,.06) 50%,rgba(255,45,149,.06));border-radius:10px}
+.lb-row:not(.lb-head):hover{background:linear-gradient(90deg,rgba(243,229,22,.09),rgba(232,101,83,.06) 50%,rgba(42,135,143,.06));border-radius:10px}
 .lb-rk{color:var(--t-muted)}
 .lb-nm{font-weight:600;color:var(--t-ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0}
 .lb-nm small{font-weight:400;color:var(--t-muted);font-size:11.5px}

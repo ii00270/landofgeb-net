@@ -35,9 +35,9 @@
   --t-band-line:#262626;
 
   /* ── brand · Land of Geb (same in both themes) ── */
-  --t-yellow:#FFEA00;
-  --t-orange:#FF7A1A;
-  --t-pink:#FF2D95;
+  --t-yellow:#F3E516;
+  --t-orange:#E86553;
+  --t-pink:#2A878F;
   --t-neon:linear-gradient(90deg,var(--t-yellow) 0%,var(--t-orange) 50%,var(--t-pink) 100%);
   --t-neon-v:linear-gradient(180deg,var(--t-yellow) 0%,var(--t-orange) 50%,var(--t-pink) 100%);
   --t-on-neon:#0A0A0A;       /* text on any neon fill: 5.7:1 on pink, 7.6:1 on orange, 16:1 on yellow */
@@ -108,7 +108,7 @@
   --t-frame:radial-gradient(70% 14% at 82% 0%,rgba(255,255,255,.55),transparent 72%),radial-gradient(95% 55% at 50% 0%,#F6F3ED 0%,#E8E4DD 55%,#D3CFC7 100%);
   --t-silver:linear-gradient(180deg,#0A0A0A,#0A0A0A);   /* light theme: the OS uses solid black buttons */
   --t-panel:rgba(20,18,14,.06);
-  --t-tier-app:#64748B; --t-tier-wra:#3B82F6; --t-tier-arc:#8B5CF6; --t-tier-ope:#FF7A1A;   /* the OS tier colours */
+  --t-tier-app:#64748B; --t-tier-wra:#3B82F6; --t-tier-arc:#8B5CF6; --t-tier-ope:#E86553;   /* the OS tier colours */
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — Land of Geb</title>
-<meta name="description" content="Land of Geb, LLC — a St. Croix company. Our mission is to make complex situations manageable. How we work, who delivers, and where we are going.">
+<meta name="description" content="Land of Geb is a private network of skilled people who help you run a better business: operations, strategy, distribution channels and teams that execute. Built by Rueben James in St. Croix.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .stage .dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
 .stage:nth-child(odd) .dot{right:-10px}
 .stage:nth-child(even) .dot{left:-10px}
-.stage.lit .dot{box-shadow:0 0 0 6px rgba(255,45,149,.18)}
+.stage.lit .dot{box-shadow:0 0 0 6px rgba(42,135,143,.18)}
 .stage .n{font-size:22px;font-weight:500}
 .stage h3{font-size:19px;font-weight:600;margin:2px 0 6px}
 .stage p{font-size:14px;color:#CFCFCF;margin-bottom:14px}
@@ -137,13 +137,13 @@ a{color:inherit;text-decoration:none}
 .rm-head h2{font-family:var(--display);font-weight:400;font-size:clamp(48px,7vw,104px);line-height:.92;text-transform:uppercase;margin:14px 0 18px}
 .rm-head p{font-size:15.5px;color:#CFCFCF;max-width:600px;margin:0 auto}
 .rm{position:relative;max-width:980px;margin:0 auto}
-.rm::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(180deg,#FFEA00,#FF7A1A 45%,#FF2D95 75%,rgba(255,45,149,.15));
-  box-shadow:0 0 14px rgba(255,45,149,.6)}
+.rm::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(180deg,#F3E516,#E86553 45%,#2A878F 75%,rgba(42,135,143,.15));
+  box-shadow:0 0 14px rgba(42,135,143,.6)}
 .ms{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-bottom:34px}
 .ms-card{grid-column:1;text-align:right;padding-right:58px;cursor:pointer;outline:none}
 .ms:nth-child(even) .ms-card{grid-column:2;text-align:left;padding-right:0;padding-left:58px}
-.ms-node{position:absolute;left:50%;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#06060A;border:2px solid #FF7A1A;box-shadow:0 0 12px rgba(255,122,26,.7);transition:transform .3s}
-.ms.future .ms-node{border-style:dashed;border-color:#FF2D95;box-shadow:0 0 14px rgba(255,45,149,.8)}
+.ms-node{position:absolute;left:50%;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#06060A;border:2px solid #E86553;box-shadow:0 0 12px rgba(232,101,83,.7);transition:transform .3s}
+.ms.future .ms-node{border-style:dashed;border-color:#2A878F;box-shadow:0 0 14px rgba(42,135,143,.8)}
 .ms-card::after{content:'';position:absolute;top:13px;height:1px;width:46px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6))}
 .ms:nth-child(odd) .ms-card::after{left:calc(50% - 50px);transform:scaleX(-1)}
 .ms:nth-child(even) .ms-card::after{left:calc(50% + 6px)}
@@ -152,10 +152,10 @@ a{color:inherit;text-decoration:none}
 .ms-more{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1),margin .3s;font-size:14px;color:#E6E6E6;line-height:1.6}
 .ms-box{display:inline-block;text-align:left;max-width:380px;border-radius:10px;padding:0}
 .ms:nth-child(odd) .ms-box{text-align:right}
-.ms.open .ms-box{background:linear-gradient(135deg,rgba(255,234,0,.12),rgba(255,45,149,.16));border:1px solid rgba(255,255,255,.18);padding:14px 16px}
+.ms.open .ms-box{background:linear-gradient(135deg,rgba(243,229,22,.12),rgba(42,135,143,.16));border:1px solid rgba(255,255,255,.18);padding:14px 16px}
 .ms.open .ms-more{max-height:220px;margin-top:8px}
 .ms.open .ms-node{transform:scale(1.35)}
-.ms-card:focus-visible .ms-box{outline:2px solid #FF2D95;outline-offset:4px}
+.ms-card:focus-visible .ms-box{outline:2px solid #2A878F;outline-offset:4px}
 .ms.future .ms-when{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
 .ms-hint{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-band-muted);margin-top:20px}
 
@@ -208,6 +208,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 }
 </style>
 <link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="os-brand.css">
 </head>
 <body>
 
@@ -225,16 +226,17 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
       <h1>About</h1>
     </div>
     <div class="rv">
-      <p><strong>Our mission is to make complex situations manageable.</strong></p>
-      <p>Our goal is to bring advancement to human complexity. We do it one operation at a time: find where it overloads, take the overload out, in order.</p>
-      <p>Land of Geb, LLC is a private network registered in Pennsylvania and headquartered in Christiansted, St. Croix, U.S. Virgin Islands. Our own work runs on a system we built to do it.</p>
+      <p><strong>Land of Geb is a private network of skilled people who help you run a better business.</strong></p>
+      <p>We fill the cracks in your operations. We plan for profit with a clear strategy. We build distribution channels, long-term plans for where your money, time and people go, and teams that carry the work out.</p>
+      <p>I'm Rueben James. I built Land of Geb to bring clarity, execution and education to business: one step at a time, in an order that makes sense, aimed at profit.</p>
+      <p>Land of Geb, LLC is registered in Pennsylvania and headquartered in Christiansted, St. Croix, U.S. Virgin Islands. Our own work runs on a system we built to do it.</p>
     </div>
   </section>
 
   <div class="pillars">
-    <div class="rv"><b>Plain</b><span>Reports you can read once.</span></div>
-    <div class="rv"><b>Ordered</b><span>Weak points ranked, fixes in order.</span></div>
-    <div class="rv"><b>Fair</b><span>Priced for your region.</span></div>
+    <div class="rv"><b>Clarity</b><span>See where it breaks, in plain words.</span></div>
+    <div class="rv"><b>Execution</b><span>Fixes in order, carried out by a team.</span></div>
+    <div class="rv"><b>Education</b><span>Your people learn to run it.</span></div>
   </div>
 
   <!-- ── How we work ── -->
@@ -243,19 +245,19 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
     <h2>How we <span class="neon-text">work.</span></h2>
     <div class="spine" id="spine">
       <div class="spine-fill" id="spineFill"></div>
-      <div class="stage"><i class="dot"></i><div class="n" style="color:#FFEA00">01</div><h3>Define</h3>
+      <div class="stage"><i class="dot"></i><div class="n" style="color:#F3E516">01</div><h3>Define</h3>
         <p>What you want, stated plainly, with what "done" looks like.</p>
         <div class="chips"><span class="chip">Goal</span><span class="chip">Outcome</span><span class="chip">Done when</span><span class="chip">Region</span></div></div>
       <div class="stage"><i class="dot"></i><div class="n" style="color:#FFB31A">02</div><h3>Decompose</h3>
         <p>The goal broken into checkpoints and ordered steps — each one priced.</p>
         <div class="chips"><span class="chip">Checkpoints</span><span class="chip">Steps</span><span class="chip">Tiers</span><span class="chip">Hours</span><span class="chip">Critical path</span></div></div>
-      <div class="stage"><i class="dot"></i><div class="n" style="color:#FF7A1A">03</div><h3>Staff</h3>
+      <div class="stage"><i class="dot"></i><div class="n" style="color:#E86553">03</div><h3>Staff</h3>
         <p>The smallest team that can carry it, each step granted to the right person.</p>
         <div class="chips"><span class="chip">Team plan</span><span class="chip">Seats</span><span class="chip">Grants</span></div></div>
-      <div class="stage"><i class="dot"></i><div class="n" style="color:#FF5560">04</div><h3>Execute &amp; prove</h3>
+      <div class="stage"><i class="dot"></i><div class="n" style="color:#E86553">04</div><h3>Execute &amp; prove</h3>
         <p>The work, walked through step by step, with evidence for every one.</p>
         <div class="chips"><span class="chip">Guided prompts</span><span class="chip">Time logged</span><span class="chip">Files</span><span class="chip">Photos</span><span class="chip">Forms</span></div></div>
-      <div class="stage"><i class="dot"></i><div class="n" style="color:#FF2D95">05</div><h3>Verify &amp; settle</h3>
+      <div class="stage"><i class="dot"></i><div class="n" style="color:#2A878F">05</div><h3>Verify &amp; settle</h3>
         <p>Checked before it counts; paid out on a 28-day cycle.</p>
         <div class="chips"><span class="chip">Review</span><span class="chip">Statement</span><span class="chip">28-day cycle</span></div></div>
     </div>

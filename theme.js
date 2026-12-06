@@ -5,7 +5,7 @@
 (() => {
   const KEY = 'bx-theme', root = document.documentElement;
   const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-  const current = () => root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const current = () => root.getAttribute('data-theme') || 'dark';   // OS brand: dark unless the visitor chose light
   const label = btn => {
     const next = current() === 'dark' ? 'light' : 'dark';
     btn.setAttribute('aria-label', `Switch to ${next} theme`);

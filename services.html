@@ -188,6 +188,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 }
 </style>
 <link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="os-brand.css">
 </head>
 <body class="no-js">
 <script>document.body.classList.replace('no-js', 'js');</script>
@@ -480,7 +481,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
     const ticks = [];
     for (let a = -180; a < 180; a += 3) ticks.push(a);
     svg.innerHTML = `
-      <defs><linearGradient id="arcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEA00"/><stop offset=".5" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF2D95"/></linearGradient></defs>
+      <defs><linearGradient id="arcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E516"/><stop offset=".5" stop-color="#E86553"/><stop offset="1" stop-color="#2A878F"/></linearGradient></defs>
       <circle class="dial-ring" cx="${G.cx}" cy="${G.cy}" r="${R}"/>
       <circle class="dial-ring2" cx="${G.cx}" cy="${G.cy}" r="${R - 26}"/>
       <g id="tickG">${ticks.map(a => `<line x1="${G.cx + (R - 26) * Math.cos(a * Math.PI / 180)}" y1="${G.cy + (R - 26) * Math.sin(a * Math.PI / 180)}" x2="${G.cx + (R - (a % 15 ? 20 : 14)) * Math.cos(a * Math.PI / 180)}" y2="${G.cy + (R - (a % 15 ? 20 : 14)) * Math.sin(a * Math.PI / 180)}" class="dial-tick"/>`).join('')}</g>
