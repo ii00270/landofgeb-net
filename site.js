@@ -15,12 +15,10 @@ window.gebTime = (d = new Date()) => {
   const EMAIL = 'bixxville@proton.me';   // the one public address (decided 23 Oct 2026)
   const LINKS = [
     ['index.html', 'Home'],
-    ['services.html', 'Services'],
+    ['services.html', 'How it works'],
     ['about.html', 'About'],
-    ['why-crypto.html', 'Why crypto'],
     ['team.html', 'Team'],
-    ['https://www.bixxville.xyz', 'Bixxville'],
-    ['shop.html', 'Shop'],
+    ['request.html', 'Request'],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
   const bar = document.querySelector('.bar');
