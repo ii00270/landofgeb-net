@@ -1,4 +1,4 @@
-// ── Light / dark, the same way bixxville.xyz does it ─────────────────────
+// ── Light / dark ─────────────────────────────────────────────────────────
 // The saved choice ("bx-theme") wins; with no choice, the system setting decides;
 // with neither, light. The saved choice is applied in each page's <head> before
 // anything paints, so there is no flash. This file only wires the button.
@@ -18,7 +18,7 @@
   btn.className = 't-theme';
   btn.innerHTML = '<svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.6 12H2.2M21.8 12h-2.4M6.5 6.5 4.8 4.8M19.2 19.2l-1.7-1.7M17.5 6.5l1.7-1.7M4.8 19.2l1.7-1.7"/></svg>'
     + '<svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.6 8.6 0 1 0 10.6 10.6z"/></svg>';
-  // top right: just before the Shop button, the way bixxville.xyz puts it before Log in
+  // top right: just before the Shop button, before the Shop button's neighbour
   const anchor = bar.querySelector('.shop-link') || bar.querySelector('.burger');
   bar.insertBefore(btn, anchor);
   btn.addEventListener('click', () => {

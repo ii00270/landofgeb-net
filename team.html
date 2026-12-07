@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Land of Geb — Members and clients</title>
-<meta name="description" content="What Land of Geb does with the details you send through the request form.">
+<title>Land of Geb — Team</title>
+<meta name="description" content="The members who do the work at Land of Geb, and the clients it is done for.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -114,6 +114,60 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   .base{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+
+/* ── Team: one compact line per person (same look as the leaderboard) ── */
+.tm{max-width:1080px;margin:0 auto;padding:10px var(--gutter) 64px}
+.tm-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.tm-tools .lb-filter{margin:0}
+.tm-find{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--t-line-strong);border-radius:999px;padding:0 14px;min-height:30px;min-width:200px}
+.tm-find input{all:unset;flex:1;min-width:0;font:400 12px var(--mono);color:var(--ink)}
+.tm-find input::placeholder{color:var(--soft)}
+.tm-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.tm-sum div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}
+.tm-sum b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1;color:var(--ink)}
+.tm-sum span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.tm-sec{margin:20px 0 0}
+.tm-sec h2{display:flex;align-items:baseline;gap:10px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 6px;padding:0 6px}
+.tm-sec h2 b{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.02em;color:var(--ink)}
+.tm-sec h2 span{margin-left:auto;letter-spacing:.06em;text-transform:none}
+.tm-row{display:grid;grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr) 62px;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:6px;min-height:52px;font-size:12.5px}
+.tm-row[hidden]{display:none}
+.tm-row:hover{border-color:var(--t-line-strong);background:linear-gradient(90deg,rgba(243,229,22,.07),rgba(232,101,83,.05) 50%,rgba(42,135,143,.06)),var(--card)}
+.tm-rk{font-family:var(--display);font-size:18px;color:var(--soft)}
+.tm-who{display:flex;gap:10px;align-items:center;min-width:0}
+.tm-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 11px var(--mono);letter-spacing:.04em;color:var(--ink);background:var(--card);border:1.5px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--neon);background-origin:border-box;background-clip:padding-box,border-box}
+.tm-nm{min-width:0}
+.tm-nm b{display:block;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-nm small{display:block;font-size:11px;color:var(--soft)}
+.tm-lv{min-width:0}
+.tm-lv span{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tm-lv span em{font-style:normal;color:var(--ink)}
+.tm-bar{height:5px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}
+.tm-bar i{display:block;height:100%;border-radius:5px;background:var(--neon);width:var(--p,0%)}
+.tm-fg{text-align:right;font-family:var(--display);font-size:18px;color:var(--ink);line-height:1}
+.tm-fg small{display:block;font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:3px}
+.tm-row .lb-w{justify-content:flex-end}
+.tm-chip{justify-self:start;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border:1px dashed var(--t-line-strong);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tm-chip.ex{border-style:solid;color:var(--ink);border-color:var(--ink)}
+.tm-lay{border-left:2px solid transparent;border-image:var(--neon) 1;padding-left:12px;margin-left:6px}
+.tm-row .lb-w{grid-column:2 / -1;justify-content:flex-start;font-size:11.5px}
+.tm-row.open{border-style:dashed;background:transparent;grid-template-columns:30px minmax(0,1fr)}
+.tm-row.open .tm-av{border:1px dashed var(--t-line-strong);background:none;color:var(--soft)}
+.tm-row.open p{font-size:12px;color:var(--soft)}
+.tm-row.open p b{color:var(--ink);font-weight:600}
+.tm-note{margin-top:20px;font-size:11.5px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.tm-note i{width:7px;height:7px;border-radius:50%;background:var(--t-faint);flex:none}
+.tm-none{display:none;margin:18px 6px;font-size:13px;color:var(--soft)}
+@media (max-width:760px){
+  .tm-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tm-find{margin-left:0;width:100%}
+  .tm-row{grid-template-columns:26px minmax(0,1fr) auto;row-gap:8px}
+  .tm-chip{grid-column:3;grid-row:1}
+  .tm-fg{display:none}
+  .tm-row{row-gap:4px}
+  .tm-row .lb-w{grid-column:2 / 4}
+  .tm-lay{margin-left:0;padding-left:10px}
+}
 </style>
 <link rel="stylesheet" href="refine.css">
 <link rel="stylesheet" href="os-brand.css">
@@ -127,7 +181,6 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
     <a href="team.html">Team</a>
-    <a href="https://www.bixxville.xyz" target="_blank" rel="noopener">Bixxville</a>
   </nav>
   <div class="clock">CHRISTIANSTED<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
   <a class="btn solid shop-link" href="shop.html">Shop <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
@@ -135,28 +188,61 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 
 <main>
   <section class="rq-hero">
-    <div class="idx">The network</div>
+    <div class="idx">The team</div>
     <h1>Members<br>and clients</h1>
-    <p class="d-lead">One line each. Refreshed from the OS every 4 hours.</p>
+    <p class="d-lead">The people who do the work, one line each, and the clients it is done for. Updated as members join.</p>
   </section>
-  <section class="pv" style="max-width:none;padding-top:8px">
-    <div class="lb-filter" role="group" aria-label="Show">
-      <button class="lb-pill" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="lb-pill" type="button" data-f="member" aria-pressed="false">Members</button>
-      <button class="lb-pill" type="button" data-f="client" aria-pressed="false">Clients</button>
-    </div>
-    <div class="lb">
-      <div class="lb-row lb-head"><span>#</span><span>Name</span><span>Role</span><span>Wallet</span><span style="text-align:right">Work</span></div>
-      <div class="lb-row" data-k="member">
-        <span class="lb-rk">—</span>
-        <span class="lb-nm">Rueben James <small>Executive Operator</small></span>
-        <span class="lb-tag">Member</span>
-        <span class="lb-w"><span>0x8c6f…9fee</span><button type="button" data-copy="0x8c6f05a63feaeb3cd33105d8fc30af694fbf9fee">Copy</button><a href="https://hashscan.io/mainnet/account/0x8c6f05a63feaeb3cd33105d8fc30af694fbf9fee" target="_blank" rel="noopener">HashScan</a></span>
-        <span class="lb-fg">—</span>
+  <section class="tm" id="tm">
+    <div class="tm-tools">
+      <div class="lb-filter" role="group" aria-label="Show">
+        <button class="lb-pill" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="lb-pill" type="button" data-f="member" aria-pressed="false">Members</button>
+        <button class="lb-pill" type="button" data-f="client" aria-pressed="false">Clients</button>
       </div>
+      <label class="tm-find"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="5" cy="5" r="3.6"/><path d="m8 8 3 3"/></svg><input id="tmq" type="search" placeholder="Find a name or region" aria-label="Find a name or region"></label>
     </div>
-    <p class="lb-note"><i></i>More members and clients will appear here as the OS feed comes online.</p>
+    <div class="tm-sum" id="tmsum" aria-label="Summary"></div>
+    <div id="tmlist"></div>
+    <div class="tm-sec" data-k="client">
+      <h2><b>Clients</b> Listed only when they agree <span>0</span></h2>
+      <div class="tm-row open"><span class="tm-av">+</span><p><b>No clients listed yet.</b> A client appears here only with their written yes; until then their work stays private.</p></div>
+    </div>
+    <p class="tm-none" id="tmnone">No one matches.</p>
+    <p class="tm-note"><i></i>Everyone in the network is listed here. New members appear as pending operators for their region.</p>
   </section>
+  <script type="application/json" id="tmdata">[
+ {
+  "name": "Rueben James",
+  "region": "St. Croix, USVI",
+  "role": "Executive Operator",
+  "wallet": "0x8c6f05a63feaeb3cd33105d8fc30af694fbf9fee"
+ },
+ {
+  "name": "Owen Mutiganda",
+  "region": "",
+  "role": "Pending operator"
+ },
+ {
+  "name": "Gideon Hurtault",
+  "region": "",
+  "role": "Pending operator"
+ },
+ {
+  "name": "Michael Flemming",
+  "region": "",
+  "role": "Pending operator"
+ },
+ {
+  "name": "George Armstrong Jr",
+  "region": "",
+  "role": "Pending operator"
+ },
+ {
+  "name": "Dennis Riosa",
+  "region": "",
+  "role": "Pending operator"
+ }
+]</script>
 </main>
 
 <footer>
@@ -181,7 +267,6 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
     <a href="shop.html">Shop</a>
     <a href="privacy.html">Privacy</a>
     <a href="mailto:bixxville@proton.me">bixxville@proton.me</a>
-    <a href="https://www.bixxville.xyz" target="_blank" rel="noopener">bixxville.xyz</a>
   </div>
   <p class="fine">Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.</p>
 </footer>
@@ -203,9 +288,35 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 
 <script>
 (() => {
-  const pills=[...document.querySelectorAll('.lb-pill')];
-  pills.forEach(p=>p.addEventListener('click',()=>{pills.forEach(q=>q.setAttribute('aria-pressed',q===p));
-    document.querySelectorAll('.lb-row[data-k]').forEach(r=>{r.hidden=!(p.dataset.f==='all'||r.dataset.k===p.dataset.f)})}));
+  const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const people=JSON.parse(document.getElementById('tmdata').textContent||'[]');
+  const NOREG='Region to be confirmed';
+  const regs={}; people.forEach(p=>{(regs[p.region||NOREG]=regs[p.region||NOREG]||[]).push(p)});
+  const order=Object.keys(regs).sort((x,y)=>(x===NOREG)-(y===NOREG)||x.localeCompare(y));
+  const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const pend=people.filter(p=>p.role!=='Executive Operator').length;
+  document.getElementById('tmsum').innerHTML=[[people.length,'In the network'],[pend,'Pending operators'],[order.filter(r=>r!==NOREG).length,'Regions'],[0,'Clients listed']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  document.getElementById('tmlist').innerHTML=order.map(r=>`<div class="tm-sec" data-k="member"><h2><b>${esc(r)}</b> ${r===NOREG?'Waiting for the member to set their region':'Operators and pending operators'} <span>${regs[r].length}</span></h2><div class="tm-lay">`+regs[r].map((p,i)=>`
+    <div class="tm-row" data-n="${esc((p.name+' '+(p.region||'')).toLowerCase())}">
+      <span class="tm-rk">${i+1}</span>
+      <span class="tm-who"><span class="tm-av">${esc(ini(p.name))}</span><span class="tm-nm"><b>${esc(p.name)}</b><small>${esc(p.role)}${p.region?' · '+esc(p.region):''}</small></span></span>
+      <span class="tm-chip ${p.role==='Executive Operator'?'ex':''}">${p.role==='Executive Operator'?'Operator':'Pending'}</span>
+      <span class="tm-fg">—<small>Verified</small></span>
+      ${p.wallet?`<span class="lb-w"><span>${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://hashscan.io/mainnet/account/${esc(p.wallet)}" target="_blank" rel="noopener">HashScan</a></span>`:''}
+    </div>`).join('')+'</div></div>').join('');
+  const pills=[...document.querySelectorAll('.lb-pill')], q=document.getElementById('tmq'), none=document.getElementById('tmnone');
+  const apply=()=>{
+    const f=(pills.find(p=>p.getAttribute('aria-pressed')==='true')||{dataset:{f:'all'}}).dataset.f, t=q.value.trim().toLowerCase();
+    let shown=0;
+    document.querySelectorAll('.tm-sec').forEach(sec=>{
+      const kindOk=f==='all'||sec.dataset.k===f; let any=false;
+      sec.querySelectorAll('.tm-row').forEach(r=>{const ok=kindOk&&(!t||(r.dataset.n||'').includes(t));r.hidden=!ok;if(ok)any=true});
+      sec.hidden=!any; if(any&&sec.querySelector('.tm-row[data-n]'))shown++;
+    });
+    none.style.display=(t&&!shown)?'block':'none';
+  };
+  pills.forEach(p=>p.addEventListener('click',()=>{pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));
+  q.addEventListener('input',apply);
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
     const o=b.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=o,1400)};
     navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy).then(done,done):done()}));

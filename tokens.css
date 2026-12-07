@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Land of Geb · Bixxville — shared design tokens  (v1, proposed 23 Oct 2026)
-   One set for landofgeb.net, bixxville.xyz and the Bixxville OS.
+   Land of Geb — shared design tokens
+   One set for landofgeb.net.
 
    Where the values come from (nothing new except where marked NEW):
      light  = the current landofgeb.net theme (services and about pages)
-     dark   = the current bixxville.xyz dark theme (bixx.css)
-     brand  = the landofgeb.net neon trio, and the bixxville.xyz green / orange / gold
+     dark   = the dark theme
+     brand  = the landofgeb.net neon trio
 
    How a page picks its theme:
      1. <html data-theme="light|dark"> if the visitor chose one (saved as "bx-theme")
@@ -44,7 +44,7 @@
   /* The neon colours are for fills, rules, underlines and display type on black.
      On the light page they are below 4.5:1, so they are never used for small text there. */
 
-  /* ── brand · Bixxville (light values) ── */
+  /* ── brand (light values) ── */
   --t-green:#2A7314;         /* "verified", status, signal               5.3:1 on page */
   --t-bx-orange:#C0411A;     /* NEW: bixx light orange #C4431A darkened 2% so it passes 4.5:1 on the page (was 4.497) */
   --t-gold:#7D6428;          /*                                           5.0:1 on page */
@@ -52,9 +52,9 @@
 
   /* ── type ── */
   --t-font-display:'Anton','Impact','Arial Narrow',sans-serif;   /* landofgeb.net, OS */
-  --t-font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;   /* landofgeb.net, OS  (the brand kit lists Plex as retired: decision D2) */
-  --t-font-sans:'Poppins',system-ui,sans-serif;                  /* bixxville.xyz */
-  --t-font-serif:'Lora',Georgia,serif;                           /* bixxville.xyz taglines */
+  --t-font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;   /* landofgeb.net */
+  --t-font-sans:'Poppins',system-ui,sans-serif;                  /* sans */
+  --t-font-serif:'Lora',Georgia,serif;                           /* taglines */
   --t-size-label:12px;       /* the smallest text anywhere (the brand kit allows 9px; too small to read in a hurry) */
   --t-size-small:13.5px;
   --t-size-body:15px;
@@ -101,9 +101,9 @@
    Body and secondary text are both above 7:1, which is what holds up best on a phone in bright sun.
    NEW: --t-faint (dark) #5C6166 and --t-band-line (dark) #2A2D31 are decoration-only greys chosen for this set. */
 
-/* ── The Bixxville OS palette, shared with the sites (added 14 Nov 2026) ──
-   The OS frames every screen in a soft graphite-to-black gradient with one highlight at the top right, puts controls on a silver
-   gradient, and lays rows and cards as translucent panels. These tokens carry the same colours here, so the sites and the app read as one system. */
+/* ── Graphite palette ──
+   Every screen is framed in a soft graphite-to-black gradient with one highlight at the top right, puts controls on a silver
+   gradient, and lays rows and cards as translucent panels. These tokens carry the colours. */
 :root{
   --t-frame:radial-gradient(70% 14% at 82% 0%,rgba(255,255,255,.55),transparent 72%),radial-gradient(95% 55% at 50% 0%,#F6F3ED 0%,#E8E4DD 55%,#D3CFC7 100%);
   --t-silver:linear-gradient(180deg,#0A0A0A,#0A0A0A);   /* light theme: the OS uses solid black buttons */

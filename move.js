@@ -1,11 +1,11 @@
 // ── "How a move gets done": the cycle dial (draft 5 Dec 2026) ─────────────────
-// Land of Geb plans the move (the mind); Bixxville posts it, members claim it, it is
-// awarded, checked and paid (the work); then the cycle comes round again.
+// Land of Geb plans the move, opens it to its members, one claims it, it is
+// awarded, checked and paid; then the cycle comes round again.
 // Turn it: drag round it (mouse), swipe across it (touch), scroll over it, use the
 // arrow keys, or tap a stop. Buttons with data-mv-go="n" anywhere on the page turn it too.
-// Facts follow the OS: 0019 work auction (members claim, one is awarded, rates are
-// not bid on), 0020 (a step shows what it pays before anyone claims), escrow and the
-// 28-day sealed cycle. The example is made up.
+// Members claim, one is awarded, rates are not bid on, a step shows what it pays
+// before anyone claims, the money is set aside first, and the cycle is sealed at 28 days.
+// The example is made up.
 (() => {
   const host = document.querySelector('[data-mv]');
   if (!host) return;
@@ -14,23 +14,23 @@
     { name: 'Plan', who: 'Land of Geb', goal: 'Scalable', status: 'Planned',
       facts: [['Planned by', 'Land of Geb'], ['Size', '6 hours'], ['Window', '1 week']],
       body: '<b>The mind.</b> We read the business three ways: <b>psychology</b>, how its people decide and where they break under pressure; <b>data</b>, the tasks, hours and numbers; and <b>time</b>, the window you have. Then we plan the move and size it in hours. The same method works for a one-person shop or a large job.' },
-    { name: 'Post', who: 'Bixxville', goal: 'Open to all', status: 'Open for claims · closes in 2 days',
+    { name: 'Post', who: 'Land of Geb', goal: 'Open to all', status: 'Open for claims · closes in 2 days',
       facts: [['Level', 'Wrangler'], ['Hours', '6'], ['Pay', 'Fixed, shown first']],
-      body: '<b>The work.</b> The move goes on the Bixxville work auction as a step: what done means, the hours, the level it needs, and what it pays. The pay is fixed by the step’s level and shown before anyone claims. Nobody bids it down.',
+      body: '<b>The work.</b> The move is opened to our members as a step: what done means, the hours, the level it needs, and what it pays. The pay is fixed by the step’s level and shown before anyone claims. Nobody bids it down.',
       list: [['Done means', 'The steps are written, and a second person can take an order with them']] },
     { name: 'Claim', who: 'Members', goal: 'Accessible', status: '3 claims in',
       facts: [['Level', 'Wrangler'], ['Hours', '6'], ['Claims', '3']],
       body: 'Any member whose record reaches the step’s level can put in a claim: a short note and the day they can start. The match is on the record, not on who you know.',
       list: [['Member A · Wrangler', 'Can start Monday'], ['Member B · Architect', 'Can start Tuesday'], ['Member C · Wrangler', 'Can start Monday']] },
-    { name: 'Award', who: 'Bixxville', goal: 'Fair', status: 'Awarded',
+    { name: 'Award', who: 'Land of Geb', goal: 'Fair', status: 'Awarded',
       facts: [['Level', 'Wrangler'], ['Hours', '6'], ['Awarded to', 'Member A']],
       body: 'The claims are compared side by side: level, record, and how much work each person already holds. One claim is awarded the step and the others are declined. Declining costs nobody anything.',
       list: [['Member A · Wrangler', 'Awarded', 'win'], ['Member B · Architect', 'Declined', 'out'], ['Member C · Wrangler', 'Declined', 'out']] },
-    { name: 'Verify', who: 'Bixxville', goal: 'Verifiable', status: 'Checked: done',
+    { name: 'Verify', who: 'Land of Geb', goal: 'Verifiable', status: 'Checked: done',
       facts: [['Result', 'Done'], ['Checked by', 'Someone else'], ['Partial credit', 'None']],
       body: 'The work is checked against what “done” meant before it started, by someone other than the person who did it. Done or not done: no partial credit.',
       list: [['Order steps written', 'Done', 'win'], ['A second person took an order with them', 'Done', 'win'], ['Checked by someone else', 'Verified', 'win']] },
-    { name: 'Pay', who: 'Bixxville', goal: 'Verifiable', status: 'Paid · signed',
+    { name: 'Pay', who: 'Land of Geb', goal: 'Verifiable', status: 'Paid · signed',
       facts: [['Paid to', 'Member A'], ['When', 'On verification'], ['Record', 'Signed']],
       body: 'Once the step is verified, the money set aside for it before the work began is released, and the step is signed into the record. Each 28-day cycle is sealed at its end, so the record cannot be quietly edited. Then the next move.',
       list: [['Money set aside', 'Before work began'], ['Released', 'On verification'], ['Signed into the record', 'Same day'], ['Cycle sealed', 'Day 28']] },
@@ -108,7 +108,7 @@
       <div class="mv-facts">${s.facts.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
       <p class="mv-body">${s.body}</p>
       ${s.list ? `<ul class="mv-list">${s.list.map(([a, b, c]) => `<li class="${c || ''}">${esc(a)}<span>${esc(b)}</span></li>`).join('')}</ul>` : ''}
-      <p class="mv-made">A made-up example, to show the shape. Members see the real pay for a step in the OS before they claim it.</p>`;
+      <p class="mv-made">A made-up example, to show the shape. Members see the real pay for a step before they claim it.</p>`;
     document.querySelectorAll('[data-mv-go]').forEach(b => b.classList.toggle('on', +b.dataset.mvGo === i));
   };
 
