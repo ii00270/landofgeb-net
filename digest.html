@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The seven services at a glance — Land of Geb</title>
+<meta name="description" content="The seven services Land of Geb offers, in four steps, and what each breakdown shows: what we look at, what you get, and an example you can try.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('bx-theme')}catch(e){}r.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="os-brand.css">
+<style>
+
+:root{
+  --ink:var(--t-ink);
+  --body:var(--t-text);
+  --soft:var(--t-muted);
+  --faint:var(--t-faint);
+  --bg:var(--t-bg);
+  --card:var(--t-surface);
+  --line:var(--t-line);
+  --yellow:var(--t-yellow);
+  --orange:var(--t-orange);
+  --pink:var(--t-pink);
+  --neon:var(--t-neon);
+  --mono:var(--t-font-mono);
+  --display:var(--t-font-display);
+  --gutter:var(--t-gutter);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--body);font-family:var(--mono);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink);color:var(--t-on-neon)}
+.idx{font-size:12px;letter-spacing:.08em;color:var(--soft)}
+.neon-text{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:14px 20px;border:1px solid var(--ink);font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,background .25s,color .25s;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{box-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--yellow)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.arrow{width:12px;height:12px;flex:none}
+
+/* ── top bar (same as the home page) ── */
+.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:28px;
+  padding:14px var(--gutter);background:var(--t-bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);background:var(--neon)}
+.mark{font-family:var(--display);font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink)}
+.mark-glyph{width:21px;height:28px;background:currentColor;display:inline-block;flex:none;-webkit-mask:url(img/land-of-geb-mark.svg) center/contain no-repeat;mask:url(img/land-of-geb-mark.svg) center/contain no-repeat}
+.nav{display:flex;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.clock{font-size:12px;line-height:1.4;color:var(--soft);text-align:right;white-space:nowrap}
+.clock b{color:var(--ink);font-weight:500}
+
+.d-q{font-size:18px;color:var(--ink);font-weight:500;border-left:3px solid var(--pink);padding-left:14px}
+.d-lead{font-size:16px;max-width:640px}
+
+
+/* ── the digest: seven services, four steps, and what each breakdown is ── */
+.dg-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--gutter);align-items:end;padding:52px var(--gutter) 30px;border-bottom:1px solid var(--ink)}
+.dg-hero .idx{margin-bottom:14px}
+.dg-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,7vw,108px);line-height:.9;text-transform:uppercase;color:var(--ink)}
+.dg-hero .d-lead{margin-top:14px}
+.dg-start{margin-top:16px;font-size:13px;color:var(--ink);font-weight:500}
+.dg-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 var(--gutter);margin-top:34px;position:relative}
+.dg-step{position:relative;padding:26px 22px 22px 0}
+.dg-step::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--neon)}
+.dg-step::after{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.dg-step h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,36px);text-transform:uppercase;color:var(--ink);line-height:1;margin:6px 0 8px}
+.dg-step p{font-size:13px;color:var(--soft);max-width:30ch;margin-bottom:14px}
+.dg-step ul{list-style:none;border-top:1px solid var(--line)}
+.dg-step li a{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink);transition:padding .2s}
+.dg-step li a:hover{padding-left:6px}
+.dg-n{font-family:var(--display);font-size:20px;color:var(--t-green);min-width:28px}
+.dg-list{padding:10px var(--gutter) 10px}
+.dg-svc{padding:54px 0 40px;border-bottom:1px solid var(--line);scroll-margin-top:70px;break-inside:avoid}
+.dg-head{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:var(--gutter);align-items:start}
+.dg-big{font-family:var(--display);font-size:clamp(84px,10vw,150px);line-height:.85}
+.dg-head h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:.95;text-transform:uppercase;color:var(--ink);margin:10px 0 18px}
+.dg-head .d-lead{margin-top:12px}
+.dg-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:var(--gutter);margin-top:30px;margin-left:calc(150px + var(--gutter))}
+.dg-cols h4,.dg-bk .idx{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.dg-for{font-size:14.5px;color:var(--ink);line-height:1.6}
+.dg-limit{font-size:12.5px;color:var(--soft);margin-top:12px;line-height:1.55}
+.dg-limit b{color:var(--ink);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:11px;margin-right:6px}
+.bd-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.bd-chips li{border:1px solid var(--t-line-strong);padding:5px 10px;font-size:13px;color:var(--ink);background:var(--card)}
+.bd-get{list-style:none;counter-reset:g;border-top:1px solid var(--ink)}
+.bd-get li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.bd-get li::before{content:counter(g,decimal-leading-zero);font-weight:600}
+.dg-bk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--gutter);align-items:center;margin:30px 0 0 calc(150px + var(--gutter));padding:20px 22px;border:1px solid var(--line);background:var(--card);border-left:3px solid var(--pink)}
+.dg-bk p{font-size:13.5px;color:var(--body);max-width:62ch}
+.dg-tip{margin-top:8px}
+.dg-tip b{color:var(--ink);font-weight:600}
+.dg-bk-a{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.dg-bk-a .btn{justify-content:space-between}
+.dg-end{padding:44px var(--gutter) 56px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--gutter);align-items:center}
+.dg-end p{font-size:13px;color:var(--soft);max-width:70ch}
+.dg-end .big{font-family:var(--display);font-size:clamp(30px,3.4vw,46px);text-transform:uppercase;color:var(--ink);line-height:1;margin-bottom:12px}
+.dg-end .d-act{justify-self:end}
+.dg-end-p{display:none;padding:26px var(--gutter) 0}
+.dg-end-p .big{font-family:var(--display);font-size:26px;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.dg-end-p p{font-size:12px;color:var(--soft);max-width:70ch}
+.dg-print{display:none;padding:0 var(--gutter) 20px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+@media (max-width:960px){
+  .bar{grid-template-columns:1fr auto;gap:14px}
+  .nav,.clock{display:none}
+  .dg-hero{grid-template-columns:1fr;padding-top:34px}
+  .dg-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+  .dg-head{grid-template-columns:1fr;gap:4px}
+  .dg-big{font-size:84px}
+  .dg-cols,.dg-bk{margin-left:0;grid-template-columns:1fr}
+  .dg-end{grid-template-columns:1fr}
+  .dg-end .d-act{justify-self:start}
+  footer{grid-template-columns:1fr}
+  .base{flex-direction:column}
+}
+@media (max-width:560px){ .dg-steps{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+@page{size:Letter;margin:14mm 12mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rv{opacity:1 !important;transform:none !important}
+  .bar,.dg-bk-a,.dg-end .d-act,.t-theme{display:none !important}
+  body{background:#fff}
+  footer,.base{background:#fff}
+  html{zoom:.9}
+  footer,.base,.fine{display:none !important}
+  .dg-end{display:none !important}
+  .dg-end-p{display:block !important;padding:16px 0 0}
+  .dg-steps{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:0 14px !important}
+  .dg-step{padding-right:0}
+  .dg-step li a{font-size:11.5px}
+  .dg-print{display:block !important}
+  .dg-svc{break-before:page;break-inside:avoid;padding:18px 0 10px;border-bottom:0}
+  .dg-hero{padding-top:20px}
+  .dg-steps{margin-top:16px}
+}
+
+footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:var(--gutter);border-top:1px solid var(--line);background:var(--t-surface-strong)}
+.co{font-size:12.5px;line-height:1.75;border:1px solid var(--ink);padding:12px 14px;overflow-wrap:anywhere;color:var(--ink)}
+.co b{font-weight:600}
+.f-col h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:12px;color:var(--ink)}
+.f-col a{display:block;color:var(--body);margin-bottom:6px}
+.f-col a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
+.fine{grid-column:1 / -1;font-size:12px;color:var(--soft);max-width:780px}
+.base{display:flex;justify-content:space-between;gap:16px;padding:14px var(--gutter);border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:var(--t-surface-strong)}
+
+
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="mark" href="index.html" aria-label="Land of Geb — home"><span class="mark-glyph"></span>LAND OF GEB_</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="index.html#pricing">Pricing</a>
+  </nav>
+  <div class="clock">CHRISTIANSTED<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
+  <a class="btn solid shop-link" href="shop.html">Shop <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+</header>
+
+<main>
+  <section class="dg-hero">
+    <div>
+      <div class="idx">/ At a glance</div>
+      <h1>Seven services.<br>Four steps.</h1>
+    </div>
+    <div>
+      <p class="d-q">What we offer, and what each breakdown shows.</p>
+      <p class="d-lead">Land of Geb is the mind. We plan the moves for your business with human psychology, data and time. The first six services find where an operation overloads and take it out, in order. The seventh teaches your team to run it.</p>
+      <p class="dg-start">Start with a Readiness Decomposition. Every other service builds on it.</p>
+      <div class="dg-end-p"><div class="big">Every example uses made-up numbers.</div><p>Your breakdown is built from your own operation. Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.</p></div>
+    </div>
+  </section>
+
+  <ol class="dg-steps" aria-label="The four steps"><li class="dg-step"><div class="idx">Step 1</div><h3>Assess</h3><p>Find the weak points before demand finds them.</p><ul><li><a href="#readiness-decomposition"><span class="dg-n">01</span><span>Readiness Decomposition</span></a></li><li><a href="#market-and-supply-readiness"><span class="dg-n">02</span><span>Market and Supply Readiness</span></a></li></ul></li><li class="dg-step"><div class="idx">Step 2</div><h3>Plan</h3><p>Put the order, the calls and the hand-offs on paper.</p><ul><li><a href="#project-mapping"><span class="dg-n">03</span><span>Project Mapping</span></a></li><li><a href="#continuity-and-communications"><span class="dg-n">04</span><span>Continuity and Communications Plans</span></a></li></ul></li><li class="dg-step"><div class="idx">Step 3</div><h3>Staff and present</h3><p>Cover every role, and say it so it reads once.</p><ul><li><a href="#talent-management"><span class="dg-n">05</span><span>Talent Management</span></a></li><li><a href="#brand-and-voice"><span class="dg-n">06</span><span>Brand and Voice</span></a></li></ul></li><li class="dg-step"><div class="idx">Step 4</div><h3>Teach</h3><p>Teach your team to run it on its own.</p><ul><li><a href="#teaching-and-training"><span class="dg-n">07</span><span>Teaching and Training</span></a></li></ul></li></ol>
+
+  <div class="dg-list">
+  <article class="dg-svc" id="readiness-decomposition">
+    <header class="dg-head">
+      <span class="dg-big neon-text" aria-hidden="true">01</span>
+      <div>
+        <div class="idx">Assess · Service 01 · Start here</div>
+        <h2>Readiness Decomposition</h2>
+        <p class="d-q">“Where will we break first?”</p>
+        <p class="d-lead">We show you where your operation will overload first, and what to fix in what order.</p>
+      </div>
+    </header>
+    <div class="dg-cols">
+      <section><h4>For</h4><p class="dg-for">Operations leads who need to know their weak points before the next surge.</p><p class="dg-limit"><b>Limits</b> We do not do work that needs a licence, such as legal, medical or electrical. We tell you plainly, and point you to someone who holds one.</p></section>
+      <section><h4>What we look at</h4><ul class="bd-chips"><li>Tasks</li><li>Who does each one</li><li>What each one waits on</li><li>Labor hours</li><li>Surge capacity</li></ul></section>
+      <section><h4>What you get</h4><ol class="bd-get"><li>Weak points, ranked</li><li>Single points of failure</li><li>Overload points</li><li>The order to fix them</li></ol></section>
+    </div>
+    <div class="dg-bk">
+      <div class="dg-bk-t"><span class="idx">The breakdown</span>
+        <p>An example you can try, on made-up numbers. It shows what the work produces, never how we produce it.</p>
+        <p class="dg-tip"><b>Try it</b> · Push demand up and watch where it breaks first.</p></div>
+      <div class="dg-bk-a"><a class="btn solid" href="breakdown.html#readiness-decomposition">Open the breakdown <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+        <a class="btn" href="request.html?service=readiness-decomposition&amp;src=digest">Ask for a Readiness Decomposition <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </article>
+  <article class="dg-svc" id="market-and-supply-readiness">
+    <header class="dg-head">
+      <span class="dg-big neon-text" aria-hidden="true">02</span>
+      <div>
+        <div class="idx">Assess · Service 02</div>
+        <h2>Market and Supply Readiness</h2>
+        <p class="d-q">“What do we need on hand, and when do we reorder?”</p>
+        <p class="d-lead">We map what your operation needs from outside, and set the point at which you act.</p>
+      </div>
+    </header>
+    <div class="dg-cols">
+      <section><h4>For</h4><p class="dg-for">Teams that depend on fuel, parts, goods or port capacity they do not control.</p><p class="dg-limit"><b>Limits</b> This is preparedness, not investing advice.</p></section>
+      <section><h4>What we look at</h4><ul class="bd-chips"><li>Fuel</li><li>Parts</li><li>Goods</li><li>Port capacity</li><li>Prices</li></ul></section>
+      <section><h4>What you get</h4><ol class="bd-get"><li>Every outside input, listed</li><li>How exposed each one is</li><li>A trigger point for each</li></ol></section>
+    </div>
+    <div class="dg-bk">
+      <div class="dg-bk-t"><span class="idx">The breakdown</span>
+        <p>An example you can try, on made-up numbers. It shows what the work produces, never how we produce it.</p>
+        <p class="dg-tip"><b>Try it</b> · Pick an input, then raise demand: the day you must act moves.</p></div>
+      <div class="dg-bk-a"><a class="btn solid" href="breakdown.html#market-and-supply-readiness">Open the breakdown <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+        <a class="btn" href="request.html?service=market-and-supply-readiness&amp;src=digest">Ask about supply readiness <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </article>
+  <article class="dg-svc" id="project-mapping">
+    <header class="dg-head">
+      <span class="dg-big neon-text" aria-hidden="true">03</span>
+      <div>
+        <div class="idx">Plan · Service 03</div>
+        <h2>Project Mapping</h2>
+        <p class="d-q">“What happens in what order, and what can slip?”</p>
+        <p class="d-lead">We turn a project into a dated map: what happens, when, by whom, and which steps cannot slip.</p>
+      </div>
+    </header>
+    <div class="dg-cols">
+      <section><h4>For</h4><p class="dg-for">Anyone running a job with many hands and a fixed end date.</p></section>
+      <section><h4>What we look at</h4><ul class="bd-chips"><li>Tasks</li><li>What each one waits on</li><li>Owners</li><li>Dates</li></ul></section>
+      <section><h4>What you get</h4><ol class="bd-get"><li>A dated dependency map</li><li>The critical path</li><li>Action cards</li></ol></section>
+    </div>
+    <div class="dg-bk">
+      <div class="dg-bk-t"><span class="idx">The breakdown</span>
+        <p>An example you can try, on made-up numbers. It shows what the work produces, never how we produce it.</p>
+        <p class="dg-tip"><b>Try it</b> · Tap a task to make it slip two days. Does the end date move?</p></div>
+      <div class="dg-bk-a"><a class="btn solid" href="breakdown.html#project-mapping">Open the breakdown <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+        <a class="btn" href="request.html?service=project-mapping&amp;src=digest">Ask for a project map <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </article>
+  <article class="dg-svc" id="continuity-and-communications">
+    <header class="dg-head">
+      <span class="dg-big neon-text" aria-hidden="true">04</span>
+      <div>
+        <div class="idx">Plan · Service 04</div>
+        <h2>Continuity and Communications Plans</h2>
+        <p class="d-q">“Who do we call, how, when, and what if they don&#x27;t answer?”</p>
+        <p class="d-lead">We write down who calls whom, by which channel, and what happens when no one answers.</p>
+      </div>
+    </header>
+    <div class="dg-cols">
+      <section><h4>For</h4><p class="dg-for">Teams that must keep working through a shift change, an outage or a storm.</p></section>
+      <section><h4>What we look at</h4><ul class="bd-chips"><li>Who reaches whom</li><li>Phone, radio, in person</li><li>Shift handoffs</li><li>What happens offline</li></ul></section>
+      <section><h4>What you get</h4><ol class="bd-get"><li>Call tree</li><li>Escalation ladder</li><li>Handoff format</li><li>One-page field card</li><li>After-action review</li></ol></section>
+    </div>
+    <div class="dg-bk">
+      <div class="dg-bk-t"><span class="idx">The breakdown</span>
+        <p>An example you can try, on made-up numbers. It shows what the work produces, never how we produce it.</p>
+        <p class="dg-tip"><b>Try it</b> · Take the network down, or make someone miss the call.</p></div>
+      <div class="dg-bk-a"><a class="btn solid" href="breakdown.html#continuity-and-communications">Open the breakdown <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+        <a class="btn" href="request.html?service=continuity-and-communications&amp;src=digest">Ask for a continuity plan <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </article>
+  <article class="dg-svc" id="talent-management">
+    <header class="dg-head">
+      <span class="dg-big neon-text" aria-hidden="true">05</span>
+      <div>
+        <div class="idx">Staff and present · Service 05</div>
+        <h2>Talent Management</h2>
+        <p class="d-q">“Who is qualified, available and covered?”</p>
+        <p class="d-lead">We make sure every critical role has a qualified person, a backup, and a covered shift.</p>
+      </div>
+    </header>
+    <div class="dg-cols">
+      <section><h4>For</h4><p class="dg-for">Operations that lean on a few people who cannot be replaced at short notice.</p></section>
+      <section><h4>What we look at</h4><ul class="bd-chips"><li>Roles</li><li>Credentials</li><li>Availability</li><li>Shifts</li></ul></section>
+      <section><h4>What you get</h4><ol class="bd-get"><li>Staffing plan</li><li>Roster with backups</li><li>Cross-training plan</li><li>Skill levels</li></ol></section>
+    </div>
+    <div class="dg-bk">
+      <div class="dg-bk-t"><span class="idx">The breakdown</span>
+        <p>An example you can try, on made-up numbers. It shows what the work produces, never how we produce it.</p>
+        <p class="dg-tip"><b>Try it</b> · Compare before and after, then take someone off the roster.</p></div>
+      <div class="dg-bk-a"><a class="btn solid" href="breakdown.html#talent-management">Open the breakdown <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+        <a class="btn" href="request.html?service=talent-management&amp;src=digest">Ask about staffing <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </article>
+  <article class="dg-svc" id="brand-and-voice">
+    <header class="dg-head">
+      <span class="dg-big neon-text" aria-hidden="true">06</span>
+      <div>
+        <div class="idx">Staff and present · Service 06</div>
+        <h2>Brand and Voice</h2>
+        <p class="d-q">“Can people understand us in one read?”</p>
+        <p class="d-lead">We give you a name, a voice and documents that read clearly the first time, under pressure.</p>
+      </div>
+    </header>
+    <div class="dg-cols">
+      <section><h4>For</h4><p class="dg-for">Organizations whose notices, forms and signs must be understood fast by people in a hurry.</p></section>
+      <section><h4>What we look at</h4><ul class="bd-chips"><li>Names</li><li>Notices</li><li>Forms</li><li>Signs</li></ul></section>
+      <section><h4>What you get</h4><ol class="bd-get"><li>Voice and visual system</li><li>Brand sheet</li><li>Your templates, rebuilt</li></ol></section>
+    </div>
+    <div class="dg-bk">
+      <div class="dg-bk-t"><span class="idx">The breakdown</span>
+        <p>An example you can try, on made-up numbers. It shows what the work produces, never how we produce it.</p>
+        <p class="dg-tip"><b>Try it</b> · How much of the notice does a reader in a hurry take in?</p></div>
+      <div class="dg-bk-a"><a class="btn solid" href="breakdown.html#brand-and-voice">Open the breakdown <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+        <a class="btn" href="request.html?service=brand-and-voice&amp;src=digest">Ask about brand and voice <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </article>
+  <article class="dg-svc" id="teaching-and-training">
+    <header class="dg-head">
+      <span class="dg-big neon-text" aria-hidden="true">07</span>
+      <div>
+        <div class="idx">Teach · Service 07</div>
+        <h2>Teaching and Training</h2>
+        <p class="d-q">“Can my team read this on its own?”</p>
+        <p class="d-lead">We teach your team, or work beside it, so it can read markets, maps and numbers without us.</p>
+      </div>
+    </header>
+    <div class="dg-cols">
+      <section><h4>For</h4><p class="dg-for">Teams, schools and organizations that want the fundamentals, or want a hand while they do real work.</p><p class="dg-limit"><b>Limits</b> This is education, not investing advice. We do not tell anyone what to buy, sell or trade, and we do not manage money. Trading is risky: losses can exceed what you put in, and most retail traders lose money. We teach that first.</p></section>
+      <section><h4>What we look at</h4><ul class="bd-chips"><li>Your team and what it knows</li><li>The work it does</li><li>Your own numbers</li><li>Teach it, or sit beside it</li></ul></section>
+      <section><h4>What you get</h4><ol class="bd-get"><li>Lessons for your team</li><li>Worked examples on your numbers</li><li>Exercises</li><li>A coaching plan, if you want one</li></ol></section>
+    </div>
+    <div class="dg-bk">
+      <div class="dg-bk-t"><span class="idx">The breakdown</span>
+        <p>An example you can try, on made-up numbers. It shows what the work produces, never how we produce it.</p>
+        <p class="dg-tip"><b>Try it</b> · Change the odds and the payoff. Does the average trade pay, and how often is a short run still down?</p></div>
+      <div class="dg-bk-a"><a class="btn solid" href="breakdown.html#teaching-and-training">Open the breakdown <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+        <a class="btn" href="request.html?service=teaching-and-training&amp;src=digest">Ask about teaching <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </article>
+  </div>
+
+  <section class="dg-end">
+    <div>
+      <div class="big">Every example uses made-up numbers.</div>
+      <p>Your breakdown is built from your own operation. Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.</p>
+    </div>
+    <div class="d-act"><a class="btn solid" href="request.html?src=digest">Send us the operation <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+  </section>
+<p class="dg-print">Land of Geb, LLC · Christiansted, St. Croix · U.S. Virgin Islands · bixxville@proton.me</p>
+</main>
+
+<footer>
+  <div class="co">
+    <b>Land of Geb, LLC</b><br>
+    Registered in Pennsylvania.<br>
+    Operating in Christiansted, St. Croix, U.S. Virgin Islands.<br>
+    Local time: <span id="sysdate">—</span>
+  </div>
+  <div class="f-col">
+    <h4>Land of Geb</h4>
+    <a href="index.html">Home</a>
+    <a href="services.html">How it works</a>
+    <a href="about.html">About</a>
+    <a href="team.html">Team</a>
+    <a href="request.html">Request</a>
+    <a href="index.html#pricing">Price</a>
+  </div>
+  <div class="f-col">
+    <h4>More</h4>
+    <a href="why-crypto.html">Why crypto</a>
+    <a href="shop.html">Shop</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:bixxville@proton.me">bixxville@proton.me</a>
+  </div>
+  <p class="fine">Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.</p>
+</footer>
+<div class="base">
+  <span>Land of Geb, LLC · Christiansted, St. Croix · U.S. Virgin Islands</span>
+  <span>© <span id="yr"></span> Land of Geb, LLC</span>
+</div>
+
+
+<script src="site.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const tick = () => { const t = gebTime(); $('clock').textContent = `${t.date}, ${t.time}`; $('sysdate').textContent = t.full; $('yr').textContent = t.year; };
+  tick(); setInterval(tick, 15000);
+})();
+</script>
+</body>
+</html>
