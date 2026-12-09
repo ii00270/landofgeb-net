@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akilah's BuzzOff — Case study — Land of Geb</title>
+<meta name="description" content="How Land of Geb moved Akilah's BuzzOff from an expiring website to her own Shopify store, with a custom theme, in 13 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>document.documentElement.setAttribute('data-theme','light');/* case studies are always white */</script>
+<link rel="stylesheet" href="site.css">
+<style>
+/* Case study. Structure from the Aye book (Poppins headings, Lora text, Plex labels, thin accent bar over each chapter,
+   cream notes, pill tags, ruled tables, clause boxes), in the colors of the client's own brand. */
+:root{
+  --ink:#2d1a10; --brown:#3e1c0f; --paper:#FFFFFF; --card:#FBF3E4; --cream:#fef0da; --line:#E8DCC6; --mute:#7a5a45;
+  --green:#587d28; --leaf:#47661f; --gold:#e6a51a; --goldtxt:#8a5d00; --bar:linear-gradient(90deg,#587d28,#e6a51a);
+  --head:'Poppins','Helvetica Neue',Helvetica,Arial,sans-serif; --body:'Lora',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --gutter:clamp(16px,4vw,48px);
+}
+:root[data-theme="light"]{--t-bg:#FFFFFF;--t-surface:#FBF3E4;--t-surface-strong:#FFFFFF;--t-bar:rgba(255,255,255,.94);--t-line:#E8DCC6;--t-frame:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.bar .t-theme{display:none !important}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:14px 20px;border:1px solid var(--ink);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.arrow{width:12px;height:12px;flex:none}
+.bar{position:sticky;top:0;z-index:20;display:grid;align-items:center;gap:28px;padding:14px var(--gutter);background:var(--t-bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--mono)}
+.bar::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);background:var(--t-neon)}
+.mark{font-family:'Anton','Impact',sans-serif;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--t-ink)}
+.mark-glyph{width:21px;height:28px;background:currentColor;display:inline-block;flex:none;-webkit-mask:url(img/land-of-geb-mark.svg) center/contain no-repeat;mask:url(img/land-of-geb-mark.svg) center/contain no-repeat}
+.clock{font-size:12px;line-height:1.4;color:var(--t-muted);text-align:right;white-space:nowrap}
+.clock b{color:var(--t-ink);font-weight:500}
+
+.wrap{max-width:880px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--head);color:var(--brown);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.k{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+p{margin:.5em 0}
+.crumb{padding-top:22px}
+.crumb a{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+
+/* cover: the Aye cover, in her colors */
+.cover{margin-top:14px;border-radius:14px;color:var(--cream);background:linear-gradient(180deg,#587d28 0%,#3e1c0f 92%);padding:clamp(22px,4vw,38px);position:relative;overflow:hidden}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#f3dfb8}
+.cover .logo{width:54px;height:60px;border-radius:7px;background:#fdeed7 url(img/buzzoff/logo.png) center/cover;flex:none}
+.cover h1{color:var(--cream);font-size:clamp(30px,5.4vw,52px);line-height:1.04;margin:clamp(26px,5vw,46px) 0 0;max-width:640px}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.cover .sub{font:400 clamp(15px,2vw,18px)/1.45 var(--head);color:#f3dfb8;max-width:560px;margin-top:14px}
+.cover .spark{height:6px;width:150px;background:var(--bar);margin-top:22px;border-radius:3px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid rgba(254,240,218,.35)}
+.facts div{padding:14px 12px 0 0}
+.facts b{display:block;font:700 clamp(24px,3.6vw,34px)/1 var(--head);color:var(--cream)}
+.facts span{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#f3dfb8;margin-top:6px}
+.draft{margin:14px 0 0;font:500 12px var(--mono);border:1px dashed #C4402E;color:#C4402E;border-radius:8px;padding:6px 12px}
+
+/* contents */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.toc a{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border:1px solid var(--line);border-radius:99px;color:var(--brown)}
+.toc a:hover{border-color:var(--green);color:var(--leaf)}
+.toc a b{color:var(--green);font-weight:600;margin-right:5px}
+
+/* chapters: thin accent bar over the heading, kicker underneath, like an Aye chapter */
+.ch{padding-top:clamp(36px,6vw,56px);scroll-margin-top:68px}
+.ch h2{position:relative;padding-top:20px;font-size:clamp(22px,3vw,28px);line-height:1.12;letter-spacing:-.03em}
+.ch h2::before{content:"";position:absolute;top:0;left:0;width:64px;height:5px;background:var(--bar);border-radius:3px}
+.ch .k{display:block;margin-bottom:6px}
+.lede{font:400 clamp(15px,1.9vw,17px)/1.5 var(--head);color:#4a2f20;margin:12px 0 4px;max-width:640px}
+h3{font-size:15px;margin:22px 0 4px}
+h4{font:600 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
+
+.note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;margin:14px 0}
+.note b.t{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:2px}
+.note.warn{background:#FBEED6;border-color:#E8C98B}.note.warn b.t{color:var(--goldtxt)}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;line-height:1.45}
+th{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;border-bottom:1.5px solid var(--brown);padding:6px 10px 5px 0}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+td:first-child{font-family:var(--head);font-weight:500;font-size:13.5px;color:var(--brown)}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor;border-radius:99px;white-space:nowrap}
+.tag.ok{background:#E5EFD3;border-color:#B7CF8F;color:#3f5d17}
+.tag.wait{background:#FBE7B5;border-color:#E6C06A;color:#7a5000}
+.tag.open{background:#F1E4D0;border-color:#D8BE9A;color:#6b4a35}
+
+/* clause boxes */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.clause{border:1px solid var(--line);border-left:3px solid var(--green);padding:10px 14px 12px;background:#fff;min-width:0}
+.clause h4{margin:0 0 4px;color:var(--leaf)}
+.clause p{font-size:14px;margin:0}
+
+/* pictures */
+.fig{margin:16px 0}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--cream)}
+.fig figcaption{font:400 12.5px/1.4 var(--mono);color:var(--mute);margin-top:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0}
+.duo .fig{margin:0}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-start;margin:16px 0}
+.phones .fig{margin:0;width:min(46%,230px)}
+.phones .fig img{border-radius:18px;border:5px solid var(--brown)}
+.photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.swatches div{border:1px solid var(--line);border-radius:8px;overflow:hidden;font:500 11px var(--mono);color:var(--mute);min-width:0}
+.swatches i{display:block;height:46px}
+.swatches span{display:block;padding:6px 8px}
+.swatches b{display:block;font:600 12px var(--head);color:var(--brown)}
+.brandrow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}
+.brandrow img{width:130px;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+
+/* timeline */
+.tl{border:1px solid var(--line);border-radius:10px;background:#fff;padding:18px 16px 14px;margin:14px 0}
+.tl-track{position:relative;height:6px;border-radius:6px;background:var(--bar);margin:8px 6px 0}
+.tl-track i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid var(--brown)}
+.tl-days{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--mute);margin-top:8px}
+.tl ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 22px;margin-top:16px}
+.tl li{font-size:14px;min-width:0}
+.tl li b{display:block;font:500 11.5px var(--mono);color:var(--brown)}
+
+/* the seven steps */
+.s7{border-top:1.5px solid var(--brown);margin-top:14px}
+.s7>div{display:grid;grid-template-columns:34px minmax(0,3fr) minmax(0,8fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.s7 b{font:500 12px var(--mono);color:var(--green)}
+.s7 h4{margin:0;font:600 14px var(--head);letter-spacing:-.01em;text-transform:none;color:var(--brown)}
+.s7 p{margin:0;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid var(--brown);color:var(--brown);font:600 13.5px var(--head)}
+.pill.solid{background:var(--brown);color:#fff}
+.end{text-align:center;padding-block:clamp(40px,7vw,64px)}
+.end h2{font-size:clamp(22px,3vw,30px)}
+.end p{color:var(--mute);margin:8px auto 18px;max-width:480px}
+.end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{padding:32px var(--gutter) 20px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:var(--gutter);border-top:1px solid var(--line);font:400 13px/1.6 var(--mono)}
+.f-col h4{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brown);margin:0 0 8px}
+.f-col a{display:block;margin-bottom:4px}
+.fine{grid-column:1/-1;color:var(--mute);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr 1fr}
+  .board{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .swatches{grid-template-columns:1fr 1fr}
+  .s7>div{grid-template-columns:30px minmax(0,1fr)}.s7 p{grid-column:2}
+  .brandrow{grid-template-columns:90px minmax(0,1fr)}.brandrow img{width:90px}
+  footer{grid-template-columns:1fr}
+  .tbl{overflow-x:auto}
+}
+</style>
+<link rel="stylesheet" href="refine.css">
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js');</script>
+
+<header class="bar" id="bar">
+  <a class="mark" href="index.html" aria-label="Land of Geb — home"><span class="mark-glyph"></span>LAND OF GEB_</a>
+  <nav class="nav"><a href="index.html">Home</a></nav>
+  <div class="clock">CHRISTIANSTED<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
+  <a class="btn solid" href="request.html?src=buzzoff-top">Request <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="capabilities.html">← Capabilities</a></div>
+
+  <!-- Cover -->
+  <section class="cover rv">
+    <div class="cover-top"><span>Case study · Land of Geb</span><span class="logo" role="img" aria-label="Akilah's BuzzOff logo"></span></div>
+    <h1>From an expiring website to her own store in <em>13 days.</em></h1>
+    <p class="sub">Akilah's BuzzOff sells plant-based insect repellent in the U.S. Virgin Islands and Texas. We moved her to her own Shopify store, with a website built in her colors.</p>
+    <div class="spark"></div>
+    <div class="facts">
+      <div><b>13</b><span>days to a live site</span></div>
+      <div><b>19</b><span>days to payments on</span></div>
+      <div><b>14</b><span>products and sizes</span></div>
+      <div><b>8</b><span>handbook parts</span></div>
+    </div>
+  </section>
+
+  <nav class="toc rv" aria-label="Contents">
+    <a href="#brief"><b>01</b>The brief</a><a href="#store"><b>02</b>The Shopify set-up</a><a href="#website"><b>03</b>The custom website</a><a href="#brand"><b>04</b>The brand</a><a href="#time"><b>05</b>How long</a><a href="#steps"><b>06</b>The seven steps</a><a href="#hers"><b>07</b>What she holds</a>
+  </nav>
+
+  <!-- 01 -->
+  <section class="ch" id="brief">
+    <h2 class="rv"><span class="k">01 · The brief</span>She needed a store she owned, before the old site ran out.</h2>
+    <p class="lede rv">Her business sold on Squarespace, taking payments through Stripe and PayPal. The site ran out on 24 November. We started from her operations handoff and looked for what would break first.</p>
+    <div class="tbl rv"><table>
+      <tr><th>What we found</th><th>Why it mattered</th><th>What we did</th></tr>
+      <tr><td>The site was about to expire</td><td>No site means no sales, and her domain would be at risk.</td><td>Built the new store first, then moved the domain across.</td></tr>
+      <tr><td>Every scent sold as two separate listings</td><td>Oil and water versions looked like duplicates, and stock counts did not add up.</td><td>One spray product with two choices, scent and base. Twelve options, one price.</td></tr>
+      <tr><td>Claims no one had checked</td><td>A wrong word on a product page can cost a seller trust, or a fine.</td><td>Took out the wrong claim. Flagged the rest for her to confirm.</td></tr>
+      <tr><td>No written way to run it</td><td>All of it lived in her head.</td><td>A handbook, guides and a dashboard she can run on her own.</td></tr>
+    </table></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="ch" id="store">
+    <h2 class="rv"><span class="k">02 · The Shopify set-up</span>Her own store, set up properly, with every step marked.</h2>
+    <p class="lede rv">Everything below sits in her account, under her login. Anything only she can do, like her identity and bank details, was left to her and marked as hers.</p>
+    <div class="tbl rv"><table>
+      <tr><th>Part</th><th>What is set</th><th>Status</th></tr>
+      <tr><td>Store and plan</td><td>Her own Shopify store on a Basic plan, named “Akilah's BuzzOff”.</td><td><span class="tag ok">Done</span></td></tr>
+      <tr><td>Products</td><td>Spray: six scents (citronella, peppermint, lavender, neem, lemongrass, eucalyptus) in oil or water base, $12. Outdoor candle: large $15, small $7. Thirteen photos, matched to their scents.</td><td><span class="tag ok">Done</span></td></tr>
+      <tr><td>Her domain</td><td>akilahsbuzzoffglobal.com and www connected with three DNS records.</td><td><span class="tag ok">Done</span></td></tr>
+      <tr><td>Shipping</td><td>Standard $5.50, free from $50. Express switched off. The Virgin Islands are covered as part of the U.S. market.</td><td><span class="tag ok">Done</span></td></tr>
+      <tr><td>Payments</td><td>Shopify Payments on, accepting payments and paying out to her.</td><td><span class="tag ok">Done</span></td></tr>
+      <tr><td>Checkout test</td><td>Cart and checkout run end to end with a Virgin Islands address, stopped before payment. Shipping read $5.50 on the candle and free on five sprays.</td><td><span class="tag ok">Done</span></td></tr>
+      <tr><td>Wholesale</td><td>A wholesale page with a request form, in her main menu.</td><td><span class="tag ok">Done</span></td></tr>
+      <tr><td>Abandoned-checkout email</td><td>Created and switched on. Shopify still has to clear the store to send it.</td><td><span class="tag wait">Waiting on Shopify</span></td></tr>
+      <tr><td>First paid order</td><td>A real card, to prove the whole chain.</td><td><span class="tag open">Hers</span></td></tr>
+      <tr><td>Sales tax</td><td>Texas permit and Virgin Islands gross receipts.</td><td><span class="tag open">Hers</span></td></tr>
+      <tr><td>Package weights</td><td>Real weights and box sizes, so shipping labels price correctly.</td><td><span class="tag open">Hers</span></td></tr>
+    </table></div>
+    <div class="note rv"><b class="t">Why show the open items</b>Selling a project honestly means saying where it stands. The open items belong to her or to Shopify, and each one has a name next to it.</div>
+  </section>
+
+  <!-- 03 -->
+  <section class="ch" id="website">
+    <h2 class="rv"><span class="k">03 · The custom website</span>One theme, built for her, not a template with a new logo.</h2>
+    <p class="lede rv">We wrote the theme from scratch in her brand: her beach photo on the home page, a scent picker that fits how she sells, and a cart that shows how close a customer is to free shipping.</p>
+    <figure class="fig rv"><img src="img/buzzoff/shot-home.jpg" alt="The Akilah's BuzzOff home page on a computer" loading="lazy"><figcaption>Home: her headline, her photo, a button straight to the spray, and the six scents one tap away.</figcaption></figure>
+    <figure class="fig rv"><img src="img/buzzoff/shot-product.jpg" alt="The spray product page" loading="lazy"><figcaption>Product: pick a scent, then say how many of each base. The photo changes with the scent.</figcaption></figure>
+    <div class="phones rv">
+      <figure class="fig"><img src="img/buzzoff/phone-home.jpg" alt="The home page on a phone" loading="lazy"><figcaption>On a phone: home.</figcaption></figure>
+      <figure class="fig"><img src="img/buzzoff/phone-product.jpg" alt="The product page on a phone" loading="lazy"><figcaption>On a phone: product.</figcaption></figure>
+    </div>
+    <div class="board rv">
+      <div class="clause"><h4>Built for how she sells</h4><p>One spray, six scents, two bases. Customers choose the quantity of each base at once, instead of adding twelve products.</p></div>
+      <div class="clause"><h4>Built to sell more</h4><p>A free-shipping bar in the cart. Free from $50, so five sprays clear it.</p></div>
+      <div class="clause"><h4>Built to keep</h4><p>Her wholesale page, contact page, catalog, search and an error page, all in her style. The code sits in a private repository, ready to hand to her.</p></div>
+    </div>
+    <h4 class="rv">Her photos, sorted to the scent</h4>
+    <div class="photos rv">
+      <img src="img/buzzoff/p-citronella-oil-base.jpg" alt="Citronella spray" loading="lazy"><img src="img/buzzoff/p-peppermint-oil-base.jpg" alt="Peppermint spray" loading="lazy"><img src="img/buzzoff/p-lavender-water-base.jpg" alt="Lavender spray" loading="lazy"><img src="img/buzzoff/p-neem-oil-base.jpg" alt="Neem spray" loading="lazy"><img src="img/buzzoff/p-eucalyptus-water-base.jpg" alt="Eucalyptus spray" loading="lazy"><img src="img/buzzoff/p-outdoor-soy-candle.jpg" alt="Outdoor insect repellent candle" loading="lazy">
+    </div>
+    <figure class="fig rv"><img src="img/buzzoff/shot-catalog.jpg" alt="The catalog page" loading="lazy"><figcaption>Catalog: the spray and the candle, with the “from” price on the candle.</figcaption></figure>
+  </section>
+
+  <!-- 04 -->
+  <section class="ch" id="brand">
+    <h2 class="rv"><span class="k">04 · The brand</span>Her label, carried onto every screen.</h2>
+    <p class="lede rv">We took the palette from her own label and kept her line, “Repel the pests, not the planet.”</p>
+    <div class="brandrow rv"><img src="img/buzzoff/logo.png" alt="Akilah's BuzzOff label" loading="lazy"><p>Her logo and bottle label set the colors. Her scent names and short, plain claims set the voice. A claim we could not back up, a mention of biodegradability, came out.</p></div>
+    <div class="swatches rv">
+      <div><i style="background:#3e1c0f"></i><span><b>Brown</b>#3e1c0f</span></div>
+      <div><i style="background:#587d28"></i><span><b>Leaf</b>#587d28</span></div>
+      <div><i style="background:#e6a51a"></i><span><b>Gold</b>#e6a51a</span></div>
+      <div><i style="background:#fef0da"></i><span><b>Cream</b>#fef0da</span></div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="ch" id="time">
+    <h2 class="rv"><span class="k">05 · How long it took</span>Thirteen days to live. Nineteen to payments.</h2>
+    <div class="tl rv">
+      <div class="tl-track" aria-hidden="true"><i style="left:0%"></i><i style="left:21%"></i><i style="left:63%"></i><i style="left:68%"></i><i style="left:79%"></i><i style="left:100%"></i></div>
+      <div class="tl-days" aria-hidden="true"><span>19 Nov</span><span>8 Dec</span></div>
+      <ol>
+        <li><b>19 Nov · day 0</b>Read her operations handoff. Theme, dashboard and handbook started.</li>
+        <li><b>20–23 Nov</b>Her logo, copy and 13 product photos in. Catalog set as 6 scents × 2 bases.</li>
+        <li><b>1 Dec</b>Home page simplified. A wrong product claim taken out.</li>
+        <li><b>2 Dec · day 13</b>Theme published, domain connected, store launched.</li>
+        <li><b>3–4 Dec</b>Wholesale page, her own edits, shipping set, launch pack sent.</li>
+        <li><b>8 Dec · day 19</b>Payments on. Cart and checkout tested. Free-shipping bar added.</li>
+      </ol>
+    </div>
+    <p class="lede rv" style="font-size:14px">We did not track hours on this job, so we show days, from the first read of her handoff to payments switched on.</p>
+  </section>
+
+  <!-- 06 -->
+  <section class="ch" id="steps">
+    <h2 class="rv"><span class="k">06 · The seven steps</span>How the job ran through our seven services.</h2>
+    <div class="s7 rv">
+      <div><b>01</b><h4>Readiness Decomposition</h4><p>Read the handoff and ranked what would break first: the expiring site, doubled listings, stock counts that did not add up, unchecked claims.</p></div>
+      <div><b>02</b><h4>Market and Supply Readiness</h4><p>Set the catalog, the prices, the shipping rule and the market: one spray in 12 options at $12, a candle in two sizes, $5.50 shipping, free from $50, the Virgin Islands covered, a wholesale page. Open: package weights and sales tax.</p></div>
+      <div><b>03</b><h4>Project Mapping</h4><p>A dated path from draft to store, to domain, to launch, to payments, with a launch checklist so each step waited only on what it had to.</p></div>
+      <div><b>04</b><h4>Continuity and Communications</h4><p>The domain moved with three records. The theme was kept in a private repository for handover. An abandoned-checkout email was set up. One launch email carried everything she needed.</p></div>
+      <div><b>05</b><h4>Talent Management</h4><p>Every owner-only step marked as hers (identity, bank, plan, passwords), so nothing waited on us that belonged in her hands.</p></div>
+      <div><b>06</b><h4>Brand and Voice</h4><p>The store re-skinned to her label and her line. Claims flagged for her to confirm. The wrong one removed.</p></div>
+      <div><b>07</b><h4>Teaching and Training</h4><p>A handbook in eight parts, a Start Here page, and a plain guide to running the store day to day.</p></div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="ch" id="hers">
+    <h2 class="rv"><span class="k">07 · What she holds</span>The store, the keys and the instructions.</h2>
+    <div class="board rv">
+      <div class="clause"><h4>The store</h4><p>On her own domain, under her own login, taking payments.</p></div>
+      <div class="clause"><h4>The handbook</h4><p>Eight parts: Start here, Who we are, The store, Running the business, The dashboard, Working with Claude, Go-live and compliance, Forms and reference.</p></div>
+      <div class="clause"><h4>The dashboard</h4><p>One file that reads her Shopify exports and shows sales, orders, inventory and customers. It runs on her own computer, so nothing is uploaded.</p></div>
+    </div>
+    <div class="note rv"><b class="t">Also handed over</b>A launch status document, a list of pay links for her products, and the theme code in a private repository, ready to transfer to her account.</div>
+  </section>
+
+  <section class="end">
+    <h2 class="rv">Want this for your business?</h2>
+    <p class="rv">Tell us what is going wrong and the date you need it ready by. We answer by email.</p>
+    <div class="row rv">
+      <a class="pill solid" href="request.html?service=readiness-decomposition&src=buzzoff">I have a business →</a>
+      <a class="pill" href="capabilities.html">← Capabilities</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="co"><b>Land of Geb, LLC</b><br>Registered in Pennsylvania.<br>Operating in Christiansted, St. Croix, U.S. Virgin Islands.<br>Local time: <span id="sysdate">—</span></div>
+  <div class="f-col"><h4>Land of Geb</h4><a href="index.html">Home</a><a href="capabilities.html">Capabilities</a><a href="about.html">About</a><a href="team.html">Team</a><a href="request.html">Request</a></div>
+  <div class="f-col"><h4>More</h4><a href="why-crypto.html">Why crypto</a><a href="shop.html">Shop</a><a href="privacy.html">Privacy</a><a href="mailto:bixxville@proton.me">bixxville@proton.me</a></div>
+  <p class="fine">Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(x => io.observe(x));
+  const tick = () => { const t = window.gebTime ? gebTime() : null; if (!t) return;
+    const c = document.getElementById('clock'); if (c) c.textContent = t.time;
+    const s = document.getElementById('sysdate'); if (s) s.textContent = t.full; };
+  tick(); setInterval(tick, 30000);
+  const bar = document.getElementById('bar');
+  addEventListener('scroll', () => { const d = document.documentElement; bar.style.setProperty('--progress', (scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'); }, { passive: true });
+})();
+</script>
+</body>
+</html>

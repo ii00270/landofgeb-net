@@ -15,12 +15,14 @@ window.gebTime = (d = new Date()) => {
   const EMAIL = 'bixxville@proton.me';   // the one public address (decided 23 Oct 2026)
   const LINKS = [
     ['index.html', 'Home'],
-    ['services.html', 'How it works'],
+    ['capabilities.html', 'Capabilities'],
     ['about.html', 'About'],
     ['team.html', 'Team'],
     ['request.html', 'Request'],
   ];
-  const here = location.pathname.split('/').pop() || 'index.html';
+  const here = location.pathname.split('/').pop() || 'index.html'
+  // How it works and the breakdowns sit behind Capabilities, so the menu marks Capabilities there.
+  const herePage = ['services.html', 'breakdown.html'].includes(here) ? 'capabilities.html' : here;
   const bar = document.querySelector('.bar');
   if (!bar) return;
 
@@ -41,7 +43,7 @@ window.gebTime = (d = new Date()) => {
     <nav class="menu-links">
       ${LINKS.map(([href, name], i) => {
         const ext = href.startsWith('http');
-        const cur = !ext && href === here ? ' aria-current="page"' : '';
+        const cur = !ext && href === herePage ? ' aria-current="page"' : '';
         return `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}${cur} style="transition-delay:${0.12 + i * 0.05}s"><small>0${i + 1}</small>${name}</a>`;
       }).join('')}
     </nav>
