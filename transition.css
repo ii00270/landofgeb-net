@@ -1,0 +1,16 @@
+/* Page transitions: a curtain wipes up over the page, the next page lifts it away.
+   Brand ink with the neon line on both edges. Skipped for reduced motion. */
+html::before{content:"LAND OF GEB_";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
+  display:grid;place-items:center;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:600;font-size:clamp(18px,2.6vw,28px);letter-spacing:.14em;color:#EEF1EC;
+  background:
+    linear-gradient(90deg,#F3E516,#E86553 50%,#2A878F) top/100% 3px no-repeat,
+    linear-gradient(90deg,#F3E516,#E86553 50%,#2A878F) bottom/100% 3px no-repeat,
+    #0b1a20;
+  clip-path:inset(100% 0 0 0);visibility:hidden}
+html.lg-leaving::before{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
+html.lg-cover::before{visibility:visible;clip-path:inset(0 0 0 0);transition:none}
+html.lg-cover.lg-arrive::before{clip-path:inset(0 0 100% 0);transition:clip-path .62s cubic-bezier(.7,0,.2,1) .12s}
+/* the new page rises in under the lifting curtain */
+html.lg-arrive main{animation:lgRise .8s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes lgRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html::before{display:none}html.lg-arrive main{animation:none}}

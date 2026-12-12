@@ -7,7 +7,7 @@
 <meta name="description" content="How Land of Geb moved Akilah's BuzzOff from an expiring website to her own Shopify store, with a custom theme, in 13 days.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <script>document.documentElement.setAttribute('data-theme','light');/* case studies are always white */</script>
 <link rel="stylesheet" href="site.css">
@@ -17,7 +17,7 @@
 :root{
   --ink:#2d1a10; --brown:#3e1c0f; --paper:#FFFFFF; --card:#FBF3E4; --cream:#fef0da; --line:#E8DCC6; --mute:#7a5a45;
   --green:#587d28; --leaf:#47661f; --gold:#e6a51a; --goldtxt:#8a5d00; --bar:linear-gradient(90deg,#587d28,#e6a51a);
-  --head:'Poppins','Helvetica Neue',Helvetica,Arial,sans-serif; --body:'Lora',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --head:'Hanken Grotesk',Arial,sans-serif; --body:'Hanken Grotesk',Georgia,serif; --mono:'Hanken Grotesk',ui-monospace,Menlo,monospace;
   --gutter:clamp(16px,4vw,48px);
 }
 :root[data-theme="light"]{--t-bg:#FFFFFF;--t-surface:#FBF3E4;--t-surface-strong:#FFFFFF;--t-bar:rgba(255,255,255,.94);--t-line:#E8DCC6;--t-frame:none}
@@ -31,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .arrow{width:12px;height:12px;flex:none}
 .bar{position:sticky;top:0;z-index:20;display:grid;align-items:center;gap:28px;padding:14px var(--gutter);background:var(--t-bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--mono)}
 .bar::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);background:var(--t-neon)}
-.mark{font-family:'Anton','Impact',sans-serif;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--t-ink)}
+.mark{font-family:'Hanken Grotesk','Impact',sans-serif;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--t-ink)}
 .mark-glyph{width:21px;height:28px;background:currentColor;display:inline-block;flex:none;-webkit-mask:url(img/land-of-geb-mark.svg) center/contain no-repeat;mask:url(img/land-of-geb-mark.svg) center/contain no-repeat}
 .clock{font-size:12px;line-height:1.4;color:var(--t-muted);text-align:right;white-space:nowrap}
 .clock b{color:var(--t-ink);font-weight:500}
@@ -151,6 +151,8 @@ footer{padding:32px var(--gutter) 20px;display:grid;grid-template-columns:minmax
 }
 </style>
 <link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="transition.css">
+<script src="transition.js"></script>
 </head>
 <body class="no-js">
 <script>document.body.classList.replace('no-js','js');</script>

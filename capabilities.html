@@ -7,7 +7,7 @@
 <meta name="description" content="What Land of Geb plans and gets done: seven capabilities in four areas, from finding where an operation breaks first to teaching a team to run it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <script>document.documentElement.setAttribute('data-theme','light');/* Capabilities is always white */</script>
 <link rel="stylesheet" href="site.css">
@@ -37,7 +37,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:400;color:var(--ink);text-wrap:bala
 .bar{position:sticky;top:0;z-index:20;display:grid;align-items:center;gap:28px;padding:14px var(--gutter);
   background:var(--t-bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--mono)}
 .bar::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);background:var(--neon)}
-.mark{font-family:'Anton','Impact','Arial Narrow',sans-serif;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink)}
+.mark{font-family:'Hanken Grotesk','Impact','Arial Narrow',sans-serif;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink)}
 .mark-glyph{width:21px;height:28px;background:currentColor;display:inline-block;flex:none;-webkit-mask:url(img/land-of-geb-mark.svg) center/contain no-repeat;mask:url(img/land-of-geb-mark.svg) center/contain no-repeat}
 .clock{font-size:12px;line-height:1.4;color:var(--soft);text-align:right;white-space:nowrap}
 .clock b{color:var(--ink);font-weight:500}
@@ -113,6 +113,55 @@ h1,h2,h3{font-family:var(--sans);font-weight:400;color:var(--ink);text-wrap:bala
 .cred .lbl{display:block;margin-bottom:3px}
 .cred p{color:var(--ink);font-weight:400;font-size:15px;line-height:1.5}
 
+
+#ways .caps{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){#ways .caps{grid-template-columns:1fr}}
+/* in-page jump row */
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.jump a{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--ink);font-weight:400;background:var(--t-surface-strong);transition:border-color .2s}
+.jump a:hover{border-color:var(--t-pink)}
+.area-note{margin-top:16px;color:var(--soft);font-size:14.5px}
+.area-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--t-pink)}
+/* the dial section */
+.area .mv{margin-top:26px}
+.area .goals{margin-top:22px}
+.area .goal{background:var(--card);font-weight:300}
+.area .goal b{font-family:var(--sans);font-weight:500;font-size:19px;text-transform:none;letter-spacing:-.005em;margin-bottom:4px}
+.area .goal p{font-size:14px}
+/* the guide: three questions, one answer */
+.guide{border:1px solid var(--line);border-radius:14px;background:var(--card);position:relative;max-width:900px;margin:26px auto 0;overflow:hidden}
+.guide::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon)}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.g-prog{display:flex;gap:6px;flex:1;max-width:200px}
+.g-prog i{flex:1;height:3px;background:var(--line);transition:background .25s}
+.g-prog i.on{background:var(--neon)}
+.g-back{background:none;border:0;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:4px 0}
+.g-back[hidden]{display:none}
+.g-body{padding:26px 24px 30px;min-height:340px}
+.g-q{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin-bottom:20px}
+.g-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g-opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-opt{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--t-surface-strong);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:15px 17px;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.g-opt b{font-weight:500;font-size:15px}
+.g-opt span{font-size:13.5px;color:var(--soft)}
+.g-opt:hover,.g-opt:focus-visible{border-color:var(--t-pink);outline:none}
+.g-res h3{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin-bottom:14px}
+.g-res p{color:var(--body);max-width:620px;margin-bottom:10px}
+.g-res p b{color:var(--ink);font-weight:500}
+.g-res .g-you{font-size:13.5px;color:var(--soft);margin-bottom:16px}
+.g-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+/* questions */
+.faq{max-width:820px;margin-top:22px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-size:16.5px;font-weight:400;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:6px;top:11px;font-size:22px;font-weight:300}
+.faq details[open] summary::after{content:'–'}
+.faq details p{padding:0 36px 18px 0;color:var(--body);max-width:680px}
+.faq a{text-decoration:underline;text-decoration-color:var(--t-pink);text-underline-offset:3px}
+@media (max-width:820px){.g-opts,.g-opts.three{grid-template-columns:1fr}.g-body{min-height:0;padding:22px 18px 24px}.g-top{padding:14px 18px}}
+
 /* keep reading: four compact tiles */
 .rel{background:var(--card);border-top:1px solid var(--line);padding-block:clamp(30px,5vw,46px)}
 .rel h2{text-align:center;font-size:clamp(20px,2.4vw,24px);margin-bottom:16px}
@@ -121,7 +170,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:400;color:var(--ink);text-wrap:bala
 .rel-art{aspect-ratio:16/9;border-radius:8px;background:var(--t-band);position:relative;overflow:hidden;border:1px solid var(--line)}
 .rel-art.bz{background:linear-gradient(160deg,#587d28,#3e1c0f)}
 .rel-art::after{content:"";position:absolute;left:16%;right:16%;bottom:16%;height:2px;border-radius:2px;background:var(--neon);transition:left .3s,right .3s}
-.rel-art span{position:absolute;inset:0;display:grid;place-items:center;font-family:'Anton',Impact,sans-serif;font-size:clamp(15px,1.9vw,20px);color:var(--t-band-ink);letter-spacing:.03em;padding-bottom:8px}
+.rel-art span{position:absolute;inset:0;display:grid;place-items:center;font-family:'Hanken Grotesk',Impact,sans-serif;font-size:clamp(15px,1.9vw,20px);color:var(--t-band-ink);letter-spacing:.03em;padding-bottom:8px}
 .rel-grid a:hover .rel-art::after{left:8%;right:8%}
 .rel-grid h3{font-size:14px;margin-top:8px;line-height:1.25}
 .rel-grid small{display:block;color:var(--soft);font-size:12px;line-height:1.35}
@@ -157,10 +206,13 @@ footer .co b{color:var(--ink);font-weight:500}
 }
 </style>
 <link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="move.css">
 <link rel="stylesheet" href="os-brand.css">
 <style>.bar .t-theme{display:none !important}
 /* white, not the bone of the light theme */
 :root[data-theme="light"]{--t-bg:#FFFFFF;--t-surface:#F7F8F6;--t-surface-strong:#FFFFFF;--t-bar:rgba(255,255,255,.94);--t-line:#E3E6E3;--t-frame:none}</style>
+<link rel="stylesheet" href="transition.css">
+<script src="transition.js"></script>
 </head>
 <body class="no-js">
 <script>document.body.classList.replace('no-js','js');</script>
@@ -189,6 +241,9 @@ footer .co b{color:var(--ink);font-weight:500}
       <div><span class="lbl">First step</span><span>$100, five working days</span></div>
       <div><span class="lbl">All of it</span><span><a href="#full">Full list ↓</a></span></div>
     </div>
+    <nav class="jump rv" aria-label="On this page">
+      <a href="#how">How it gets done</a><a href="#ways">Three ways we work</a><a href="#assess">The seven capabilities</a><a href="#find">Find your step</a><a href="#questions">Questions</a><a href="#full">Full list</a>
+    </nav>
   </section>
 
   <!-- 2 · The seven, as one strip in fix order -->
@@ -230,6 +285,48 @@ footer .co b{color:var(--ink);font-weight:500}
       <div class="row rv"><span class="lbl">What changes</span><p>You hold the weak points ranked and the fixes in order. Any fix you choose becomes steps our members carry out, and each step is checked against what “done” meant before it is paid.</p></div>
       <div class="row rv"><span class="lbl">Capabilities</span><ul>
         <li>Readiness Decomposition</li><li>Market and Supply Readiness</li><li>Project Mapping</li><li>Continuity and Communications</li><li>Talent Management</li><li>Brand and Voice</li><li>Teaching and Training</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 3b · How a move gets done: the dial (moved from the home page) -->
+  <section class="area wrap" id="how">
+    <div class="area-head">
+      <h2 class="rv">How a move gets done.</h2>
+      <p class="rv">Every move goes round the same six stops. We plan it. We open it to our members, one claims it and is awarded it, the work is checked, and only then is it paid. Turn the dial: drag it, scroll over it, use the arrow keys, or press play.</p>
+    </div>
+    <div class="mv rv" data-mv></div>
+    <div class="goals rv">
+      <button class="goal" type="button" data-mv-go="2"><b>Accessible</b><p>Anyone whose record fits can claim a step. The pay is shown first and is never bid down.</p><small>See stop 3, Claim</small></button>
+      <button class="goal" type="button" data-mv-go="4"><b>Verifiable</b><p>Every step is checked against what “done” meant before it started, by someone else, before anyone is paid.</p><small>See stop 5, Verify</small></button>
+      <button class="goal" type="button" data-mv-go="0"><b>Scalable</b><p>Work is sized in hours and broken into steps, so the same method runs a one-person shop or a large job, in any industry.</p><small>See stop 1, Plan</small></button>
+    </div>
+  </section>
+
+  <!-- 3c · Three ways we work (moved from the home page) -->
+  <section class="area wrap" id="ways">
+    <div class="area-head">
+      <h2 class="rv">Three ways we work.</h2>
+      <p class="rv">Each one ends in moves we open to our members, so the plan does not sit in a drawer: it gets done, step by step.</p>
+    </div>
+    <div class="caps">
+      <a class="cap rv" href="#find">
+        <div class="cap-n"><b>Invest</b></div>
+        <h3>We invest</h3>
+        <q>Time in your business, to fix how it runs and help it earn more.</q>
+        <span class="go">Find your first step</span>
+      </a>
+      <a class="cap rv" href="#market-and-supply-readiness">
+        <div class="cap-n"><b>Distribute</b></div>
+        <h3>We run distribution channels</h3>
+        <q>Shipping, buying, selling and wholesale, measured, so you can see how well a product sells worldwide.</q>
+        <span class="go">See Market and Supply Readiness</span>
+      </a>
+      <a class="cap rv" href="#readiness-decomposition">
+        <div class="cap-n"><b>Operate</b></div>
+        <h3>We strengthen operations</h3>
+        <q>Seven capabilities map how an operation really runs, find where it stalls, and put the fixes in order.</q>
+        <span class="go">Start with 01</span>
+      </a>
     </div>
   </section>
 
@@ -327,6 +424,36 @@ footer .co b{color:var(--ink);font-weight:500}
     </div>
   </section>
 
+  <!-- 5b · Find your step: three questions, one answer (moved from the home page) -->
+  <section class="area wrap" id="find">
+    <div class="area-head">
+      <h2 class="rv">Find your step. Three questions, one answer.</h2>
+      <p class="rv">Tell us what is going wrong. We show you the right first step and fill in your request for you. You can change anything before you send it.</p>
+    </div>
+    <div class="guide rv" id="guideBox">
+      <div class="g-top"><button class="g-back" id="gBack" type="button" hidden>← Back</button><span id="gCount">Question 1 of 3</span><div class="g-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+      <div class="g-body" id="gBody" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 5c · Questions (moved from the home page) -->
+  <section class="area wrap" id="questions">
+    <div class="area-head">
+      <h2 class="rv">Fair questions.</h2>
+      <p class="rv">What people ask before they decide.</p>
+    </div>
+    <div class="faq rv">
+      <details><summary>Why only $100?</summary><p>It is a first step, priced so you can try us without risk. We would rather earn the next step with a report you can use.</p></details>
+      <details><summary>Who does the work?</summary><p>Land of Geb plans it. The steps are done by members of our skilled network, who claim them and are awarded them on their record. The <a href="team.html">Team page</a> shows the network.</p></details>
+      <details><summary>Do you guarantee a result?</summary><p>No. We map, plan and see each step through to done or not done. We do not promise outcomes, and we will tell you plainly if this is not right for you.</p></details>
+      <details><summary>Do you do licensed work?</summary><p>No legal, medical, electrical or other work that needs a licence. We tell you so, and point you to someone who holds one. And if you are in an emergency right now, call for help first.</p></details>
+      <details><summary>How do I work with Land of Geb?</summary><p>Send a request and choose “work with the network” (18 or older). We send you your own invite, and you start with steps that fit your record.</p></details>
+      <details><summary>What do you need from me?</summary><p>A short request now, then a conversation about how your operation runs, and the people who run it.</p></details>
+      <details><summary>What happens to what I send?</summary><p>It goes to our team and we answer by email. The <a href="privacy.html">privacy page</a> says exactly how requests are handled.</p></details>
+      <details><summary>What if I need more than the report?</summary><p>Then we talk about it. <a href="services.html">The other services</a> build on the report, and each one is scoped in writing before anything starts.</p></details>
+    </div>
+  </section>
+
   <!-- 6 · Full list, laid out like credits -->
   <section class="full wrap" id="full">
     <h2 class="rv">Full list</h2>
@@ -339,7 +466,7 @@ footer .co b{color:var(--ink);font-weight:500}
       <div><span class="lbl">What you can hold</span><p>Written reports, supply briefs, dependency maps, action cards, field cards, rosters, brand sheets, templates, courses</p></div>
       <div><span class="lbl">Plans cover</span><p>Call trees, escalation ladders, shift handoffs, radio and offline channels, after-action reviews</p></div>
       <div><span class="lbl">Who does the work</span><p>Land of Geb plans it. Trusted members of our network carry it out.</p></div>
-      <div><span class="lbl">How you pay</span><p>Bank transfer, cash or check. Half to start, half on delivery.</p></div>
+      <div><span class="lbl">How you pay</span><p>Bank transfer, cash or check today, half to start and half on delivery. We settle in crypto: <a href="index.html#settled" style="text-decoration:underline;text-underline-offset:3px">how it works</a>.</p></div>
       <div><span class="lbl">What we don't do</span><p>Work that needs a licence: legal, medical, electrical and the like. We say so and point you on.</p></div>
       <div><span class="lbl">Based</span><p>Christiansted, St. Croix, U.S. Virgin Islands</p></div>
     </div>
@@ -351,7 +478,7 @@ footer .co b{color:var(--ink);font-weight:500}
       <h2 class="rv">Example work, and where next</h2>
       <div class="rel-grid">
         <a class="rv" href="buzzoff.html"><div class="rel-art bz"><span>BUZZOFF</span></div><h3>Case study</h3><small>A store in 13 days, in full</small></a>
-        <a class="rv" href="services.html"><div class="rel-art"><span>THE DIAL</span></div><h3>How it works</h3><small>Each service, step by step</small></a>
+        <a class="rv" href="#how"><div class="rel-art"><span>THE DIAL</span></div><h3>How it works</h3><small>Six stops, every move</small></a>
         <a class="rv" href="index.html#get"><div class="rel-art"><span>$100</span></div><h3>The first report</h3><small>An example, made-up numbers</small></a>
         <a class="rv" href="team.html"><div class="rel-art"><span>MEMBERS</span></div><h3>Team</h3><small>Who carries it out</small></a>
       </div>
@@ -395,14 +522,67 @@ footer .co b{color:var(--ink);font-weight:500}
 
 <script src="site.js"></script>
 <script src="theme.js"></script>
+<script src="move.js"></script>
 <script>
 (() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach(x => io.observe(x));
   const tick = () => { const t = window.gebTime ? gebTime() : null; if (!t) return;
     const c = document.getElementById('clock'); if (c) c.textContent = t.time;
     const s = document.getElementById('sysdate'); if (s) s.textContent = t.full; };
   tick(); setInterval(tick, 30000);
+
+  // ── The guide: three questions, one recommendation, and the request filled in ──
+  const Q = [
+    { key: 'problem', q: 'What goes wrong most?', opts: [
+      { v: 'stall',  t: 'Work stalls between people', s: 'Handoffs, waiting, things falling through', next: 'Continuity and Communications Plans' },
+      { v: 'busy',   t: 'We cannot keep up when it gets busy', s: 'Overload, backlog, one person holding it all', next: 'Talent Management' },
+      { v: 'order',  t: 'Nobody is sure of the order or the dates', s: 'Projects without a clear sequence', next: 'Project Mapping' },
+      { v: 'people', t: 'We need the right people and paperwork', s: 'Roles, qualifications, coverage', next: 'Talent Management' },
+      { v: 'new',    t: 'I am starting something new', s: 'A business, a service, a team', next: 'Readiness Decomposition' },
+      { v: 'teach',  t: 'My team needs to learn to run it', s: 'Teaching people a process', direct: 'teaching-and-training', directName: 'Teaching and Training' },
+    ] },
+    { key: 'when', q: 'When do you need it?', opts: [
+      { v: 'This month', t: 'This month', s: 'There is a date I am working to' },
+      { v: 'This quarter', t: 'In the next few months', s: 'I am planning ahead' },
+      { v: 'Just looking', t: 'Just looking', s: 'No date yet' },
+    ] },
+    { key: 'size', q: 'How big is it?', opts: [
+      { v: 'Just me', t: 'Just me', s: 'I run it myself' },
+      { v: 'A small team (2 to 10)', t: 'A small team', s: '2 to 10 people' },
+      { v: 'An organization (10 or more)', t: 'An organization', s: '10 people or more' },
+    ] },
+  ];
+  const ans = [], box = $('gBody'), back = $('gBack'), count = $('gCount'), prog = document.querySelectorAll('.g-prog i');
+  const head = i => { count.textContent = i < 3 ? `Question ${i + 1} of 3` : 'Your next step'; prog.forEach((p, k) => p.classList.toggle('on', k <= Math.min(i, 2))); back.hidden = i === 0; };
+  const ask = i => {
+    head(i);
+    const q = Q[i];
+    box.innerHTML = `<h3 class="g-q">${esc(q.q)}</h3><div class="g-opts${q.opts.length === 3 ? ' three' : ''}">${q.opts.map((o, k) => `<button class="g-opt" type="button" data-k="${k}"><b>${esc(o.t)}</b><span>${esc(o.s)}</span></button>`).join('')}</div>`;
+    box.querySelectorAll('.g-opt').forEach(b => b.addEventListener('click', () => { ans[i] = q.opts[+b.dataset.k]; i < 2 ? ask(i + 1) : result(); }));
+  };
+  const result = () => {
+    head(3);
+    const [p, w, z] = ans, direct = !!p.direct;
+    const svc = direct ? p.direct : 'readiness-decomposition';
+    const msg = `From the guide on the capabilities page. What goes wrong most: ${p.t}. Needed by: ${w.t}. Size: ${z.v}.`;
+    const href = `request.html?service=${svc}&src=capabilities-guide&msg=${encodeURIComponent(msg)}`;
+    const timing = w.v === 'This month' ? 'You need it this month, so send the request now. We answer by email.' : w.v === 'This quarter' ? 'You have some time. Send the request when you are ready.' : 'No date yet, so no rush. Look at the example report on the home page, then ask when you are ready.';
+    box.innerHTML = `<div class="g-res">
+      <p class="g-you">You told us: ${esc(p.t.toLowerCase())} · ${esc(w.t.toLowerCase())} · ${esc(z.v.toLowerCase())}.</p>
+      <h3>${direct ? 'Start with a conversation.' : 'Start with a Readiness Decomposition.'}</h3>
+      ${direct
+        ? `<p><b>${esc(p.directName)}</b> is built around your team. Tell us what they need to run, and we reply with a plan.</p>`
+        : `<p>It shows <b>where yours breaks first</b> and the <b>order to fix it</b>, in five working days, for <b>$100</b>. Every other service builds on it.</p>
+           <p>After that, the likely next step for you is <b>${esc(p.next)}</b>, scoped in writing and paid one step at a time.</p>`}
+      <p>${esc(timing)}</p>
+      <div class="g-acts"><a class="btn solid" href="${href}">${direct ? 'Ask about Teaching and Training' : 'Request my Readiness Decomposition'} <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a><button class="btn ghost" type="button" id="gAgain">Start over</button></div></div>`;
+    $('gAgain').addEventListener('click', () => { ans.length = 0; ask(0); });
+  };
+  back.addEventListener('click', () => { const i = ans.length >= 3 ? 2 : Math.max(0, ans.length - 1); ans.length = i; ask(i); });
+  ask(0);
   const bar = document.getElementById('bar');
   addEventListener('scroll', () => { const d = document.documentElement; bar.style.setProperty('--progress', (scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'); }, { passive: true });
 })();
