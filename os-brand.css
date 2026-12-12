@@ -25,16 +25,20 @@
 }
 /* ── light: the OS light theme ── */
 :root[data-theme="light"]{
-  --t-bg:#EEF1EC; --t-surface:#F6F8F4; --t-surface-strong:#FBFCFA;
-  --t-ink:#0b1a20; --t-text:#2a3d44; --t-muted:#4a5f66; --t-faint:#B9CBCB;
-  --t-line:#D3DEDD; --t-line-strong:#B9CBCB;
-  --t-bar:rgba(238,241,236,.94); --t-shadow:0 10px 30px rgba(11,26,32,.07);
+  --t-bg:#FFFFFF; --t-surface:#F3F6F3; --t-surface-strong:#FFFFFF;
+  --t-ink:#06141a; --t-text:#1b2e35; --t-muted:#3a4e55; --t-faint:#AFC2C2;
+  --t-line:#C6D3D2; --t-line-strong:#9DB3B3;
+  --t-bar:rgba(255,255,255,.96); --t-shadow:0 10px 30px rgba(11,26,32,.10);
   --t-band:#0b1a20; --t-band-ink:#EEF1EC; --t-band-text:#c4d3d2; --t-band-muted:#8fa6ac; --t-band-line:#1d3a45;
-  --t-green:#1E6F77; --t-bx-orange:#C4402E; --t-gold:#7D6B00; --t-on-green:#FFFFFF;
-  --t-frame:radial-gradient(70% 18% at 82% 0%,rgba(42,135,143,.10),transparent 72%),linear-gradient(180deg,#F6F8F4 0%,#EEF1EC 60%,#E6EBE5 100%);
+  --t-green:#17636B; --t-bx-orange:#C4402E; --t-gold:#7D6B00; --t-on-green:#FFFFFF;
+  --t-frame:none;
   --t-silver:linear-gradient(180deg,#0b1a20,#0b1a20);
-  --t-panel:rgba(11,26,32,.04);
-  --rf-glass:rgba(238,241,236,.86);
+  --t-panel:rgba(11,26,32,.05);
+  --rf-glass:rgba(255,255,255,.94);
+  /* richer neon on white: the yellow end is amber so it reads */
+  --t-yellow:#F5B800; --t-orange:#E24B34; --t-pink:#1B6F78;
+  --t-neon:linear-gradient(90deg,#F5B800 0%,#E24B34 50%,#1B6F78 100%);
+  --t-neon-v:linear-gradient(180deg,#F5B800 0%,#E24B34 50%,#1B6F78 100%);
   color-scheme:light;
 }
 /* the brand trio, both themes: the OS neon */
