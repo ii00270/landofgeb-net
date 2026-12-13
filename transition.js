@@ -1,61 +1,90 @@
 /* Page transitions. Loaded in <head> so the curtain is up before the first paint of the next page.
-   The koi is a 20,000-point sketch (400 x 400 space), drawn one frame per animation tick. */
+   The curtain shows the home rendering: a constellation drawing itself over the star-atlas engraving.
+   Six faces (a different constellation, part of the atlas and accent each time). The drawing carries on
+   across the page change, so it finishes on the new page. */
 (function () {
-  var root = document.documentElement, KEY = 'lg-tr', TKEY = 'lg-koi-t';
+  var root = document.documentElement, KEY = 'lg-tr', TKEY = 'lg-ren-t', AKEY = 'lg-ren-face';
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var go = false, t = 0, art = 0;
-  try { go = sessionStorage.getItem(KEY) === '1'; sessionStorage.removeItem(KEY); t = parseFloat(sessionStorage.getItem(TKEY)) || 0; art = parseInt(sessionStorage.getItem('lg-art'), 10) || 0; } catch (e) {}
+  var go = false, t = 0, face = 0;
+  try { go = sessionStorage.getItem(KEY) === '1'; sessionStorage.removeItem(KEY); t = parseFloat(sessionStorage.getItem(TKEY)) || 0; face = parseInt(sessionStorage.getItem(AKEY), 10) || 0; } catch (e) {}
 
-  var curtain = null, ctx = null, raf = 0, S = 400, scale = 1;
+  var CORAL = '#E86553', GOLD = '#F3E516', TEAL = '#2A878F';
+  // Each face: a constellation (stars: x, y, size; edges), where on the atlas it sits (y %), and its accent star.
+  var FACES = [
+    { n: 'URSA MAJOR',  y: '0%',   c: GOLD,  s: [[-.95,-.1,1.2],[-.65,-.02,1.3],[-.4,.02,1.3],[-.15,.08,1.1],[-.12,.4,1.2],[.3,.42,1.3],[.38,.1,1.5]], e: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]] },
+    { n: 'ORION',       y: '38%',  c: CORAL, s: [[.02,-.72,.8],[-.3,-.55,1.8],[.35,-.5,1.3],[-.1,.02,1.2],[.05,0,1.3],[.2,-.02,1.2],[-.3,.62,1.2],[.4,.55,1.8]], e: [[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]] },
+    { n: 'CASSIOPEIA',  y: '78%',  c: TEAL,  s: [[-.9,.1,1.3],[-.45,-.25,1.4],[-.05,.1,1.6],[.4,-.3,1.3],[.9,0,1.2]], e: [[0,1],[1,2],[2,3],[3,4]] },
+    { n: 'CRUX',        y: '100%', c: GOLD,  s: [[0,-.55,1.5],[0,.55,1.9],[-.42,.06,1.4],[.38,-.08,1.2],[.2,.25,.7]], e: [[0,1],[2,3]] },
+    { n: 'SCORPIUS',    y: '60%',  c: CORAL, s: [[.55,-.62,1.2],[.42,-.45,1.3],[.52,-.26,1.2],[.18,-.05,1.9],[.0,.12,1.2],[-.2,.35,1.3],[-.25,.58,1.2],[-.42,.72,1.3],[-.72,.62,1.5],[-.78,.42,1.1]], e: [[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]] },
+    { n: 'CYGNUS',      y: '20%',  c: TEAL,  s: [[0,-.8,1.7],[0,-.05,1.5],[0,.75,1.3],[-.6,-.05,1.2],[.6,-.12,1.2]], e: [[0,1],[1,2],[3,1],[1,4]] }
+  ];
+  var FIELD = [];
+  for (var q = 0; q < 150; q++) FIELD.push({ a: Math.random() * 6.2832, r: Math.sqrt(Math.random()), z: .25 + Math.random() * .75, ph: Math.random() * 6.2832 });
+
+  var curtain = null, ctx = null, raf = 0, W = 0, H = 0, last = 0, dark = true;
+  function isDark() {
+    var a = root.getAttribute('data-theme'), s = null;
+    try { s = localStorage.getItem('bx-theme'); } catch (e) {}
+    return (a || s || 'dark') !== 'light';
+  }
   function build() {
     if (curtain) return;
+    dark = isDark();
     curtain = document.createElement('div'); curtain.id = 'lg-curtain'; curtain.setAttribute('aria-hidden', 'true');
-    var cv = document.createElement('canvas');
-    var size = Math.min(Math.min(innerWidth, innerHeight) * .78, 440), dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = cv.height = Math.round(size * dpr);
-    scale = cv.width / S;
-    ctx = cv.getContext('2d');
-    curtain.appendChild(cv);
+    if (!dark) curtain.className = 'lt';
+    var at = document.createElement('div'); at.className = 'atlas'; at.style.setProperty('--y', FACES[face].y);
+    var vg = document.createElement('div'); vg.className = 'vig';
+    var cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    curtain.appendChild(at); curtain.appendChild(vg); curtain.appendChild(cv);
     root.appendChild(curtain);
-    loop();
+    last = 0; loop(performance.now());
   }
-  // Six koi layouts. Every fish is the same point-cloud sketch (20,000 points in a 400 x 400 space)
-  // drawn through its own position, turn, size, time offset and tint. i runs 19999..0.
-  var WHITE = '255,255,255', CORAL = '232,101,83', GOLD = '243,229,22';
-  function koiPt(i, t) {          // the original koi, y = i/898
-    var sin = Math.sin, cos = Math.cos, y = i / 898;
-    var k = ((y > 9 ? 4 : 8 - y) + sin(y)) * cos(i / 7), e = y / 5 - 9, d = Math.sqrt(k * k + e * e) - 4, c = d / 2 - t / 4;
-    return [(89 + k * k * 2) * sin(c) + 200, 79 * cos(c) + 200 + d * d * sin(t * 3 - d * 2) + 6 * sin(3 * k) + y / 19 * k * e * (1 - sin(e * 3 - d * 2))];
+  function star(x, y, r) {
+    ctx.beginPath();
+    for (var k = 0; k < 10; k++) { var rr = k % 2 ? r * .42 : r, a = -Math.PI / 2 + k * Math.PI / 5; ctx[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    ctx.closePath();
   }
-  function ribbonPt(i, t) {       // the second fish, y = i/598
-    var sin = Math.sin, cos = Math.cos, y = i / 598;
-    var k = (4 + sin(y * 2)) * cos(i / 7), e = y / 5 - 11, d = Math.sqrt(k * k + e * e);
-    var q = 99 + 3 * sin(3 * k) + y / 18 * k * (e + 2 * sin(t * 3 - d) + sin(e * 9)), c = d / 6 - e / 9 - t / 3 + sin(t * 3 - e * 3 - d * 2) / 9;
-    return [q * sin(c) + 200, q * cos(c) + 200];
-  }
-  var PI = Math.PI;
-  var SKETCHES = [
-    { step: PI / 90,  fish: [{ f: koiPt, a: .18 }] },                                                              // 1 · the original
-    { step: PI / 120, fish: [{ f: ribbonPt, a: .26 }] },                                                           // 2 · the second fish
-    { step: PI / 90,  fish: [{ f: koiPt, s: .7, n: 2, a: .3 }, { f: koiPt, r: PI, s: .7, ph: 1.3, n: 2, a: .3, col: CORAL }] },   // 3 · a pair circling
-    { step: PI / 90,  fish: [{ f: koiPt, x: 150, y: 140, r: -.5, s: .5, n: 4, a: .5 }, { f: koiPt, x: 250, y: 230, r: 2.4, s: .55, ph: 2, n: 4, a: .5, col: GOLD }, { f: koiPt, x: 170, y: 290, r: .4, s: .42, ph: 4, n: 4, a: .5, col: CORAL }] },   // 4 · a school of three
-    { step: PI / 90,  fish: [{ f: koiPt, x: 190, y: 190, r: .3, s: .85, n: 2, a: .26, col: CORAL }, { f: koiPt, x: 215, y: 215, r: .45, s: .7, ph: 2.5, n: 2, a: .2 }] },   // 5 · orange koi, white koi
-    { step: PI / 90,  fish: [{ f: koiPt, x: 120, y: 120, r: .8, s: .38, n: 4, a: .5, col: CORAL }, { f: koiPt, x: 285, y: 110, r: 2.6, s: .45, ph: 1.5, n: 4, a: .5 }, { f: koiPt, x: 110, y: 280, r: -1.4, s: .4, ph: 3, n: 4, a: .5, col: CORAL }, { f: koiPt, x: 270, y: 285, r: -2.5, s: .5, ph: 4.5, n: 4, a: .5 }] }   // 6 · a pond of four
-  ];
-  function frame() {
-    var sk = SKETCHES[art] || SKETCHES[0];
-    t += sk.step;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    for (var n = 0; n < sk.fish.length; n++) {
-      var o = sk.fish[n], tt = t + (o.ph || 0), st = o.n || 1;
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      ctx.translate(o.x || 200, o.y || 200); ctx.rotate(o.r || 0); ctx.scale(o.s || 1, o.s || 1); ctx.translate(-200, -200);
-      ctx.fillStyle = 'rgba(' + (o.col || WHITE) + ',' + o.a + ')';
-      for (var i = 19999; i >= 0; i -= st) { var p = o.f(i, tt); ctx.fillRect(p[0], p[1], 1, 1); }
+  var E = function (a) { return a * a * (3 - 2 * a); };
+  function frame(now) {
+    if (last) t += Math.min(.05, (now - last) / 1000); last = now;
+    var F = FACES[face], INK = dark ? '#EEF1EC' : '#0b1a20', PAPER = dark ? '#0b1a20' : '#ffffff', LNK = dark ? '168,210,203' : '11,26,32';
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2, dir = face % 2 ? -1 : 1, rot = dir * t * .05;
+    // the turning sky
+    for (var n = 0; n < FIELD.length; n++) {
+      var p = FIELD[n], ang = p.a + rot * (.4 + p.z), x = cx + Math.cos(ang) * p.r * R, y = cy + Math.sin(ang) * p.r * R;
+      var tw = .5 + .5 * (.5 + .5 * Math.sin(t * (1.4 + p.z) + p.ph));
+      ctx.globalAlpha = tw * (.3 + .6 * p.z); ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = .7;
+      if (p.z > .8) { star(x, y, 1.6 + p.z * 1.8); ctx.stroke(); } else { ctx.beginPath(); ctx.arc(x, y, .5 + p.z * .9, 0, 6.2832); ctx.fill(); }
     }
+    // the constellation draws itself (first ~1.1 s), then holds
+    var reveal = Math.min(1, t / 1.1), S = Math.min(W, H) * (W > H ? .3 : .34), a2 = face * 1.7 + t * .06, ca = Math.cos(a2), sa = Math.sin(a2);
+    var P = F.s.map(function (s) { return [cx + (s[0] * ca - s[1] * sa) * S, cy + (s[0] * sa + s[1] * ca) * S]; });
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgb(' + LNK + ')';
+    F.e.forEach(function (ed, i) {
+      var u = Math.max(0, Math.min(1, reveal * F.e.length - i)); if (u <= 0) return;
+      ctx.globalAlpha = .75; ctx.beginPath(); ctx.moveTo(P[ed[0]][0], P[ed[0]][1]);
+      ctx.lineTo(P[ed[0]][0] + (P[ed[1]][0] - P[ed[0]][0]) * E(u), P[ed[0]][1] + (P[ed[1]][1] - P[ed[0]][1]) * E(u)); ctx.stroke();
+    });
+    F.s.forEach(function (s, i) {
+      var born = Math.min(1, Math.max(0, reveal * (F.s.length + 1) - i * .8)); if (born <= 0) return;
+      ctx.globalAlpha = born; star(P[i][0], P[i][1], (3.4 + s[2] * 2.6) * (.92 + .08 * Math.sin(t * 3 + i)));
+      ctx.fillStyle = PAPER; ctx.fill(); ctx.strokeStyle = i === 0 ? F.c : INK; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.fillStyle = i === 0 ? F.c : INK; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.1, 0, 6.2832); ctx.fill();
+    });
+    // its name, and the render counter
+    var FONT = '"Hanken Grotesk",system-ui,sans-serif', ymax = Math.max.apply(null, P.map(function (p) { return p[1]; }));
+    ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center'; ctx.font = '500 11px ' + FONT;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+    ctx.globalAlpha = Math.min(1, reveal * 1.4) * .85; ctx.fillText(F.n, cx, Math.min(H - 20, ymax + 30));
+    ctx.textAlign = 'left'; ctx.globalAlpha = .8; ctx.fillText('> RENDERING ' + Math.min(100, Math.floor(reveal * 100)) + '%', 24, 36);
+    ctx.textAlign = 'right'; ctx.fillText('//' + F.n, W - 24, 36);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.globalAlpha = 1;
   }
-  function loop() { frame(); raf = requestAnimationFrame(loop); }
+  function loop(now) { frame(now); raf = requestAnimationFrame(loop); }
   function remove() { cancelAnimationFrame(raf); if (curtain && curtain.parentNode) curtain.parentNode.removeChild(curtain); curtain = null; root.classList.remove('lg-leaving', 'lg-cover', 'lg-arrive'); }
 
   if (go) {
@@ -65,7 +94,7 @@
       setTimeout(function () {
         root.classList.add('lg-arrive');
         setTimeout(remove, 900);
-      }, 450);   // a beat, so the fish is seen
+      }, 450);   // a beat, so the drawing is seen
     };
     if (document.readyState === 'complete') lift(); else window.addEventListener('load', lift);
     setTimeout(remove, 4500);   // never trap the page
@@ -80,11 +109,12 @@
     if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
     if (u.pathname === location.pathname && u.search === location.search) return;   // same page, in-page anchors
     e.preventDefault();
-    art = (art + 1 + Math.floor(Math.random() * (SKETCHES.length - 1))) % SKETCHES.length;   // a different one each page change
+    face = (face + 1 + Math.floor(Math.random() * (FACES.length - 1))) % FACES.length;   // a different face each page change
+    t = 0;
     build(); void curtain.offsetWidth;
     root.classList.add('lg-leaving');
     setTimeout(function () {
-      try { sessionStorage.setItem(KEY, '1'); sessionStorage.setItem(TKEY, String(t)); sessionStorage.setItem('lg-art', String(art)); } catch (x) {}
+      try { sessionStorage.setItem(KEY, '1'); sessionStorage.setItem(TKEY, String(t)); sessionStorage.setItem(AKEY, String(face)); } catch (x) {}
       location.href = u.href;
     }, 520);
   });

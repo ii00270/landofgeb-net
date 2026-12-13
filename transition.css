@@ -1,12 +1,22 @@
-/* Page transitions: a dark curtain wipes up over the page with a koi swimming in it,
-   then lifts away from the next page. The koi is drawn in code (transition.js). Skipped for reduced motion. */
-#lg-curtain{position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;
+/* Page transitions: a curtain wipes up over the page showing the home rendering, a moving constellation
+   over the star-atlas engraving, in a different face each time (transition.js). Themed: dark or light.
+   Skipped for reduced motion. */
+#lg-curtain{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;
   background:
     linear-gradient(90deg,#F3E516,#E86553 50%,#2A878F) top/100% 3px no-repeat,
     linear-gradient(90deg,#F3E516,#E86553 50%,#2A878F) bottom/100% 3px no-repeat,
     #0b1a20;
   clip-path:inset(100% 0 0 0);visibility:hidden}
-#lg-curtain canvas{width:min(78vmin,440px);height:min(78vmin,440px);display:block}
+#lg-curtain.lt{background:
+    linear-gradient(90deg,#F3E516,#E86553 50%,#2A878F) top/100% 3px no-repeat,
+    linear-gradient(90deg,#F3E516,#E86553 50%,#2A878F) bottom/100% 3px no-repeat,
+    #ffffff}
+#lg-curtain .atlas{position:absolute;inset:0;background:#EEF1EC;opacity:.3;
+  -webkit-mask:url(img/atlas-ink.webp) 50% var(--y,0%)/cover no-repeat;mask:url(img/atlas-ink.webp) 50% var(--y,0%)/cover no-repeat}
+#lg-curtain.lt .atlas{background:#0b1a20;opacity:.5}
+#lg-curtain .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 38%,#0b1a20 100%)}
+#lg-curtain.lt .vig{background:radial-gradient(ellipse at 50% 50%,transparent 38%,#ffffff 100%)}
+#lg-curtain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 html.lg-leaving #lg-curtain{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 html.lg-cover #lg-curtain{visibility:visible;clip-path:inset(0 0 0 0);transition:none}
 html.lg-cover.lg-arrive #lg-curtain{clip-path:inset(0 0 100% 0);transition:clip-path .62s cubic-bezier(.7,0,.2,1)}
