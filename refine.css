@@ -143,3 +143,11 @@ footer .co{border:var(--rf-hair) !important;border-radius:var(--rf-r);padding:16
 .hero h1.fun{font-size:clamp(32px,4.3vw,58px) !important;line-height:1.02 !important}
 .hero h1.fun span{display:inline !important}
 .hero h1.fun span::after{content:' '}
+
+/* ── The star-atlas engraving, faint behind every page except the home page (where it already is the hero).
+   It is a mask coloured by the theme's ink, so it stays themed and never competes with the words. ── */
+body:not(:has(.hero-art))::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--t-ink);opacity:.06;
+  -webkit-mask:url(img/atlas-ink.webp) 50% 20%/cover no-repeat;mask:url(img/atlas-ink.webp) 50% 20%/cover no-repeat}
+[data-theme="light"] body:not(:has(.hero-art))::before{opacity:.09}
+@media print{body::before{display:none !important}}
