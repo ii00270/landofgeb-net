@@ -132,7 +132,10 @@ footer .co{border:var(--rf-hair) !important;border-radius:var(--rf-r);padding:16
 .os-tabs a{border-radius:999px !important;padding:6px 14px !important;font-size:10.5px !important}
 
 /* the three "ways we help" cards: neon label in Anton, a little more room for the sentence */
-.seven.ways{grid-template-columns:repeat(auto-fit,minmax(260px,1fr)) !important}
+.seven.ways{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+@media (max-width:1100px){.seven.ways{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:760px){.seven.ways{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.seven.ways li:last-child{grid-column:1/-1}}
+@media (max-width:480px){.seven.ways{grid-template-columns:1fr !important}}
 .seven.ways .n{font-size:26px !important;text-transform:uppercase;letter-spacing:.02em}
 .seven.ways b{font-size:14px}
 

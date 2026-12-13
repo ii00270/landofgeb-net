@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Breakdown — Land of Geb</title>
-<meta name="description" content="A hands-on breakdown of one Land of Geb service: what we look at, what you get, and a working example on made-up numbers.">
+<meta name="description" content="A hands-on breakdown of one Land of Geb step: what we look at, what you get, and a working example on made-up numbers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -228,7 +228,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   <a class="mark" href="index.html" aria-label="Land of Geb — home"><span class="mark-glyph"></span>LAND OF GEB_</a>
   <nav class="nav">
     <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
+    <a href="services.html">How it works</a>
     <a href="index.html#pricing">Pricing</a>
   </nav>
   <div class="clock">CHRISTIANSTED<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
@@ -237,7 +237,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 
 <main>
   <nav class="bk-nav" aria-label="Breakdown">
-    <a class="btn" id="back" href="services.html"><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 6H1M5 2 1 6l4 4"/></svg> Back to services</a>
+    <a class="btn" id="back" href="services.html"><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 6H1M5 2 1 6l4 4"/></svg> Back to the steps</a>
     <span id="pos"></span>
   </nav>
   <section class="bk-hero">
@@ -251,9 +251,9 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
     </div>
   </section>
   <section class="bd-panel" id="bdPanel" aria-live="polite"></section>
-  <p class="bk-nojs">The breakdowns are interactive and need JavaScript. <a href="services.html" style="text-decoration:underline">See the services instead.</a></p>
+  <p class="bk-nojs">The breakdowns are interactive and need JavaScript. <a href="services.html" style="text-decoration:underline">See the steps instead.</a></p>
   <p class="bd-note">Every example here uses made-up numbers. Your breakdown is built from your own operation.</p>
-  <nav class="bk-pager" aria-label="Other services"><a id="prev" href="#"></a><a id="next" href="#"></a></nav>
+  <nav class="bk-pager" aria-label="Other steps"><a id="prev" href="#"></a><a id="next" href="#"></a></nav>
 </main>
 
 <footer>
@@ -296,7 +296,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   const tick = () => { const t = gebTime(); $('clock').textContent = `${t.date}, ${t.time}`; $('sysdate').textContent = t.full; $('yr').textContent = t.year; };
   tick(); setInterval(tick, 15000);
 
-  // ── The seven services, in the order of the dial on the services page ──
+  // ── The seven steps, in the order of the dial on the services page ──
   const SERVICES = [
     { id: 'readiness-decomposition', name: 'Readiness Decomposition', group: 'Assess', q: 'Where will we break first?',
       lead: 'We show you where your operation will overload first, and what to fix in what order.', ask: 'Ask for a Readiness Decomposition' },
@@ -348,7 +348,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   const show = i => {
     const s = SERVICES[i], d = BD[s.id], p = SERVICES[(i + N - 1) % N], n = SERVICES[(i + 1) % N];
     document.title = `${s.name} — Breakdown — Land of Geb`;
-    $('kicker').textContent = `${s.group} · Service ${pad(i)} · Breakdown`;
+    $('kicker').textContent = `${s.group} · Step ${pad(i)} · Breakdown`;
     $('name').textContent = s.name;
     $('q').textContent = `“${s.q}”`;
     $('lead').textContent = s.lead;
