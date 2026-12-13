@@ -57,7 +57,7 @@ window.gebTime = (d = new Date()) => {
         <h5>Where we're going</h5>
         <div class="menu-next"><span>Communities</span><span>Governments</span><span>Efficiency</span></div>
       </div>
-      <div class="menu-clock">Land of Geb, LLC · Christiansted, St. Croix, U.S. Virgin Islands<br><b id="menuClock">—</b></div>
+      <div class="menu-clock">Land of Geb, LLC<br><b id="menuClock">—</b></div>
     </div>`;
   document.body.appendChild(menu);
 
