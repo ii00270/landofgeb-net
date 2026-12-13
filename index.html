@@ -77,6 +77,18 @@ a{color:inherit;text-decoration:none}
 .hero .pos{font-size:clamp(18px,1.8vw,22px);line-height:1.35;color:var(--ink);font-weight:600;max-width:560px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .hero-art{position:relative;border-left:1px solid var(--line);overflow:hidden;min-height:420px}
+/* the old star atlas: its engraving is a mask, coloured by the theme's ink, so the background stays themed */
+.atlas{position:absolute;inset:0;background:var(--t-ink);opacity:.3;
+  -webkit-mask:url(img/atlas-ink.webp) 50% 0%/100% auto no-repeat;mask:url(img/atlas-ink.webp) 50% 0%/100% auto no-repeat;
+  animation:atlasPan 120s ease-in-out infinite alternate}
+[data-theme="light"] .atlas{opacity:.5}
+@keyframes atlasPan{from{-webkit-mask-position:50% 0%;mask-position:50% 0%}to{-webkit-mask-position:50% 100%;mask-position:50% 100%}}
+.hero-art::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 42%,var(--paper) 100%)}
+.hero-art #art{z-index:2}
+.hero-art .render,.hero-art .scn,.hero-art .coord{z-index:3}
+.hero-art .credit{position:absolute;left:24px;bottom:14px;max-width:min(46%,300px);z-index:3;font-size:9.5px;line-height:1.45;letter-spacing:.02em;color:var(--text);opacity:.7}
+@media (max-width:760px){.hero-art .credit{left:16px;bottom:10px;max-width:56%}}
+@media (prefers-reduced-motion:reduce){.atlas{animation:none}}
 #art{position:absolute;inset:0;width:100%;height:100%}
 .coord{position:absolute;right:var(--gutter);bottom:28px;border:1px solid var(--ink);background:var(--paper);padding:10px 14px;font-size:12px;line-height:1.7;box-shadow:4px 4px 0 var(--yellow)}
 .render{position:absolute;left:24px;top:24px;font-size:12px;line-height:1.6}
@@ -312,9 +324,11 @@ footer{padding:44px var(--gutter) 28px;display:grid;grid-template-columns:minmax
       <p class="fine-line rv">The first step is a $100 Readiness Decomposition: a written map of where your operation breaks and the order to fix it. <a href="capabilities.html#how" style="text-decoration:underline">How a move gets done, and everything else we do, is on the capabilities page.</a></p>
     </div>
     <div class="hero-art" aria-hidden="true">
+      <div class="atlas"></div>
       <canvas id="art"></canvas>
       <div class="render">&gt; RENDERING<br><span id="pct">0</span>%</div>
       <div class="scn">//GEB_01</div>
+      <div class="credit">Engravings: A. Jamieson, <i>A Celestial Atlas</i>, London, 1822. Courtesy of The Linda Hall Library of Science, Engineering &amp; Technology.</div>
       <div class="coord">LAT 17.7275N<br>LON 64.747W<br>AST (UTC-04:00)</div>
     </div>
   </section>
@@ -472,10 +486,9 @@ footer{padding:44px var(--gutter) 28px;display:grid;grid-template-columns:minmax
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
 
 
-  // ── Hero art — a block form in the teal-to-cream ramp with a few neon cells ──
-  const cv = $('art'), ctx = cv.getContext('2d');
+  // ── Hero art: a night sky over Christiansted. Stars drift as the sky turns; constellations draw themselves in, hold, and fade. ──
+  const cv = $('art'), ctx = cv.getContext('2d'), scn = document.querySelector('.scn');
   let W = 0, H = 0, mx = 0, my = 0;
-  const t0 = performance.now();
   const size = () => {
     const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     W = r.width; H = r.height;
@@ -488,63 +501,88 @@ footer{padding:44px var(--gutter) 28px;display:grid;grid-template-columns:minmax
     mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
   });
   const NEON = ['#F3E516', '#E86553', '#2A878F'];
-  // Ramp for the cube: deep teal → mist → cream (was black → grey → white)
-  const RAMP = [[11, 26, 32], [42, 61, 68], [168, 210, 203], [238, 241, 236]];
-  const osTone = f => {
-    const x = Math.max(0, Math.min(1, f)) * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(x)), u = x - i;
-    const c = RAMP[i].map((v, j) => Math.round(v + (RAMP[i + 1][j] - v) * u));
-    return `rgb(${c[0]},${c[1]},${c[2]})`;
-  };
-  const vox = [];
-  const N = 9;
-  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) {
-    const cx = x - (N - 1) / 2, cy = y - (N - 1) / 2, cz = z - (N - 1) / 2;
-    const r = Math.max(Math.abs(cx), Math.abs(cy), Math.abs(cz));
-    const n = Math.sin(x * 1.7 + y * .9) * Math.cos(z * 1.3 - y * .7);
-    if (r < 4.2 && (r < 2.5 || n > -0.15)) {
-      const h = (x * 7 + y * 13 + z * 3) % 23;
-      vox.push([cx, cy, cz, (x * 7 + y * 13 + z * 3) % 5, h < 2 ? NEON[(x + y + z) % 3] : null]);
-    }
-  }
+  // Stylised figures, drawn in a -1..1 box (not a star chart): stars [x, y, size], edges [from, to]
+  const CONS = [
+    { n: 'URSA MAJOR', s: [[-.95,-.1,1.2],[-.65,-.02,1.3],[-.4,.02,1.3],[-.15,.08,1.1],[-.12,.4,1.2],[.3,.42,1.3],[.38,.1,1.5]], e: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]] },
+    { n: 'ORION', s: [[.02,-.72,.8],[-.3,-.55,1.8],[.35,-.5,1.3],[-.1,.02,1.2],[.05,0,1.3],[.2,-.02,1.2],[-.3,.62,1.2],[.4,.55,1.8]], e: [[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]] },
+    { n: 'CASSIOPEIA', s: [[-.9,.1,1.3],[-.45,-.25,1.4],[-.05,.1,1.6],[.4,-.3,1.3],[.9,0,1.2]], e: [[0,1],[1,2],[2,3],[3,4]] },
+    { n: 'CRUX', s: [[0,-.55,1.5],[0,.55,1.9],[-.42,.06,1.4],[.38,-.08,1.2],[.2,.25,.7]], e: [[0,1],[2,3]] },
+    { n: 'SCORPIUS', s: [[.55,-.62,1.2],[.42,-.45,1.3],[.52,-.26,1.2],[.18,-.05,1.9],[.0,.12,1.2],[-.2,.35,1.3],[-.25,.58,1.2],[-.42,.72,1.3],[-.72,.62,1.5],[-.78,.42,1.1]], e: [[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]] },
+    { n: 'CYGNUS', s: [[0,-.8,1.7],[0,-.05,1.5],[0,.75,1.3],[-.6,-.05,1.2],[.6,-.12,1.2]], e: [[0,1],[1,2],[3,1],[1,4]] }
+  ];
+  // The field: ~220 stars on a turning sky, a few in the brand colours
+  const FIELD = Array.from({ length: 220 }, (_, i) => ({ a: Math.random() * 6.2832, r: Math.sqrt(Math.random()), z: .25 + Math.random() * .75, ph: Math.random() * 6.2832, c: i % 29 === 0 ? NEON[i % 3] : null }));
+  const DUR = 12, E = a => a * a * (3 - 2 * a);
   const pctEl = $('pct');
+  const t0 = performance.now();
+  let lastIdx = -1;
+  // a five-point star, the way the old atlases print them
+  const starPath = (x, y, r) => {
+    ctx.beginPath();
+    for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * .42 : r, a = -Math.PI / 2 + k * Math.PI / 5; ctx[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    ctx.closePath();
+  };
+  const FONT = '"Hanken Grotesk",system-ui,sans-serif';
   const draw = now => {
-    const t = (now - t0) / 1000;
+    const t = reduce ? 7 : Math.max(0, (now - t0) / 1000);
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const INK = dark ? '#EEF1EC' : '#0b1a20', PAPER = dark ? '#0b1a20' : '#FFFFFF', LNK = dark ? '168,210,203' : '11,26,32';
     ctx.clearRect(0, 0, W, H);
-    const dark = (window.gebTheme ? gebTheme() : 'light') === 'dark';
-    const INK = dark ? '#EEF1EC' : '#0b1a20', PAGE = dark ? '#0b1a20' : '#F6F8F4';
-    ctx.strokeStyle = dark ? 'rgba(168,210,203,.07)' : 'rgba(11,26,32,.07)'; ctx.lineWidth = 1;
-    const g = 28;
-    for (let x = (W / 2) % g; x < W; x += g) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
-    for (let y = (H / 2) % g; y < H; y += g) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
-    ctx.strokeStyle = INK;
-    [[.18, .22], [.82, .7], [.26, .8], [.74, .18]].forEach(([u, v]) => {
-      const x = Math.round(u * W) + .5, y = Math.round(v * H) + .5;
-      ctx.beginPath(); ctx.moveTo(x - 5, y); ctx.lineTo(x + 5, y); ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5); ctx.stroke();
-    });
-    const a = (reduce ? .6 : t * .18) + mx * .8, b = .55 + Math.sin(t * .23) * .12 + my * .5;
-    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-    const s = Math.min(W, H) / 20;
-    vox.map(([x, y, z, k, neon]) => {
-      const x1 = x * ca - z * sa, z1 = x * sa + z * ca;
-      const y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb;
-      const persp = 1 / (1 + z2 * .03);
-      return { x: W / 2 + x1 * s * persp, y: H / 2 + y1 * s * persp, z: z2, k, p: persp, neon };
-    }).sort((p, q) => q.z - p.z).forEach(p => {
-      const sz = s * p.p * .84;
-      const shade = Math.max(0, Math.min(1, (p.z + 5) / 10));
-      const tone = p.k === 0 ? 10 : Math.round(40 + shade * 170 + p.k * 6);
-      const tn = dark ? 255 - tone : tone;            // the same cube, drawn light on dark
-      ctx.fillStyle = p.neon || osTone(tn / 255);
-      ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
-      if (p.k === 1 || p.k === 3) { ctx.strokeStyle = PAGE; ctx.lineWidth = .6; ctx.strokeRect(p.x - sz / 2 + .5, p.y - sz / 2 + .5, sz - 1, sz - 1); }
-    });
-    for (let i = 0; i < 14; i++) {
-      const ang = i * 2.39 + t * .05, rad = s * (5.2 + (i % 4) * .9);
-      const x = W / 2 + Math.cos(ang) * rad, y = H / 2 + Math.sin(ang * 1.3) * rad * .7;
-      ctx.fillStyle = i % 4 === 0 ? NEON[i % 3] : i % 3 ? INK : '#A8D2CB';
-      const q = s * (.25 + (i % 3) * .15);
-      ctx.fillRect(x, y, q, q);
+    const cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2, rot = t * .018;
+    // the plate: degree numbers along the top edge, and a dashed equator, both drifting
+    ctx.font = '500 9.5px ' + FONT; ctx.textBaseline = 'top'; ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = .6;
+    const off = (t * 3.5) % 64;
+    for (let k = -1; k < W / 64 + 1; k++) {
+      const x = k * 64 - off, v = (((360 - Math.floor((t * 3.5 + k * 64) / 64) * 5) % 360) + 360) % 360;
+      ctx.globalAlpha = .4; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 7); ctx.stroke();
+      ctx.fillText(String(v), x + 4, 8);
     }
+    ctx.globalAlpha = .22; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(0, H * .64); ctx.lineTo(W, H * .64); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = .45; ctx.fillText('EQUATOR', 12, H * .64 + 5);
+    // field
+    FIELD.forEach(p => {
+      const ang = p.a + rot * (.4 + p.z), x = cx + Math.cos(ang) * p.r * R + mx * p.z * 36, y = cy + Math.sin(ang) * p.r * R + my * p.z * 36;
+      if (x < -6 || x > W + 6 || y < -6 || y > H + 6) return;
+      const tw = .5 + .5 * (.5 + .5 * Math.sin(t * (.8 + p.z) + p.ph));
+      ctx.globalAlpha = tw * (.3 + .6 * p.z); ctx.fillStyle = p.c || INK; ctx.strokeStyle = p.c || INK; ctx.lineWidth = .7;
+      if (p.z > .72) { starPath(x, y, 1.6 + p.z * 1.8); p.z > .9 ? ctx.fill() : ctx.stroke(); }
+      else { ctx.beginPath(); ctx.arc(x, y, .5 + p.z * .9, 0, 6.2832); ctx.fill(); }
+    });
+    // the constellation of the moment
+    const idx = Math.floor(t / DUR) % CONS.length, ph = (t % DUR) / DUR, C = CONS[idx];
+    if (idx !== lastIdx) { lastIdx = idx; if (scn) scn.textContent = '//' + C.n; }
+    const reveal = Math.min(1, ph / .34), fade = ph > .8 ? 1 - (ph - .8) / .2 : 1;
+    const S = Math.min(W, H) * .34, ang = (idx * 1.7) + t * .03, ca = Math.cos(ang), sa = Math.sin(ang);
+    const ox = cx + mx * 18 + Math.sin(t * .11 + idx) * 14, oy = cy + my * 18 + Math.cos(t * .09 + idx) * 10;
+    const P = C.s.map(([x, y]) => [ox + (x * ca - y * sa) * S, oy + (x * sa + y * ca) * S]);
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgb(' + LNK + ')'; ctx.setLineDash([]);
+    C.e.forEach(([i, j], n) => {
+      const u = Math.max(0, Math.min(1, reveal * C.e.length - n)); if (u <= 0) return;
+      ctx.globalAlpha = .7 * fade;
+      ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[i][0] + (P[j][0] - P[i][0]) * E(u), P[i][1] + (P[j][1] - P[i][1]) * E(u)); ctx.stroke();
+    });
+    C.s.forEach(([, , sz], n) => {
+      const born = Math.min(1, Math.max(0, reveal * (C.s.length + 1) - n * .8)); if (born <= 0) return;
+      const r = (3.2 + sz * 2.6) * (.92 + .08 * Math.sin(t * 2 + n));
+      ctx.globalAlpha = born * fade;
+      starPath(P[n][0], P[n][1], r); ctx.fillStyle = PAPER; ctx.fill();            // sits on the plate, hiding the engraving behind it
+      ctx.strokeStyle = n === 0 ? NEON[idx % 3] : INK; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.fillStyle = n === 0 ? NEON[idx % 3] : INK; ctx.beginPath(); ctx.arc(P[n][0], P[n][1], 1.1, 0, 6.2832); ctx.fill();
+    });
+    // its name, set in small capitals under the figure
+    const mxp = P.reduce((m, p) => m + p[0], 0) / P.length, myp = Math.max.apply(null, P.map(p => p[1])) + 26;
+    ctx.globalAlpha = Math.min(1, reveal * 1.4) * fade * .85; ctx.fillStyle = INK; ctx.font = '500 11px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+    ctx.fillText(C.n, mxp, Math.min(H - 14, myp));
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.textAlign = 'left';
+    // a shooting star now and then
+    const sp = (t % 9) / 1.1;
+    if (!reduce && sp < 1) {
+      const k = Math.floor(t / 9), x0 = ((k * 0.61803) % 1) * W, y0 = ((k * 0.37) % 1) * H * .5, L = 90 + sp * 120;
+      ctx.globalAlpha = (1 - sp) * .8; ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + sp * 160, y0 + sp * 70); ctx.lineTo(x0 + sp * 160 - L * .9, y0 + sp * 70 - L * .4); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
     pctEl.textContent = Math.min(100, Math.floor(t * 34));
     if (!reduce) requestAnimationFrame(draw);
   };
