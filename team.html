@@ -231,7 +231,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   "name": "Rueben James",
   "region": "St. Croix, USVI",
   "role": "Executive Operator",
-  "wallet": "0x8c6f05a63feaeb3cd33105d8fc30af694fbf9fee",
+  "wallet": "0x4f07779fd13a09c27db644bc74a4d2e7a2ac8940",
   "about": "I do Readiness Decomposition in four areas. I look at what you are trying to do, find where it breaks and lay out what to do about it, in order.",
   "services": [
    {"title": "Stock trading", "text": "We go through how you trade: your rules, your routine, your risk and your records. You get a written map of where it breaks and what to fix first. Education only. No trade picks, and I never handle your money.", "service": "readiness-decomposition"},
@@ -324,7 +324,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
       <span class="tm-who"><span class="tm-av">${esc(ini(p.name))}</span><span class="tm-nm"><b>${esc(p.name)}</b><small>${esc(p.role)}${p.region?' · '+esc(p.region):''}</small></span></span>
       <span class="tm-chip ${p.role==='Executive Operator'?'ex':''}">${p.role==='Executive Operator'?'Operator':'Pending'}</span>
       <span class="tm-fg">—<small>Verified</small></span>
-      ${p.wallet?`<span class="lb-w"><span>${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://hashscan.io/mainnet/account/${esc(p.wallet)}" target="_blank" rel="noopener">HashScan</a></span>`:''}
+      ${p.wallet?`<span class="lb-w"><span>USDC on Base · ${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://basescan.org/address/${esc(p.wallet)}" target="_blank" rel="noopener">BaseScan</a></span>`:''}
       ${p.services?`<details class="tm-prof" open><summary>What I do</summary>${p.about?`<p class="tm-about">${esc(p.about)}</p>`:''}<div class="tm-svcs">${p.services.map(x=>`<div class="tm-svc"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><a class="tm-req" href="request.html?service=${encodeURIComponent(x.service)}&src=${encodeURIComponent('team-profile')}&msg=${encodeURIComponent('For '+p.name+': '+x.title+'. ')}">Request</a></div>`).join('')}</div></details>`:''}
     </div>`).join('')+'</div></div>').join('');
   const pills=[...document.querySelectorAll('.lb-pill')], q=document.getElementById('tmq'), none=document.getElementById('tmnone');
