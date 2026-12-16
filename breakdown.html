@@ -127,14 +127,33 @@ a{color:inherit;text-decoration:none}
 .ms-exp{display:flex;gap:3px}
 .ms-exp i{width:14px;height:5px;background:var(--t-line-strong)}
 .ms-exp i.on{background:var(--t-orange)}
-.ms-chart{width:100%;height:auto;display:block}
-.ms-chart .ax{stroke:var(--t-line-strong);stroke-width:1}
-.ms-chart .tk{fill:var(--t-muted);font:10px var(--mono)}
-.ms-chart .trig{stroke:var(--t-orange);stroke-width:1.5;stroke-dasharray:5 4}
-.ms-chart .tl{fill:var(--t-orange);font:600 10px var(--mono)}
-.ms-chart .stock{fill:none;stroke:var(--t-ink);stroke-width:2.5;stroke-linecap:round}
-.ms-chart .actdot{fill:var(--t-orange)}
-.ms-chart .outdot{fill:var(--t-pink)}
+.ms-card{margin-top:12px;border:1px solid var(--t-line);border-radius:14px;padding:14px 14px 8px;background:var(--bg)}
+.ms-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ms-top b{font-size:13.5px;font-weight:600;color:var(--t-ink)}
+.ms-top span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-muted);white-space:nowrap}
+.ms-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 10px;border-top:1px solid var(--t-line);border-bottom:1px solid var(--t-line)}
+.ms-stats div{padding:9px 10px 9px 0}
+.ms-stats div + div{padding-left:12px;border-left:1px solid var(--t-line)}
+.ms-stats small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t-muted)}
+.ms-stats b{display:block;margin-top:3px;font-size:16px;font-weight:600;color:var(--t-ink);font-variant-numeric:tabular-nums}
+.ms-stats b i{font-style:normal;font-size:11px;font-weight:400;color:var(--t-muted)}
+.ms-stats .act b{color:var(--t-orange)}
+.ms-plot{position:relative}
+.ms-tip{position:absolute;top:-4px;transform:translateX(-50%);pointer-events:none;white-space:nowrap;padding:5px 9px;border-radius:8px;background:var(--t-ink);color:var(--t-bg);font-size:11px;font-variant-numeric:tabular-nums}
+.ms-chart{width:100%;display:block;touch-action:pan-y}
+.ms-chart .gr{stroke:var(--t-line);stroke-width:1}
+.ms-chart .tk{fill:var(--t-muted);font:10.5px var(--mono);font-variant-numeric:tabular-nums}
+.ms-chart .wait{fill:var(--t-orange);opacity:.07}
+.ms-chart .wl{fill:var(--t-muted);font:10px var(--mono)}
+.ms-chart .trig{stroke:var(--t-orange);stroke-width:1;stroke-dasharray:3 4}
+.ms-chart .tl{fill:var(--t-orange);font:500 10.5px var(--mono)}
+.ms-chart .area{fill:var(--t-ink);opacity:.06}
+.ms-chart .stock{fill:none;stroke:var(--t-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ms-chart .actdot{fill:var(--t-orange);stroke:var(--bg);stroke-width:2}
+.ms-chart .outdot{fill:var(--t-pink);stroke:var(--bg);stroke-width:2}
+.ms-chart .hv{stroke:var(--t-muted);stroke-width:1}
+.ms-chart .hd{fill:var(--t-ink);stroke:var(--bg);stroke-width:2}
+@media (max-width:600px){.ms-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-stats div:nth-child(3){border-left:0;padding-left:0}.ms-stats div:nth-child(n+3){border-top:1px solid var(--t-line)}}
 /* 03 project map */
 .pm{display:grid;gap:6px}
 .pm-row{appearance:none;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:12px;align-items:center;width:100%;padding:5px 0;background:none;border:none;
@@ -414,32 +433,83 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 
   // 02 — outside inputs, how exposed each is, and the day you must act
   function figMS(el) {
-    const IN = [['Fuel', 3, 800, 40, 300, 'gallons'], ['Spare parts', 2, 120, 4, 40, 'parts'], ['Bottled water', 3, 2000, 90, 900, 'cases'], ['Port slots', 2, 30, 1, 12, 'slots']];
-    let cur = 0;
+    // name, exposure, what it is, on hand, typical daily use, trigger level, days for a delivery, unit
+    const IN = [
+      ['Fuel', 3, 'Diesel for a hotel generator', 800, 38, 320, 6, 'gallons'],
+      ['Spare parts', 2, 'Filters for a desalination unit', 120, 3.9, 44, 8, 'filters'],
+      ['Bottled water', 3, 'Water for a supermarket, shipped from Miami', 2000, 66, 820, 9, 'cases'],
+      ['Port slots', 2, 'Container bookings with one carrier', 30, .95, 12, 10, 'slots']];
+    // no two days are the same: weekends dip, some days spike
+    const DAY = [1.06,.94,1.18,.81,.72,1.22,1.09,.97,1.12,.86,.76,.68,1.27,1.04,.91,1.15,1.01,.79,.71,1.31,.96,1.08,.89,1.19,.83,.74,1.11,.99,1.24,.92];
+    const t0 = new Date(); t0.setHours(12, 0, 0, 0);
+    const date = d => new Date(t0.getTime() + Math.round(d) * 864e5).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const num = v => Math.round(v).toLocaleString('en-US');
+    let cur = 0, G = null;
     el.innerHTML = `<div class="ms-list" role="radiogroup" aria-label="Outside inputs">${IN.map(([n, x], i) =>
         `<button type="button" role="radio" data-i="${i}" aria-checked="false"><span>${n}</span><span class="ms-exp" title="Exposure: ${['', 'low', 'medium', 'high'][x]}">${[1, 2, 3].map(k => `<i class="${k <= x ? 'on' : ''}"></i>`).join('')}</span></button>`).join('')}</div>` +
       range('msS', 'Demand', 1, 3, .1, 1, times) +
-      `<svg class="ms-chart" id="msC" viewBox="0 0 340 172" role="img" aria-label="Stock over 30 days"></svg><div class="fx-out" id="msR"></div>`;
+      `<div class="ms-card"><div class="ms-top"><b id="msName"></b><span>Example numbers</span></div>
+        <div class="ms-stats" id="msK"></div>
+        <div class="ms-plot"><svg class="ms-chart" id="msC" role="img" aria-label="Stock over the next 30 days"></svg><div class="ms-tip" id="msT" hidden></div></div>
+      </div><div class="fx-out" id="msR"></div>`;
+    const svg = el.querySelector('#msC'), tip = el.querySelector('#msT');
+    const cross = (vals, lvl) => { for (let d = 1; d < vals.length; d++) if (vals[d] <= lvl) return d - 1 + (vals[d - 1] - lvl) / (vals[d - 1] - vals[d]); return null; };
     const draw = () => {
-      const [, , st, use, trig, unit] = IN[cur], k = +el.querySelector('#msS').value, u = use * k;
+      const [, , what, st, use, trig, lead, unit] = IN[cur], k = +el.querySelector('#msS').value, u = use * k;
       el.querySelector('#msSO').textContent = times(k);
       el.querySelectorAll('.ms-list button').forEach((b, i) => b.setAttribute('aria-checked', i === cur));
-      const X = d => 34 + d / 30 * 296, Y = v => 150 - v / st * 128;
-      const out = st / u, act = (st - trig) / u, end = Math.min(out, 30);
-      el.querySelector('#msC').innerHTML = `
-        <line class="ax" x1="34" y1="150" x2="330" y2="150"/><line class="ax" x1="34" y1="18" x2="34" y2="150"/>
-        ${[0, 10, 20, 30].map(d => `<text class="tk" x="${X(d)}" y="166" text-anchor="${d === 30 ? 'end' : 'middle'}">Day ${d}</text>`).join('')}
-        <text class="tk" x="30" y="${Y(st) + 4}" text-anchor="end">Full</text><text class="tk" x="30" y="154" text-anchor="end">0</text>
-        <line class="trig" x1="34" x2="330" y1="${Y(trig)}" y2="${Y(trig)}"/><text class="tl" x="328" y="${Y(trig) - 7}" text-anchor="end">Trigger point</text>
-        <polyline class="stock" points="${X(0)},${Y(st)} ${X(end)},${Y(Math.max(0, st - u * end))}"/>
-        ${act <= 30 ? `<circle class="actdot" cx="${X(act)}" cy="${Y(trig)}" r="5.5"/>` : ''}
-        ${out <= 30 ? `<circle class="outdot" cx="${X(out)}" cy="${Y(0)}" r="4.5"/>` : ''}`;
-      el.querySelector('#msR').innerHTML = out <= 30
-        ? `<b>Act by day ${Math.floor(act)}.</b> At ${Math.round(u)} ${unit} a day it runs out on day ${Math.floor(out)}.`
-        : `<b>Act by day ${Math.floor(act)}.</b> At ${Math.round(u)} ${unit} a day it lasts past day 30.`;
+      el.querySelector('#msName').textContent = what;
+      const vals = [st]; for (let d = 0; d < 90; d++) vals.push(vals[d] - u * DAY[d % 30]);
+      const act = cross(vals, trig), out = cross(vals, 0), gone = out !== null && out <= 30;
+      el.querySelector('#msK').innerHTML = [
+        ['On hand today', `${num(st)} <i>${unit}</i>`], ['Delivery takes', `${lead} <i>days</i>`],
+        ['Order by', act !== null ? date(Math.floor(act)) : '—', 'act'], ['Runs out', out !== null ? date(Math.floor(out)) : '—']
+      ].map(([l, v, c]) => `<div class="${c || ''}"><small>${l}</small><b>${v}</b></div>`).join('');
+      const W = Math.max(280, Math.round(svg.clientWidth || 640)), H = W < 460 ? 210 : 240, L = 40, R = 10, T = 14, B = 26;
+      const X = d => L + d / 30 * (W - L - R), Y = v => H - B - v / (st * 1.04) * (H - B - T);
+      const end = gone ? out : 30, pts = [];
+      for (let d = 0; d <= Math.floor(end); d++) pts.push([X(d), Y(Math.max(0, vals[d]))]);
+      if (gone) pts.push([X(out), Y(0)]);
+      const line = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
+      const last = pts[pts.length - 1];
+      const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(x => st / x <= 4.5) || 1000;
+      let grid = ''; for (let v = 0; v <= st; v += step) grid += `<line class="gr" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${L - 8}" y="${Y(v) + 3.5}" text-anchor="end">${num(v)}</text>`;
+      const arrive = act !== null ? act + lead : null;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+      svg.innerHTML = `${grid}
+        ${act !== null && act < 30 ? `<rect class="wait" x="${X(act)}" y="${T}" width="${X(Math.min(arrive, 30)) - X(act)}" height="${H - B - T}"/>${X(Math.min(arrive, 30)) - X(act) > 78 ? `<text class="wl" x="${(X(act) + X(Math.min(arrive, 30))) / 2}" y="${T + 13}" text-anchor="middle">waiting on delivery</text>` : ''}` : ''}
+        ${(W < 460 ? [0, 15, 30] : [0, 7, 14, 21, 30]).map(d => `<text class="tk" x="${X(d)}" y="${H - 7}" text-anchor="${d === 0 ? 'start' : d === 30 ? 'end' : 'middle'}">${date(d)}</text>`).join('')}
+        <path class="area" d="${line}L${last[0].toFixed(1)} ${Y(0)}L${L} ${Y(0)}Z"/>
+        <line class="trig" x1="${L}" x2="${W - R}" y1="${Y(trig)}" y2="${Y(trig)}"/><text class="tl" x="${W - R}" y="${Y(trig) - 6}" text-anchor="end">Trigger · ${num(trig)}</text>
+        <path class="stock" d="${line}"/>
+        ${act !== null && act <= 30 ? `<circle class="actdot" cx="${X(act)}" cy="${Y(trig)}" r="4"/>` : ''}
+        ${gone ? `<circle class="outdot" cx="${X(out)}" cy="${Y(0)}" r="3.5"/>` : ''}
+        <g id="msH" visibility="hidden"><line class="hv" y1="${T}" y2="${H - B}"/><circle class="hd" r="3.5"/></g>`;
+      G = { X, Y, W, L, R, vals, unit, max: Math.floor(end) };
+      const late = act !== null && out !== null ? Math.round(arrive - out) : 0;
+      el.querySelector('#msR').innerHTML = late > 0
+        ? `<b>This trigger is too low for ${times(k)} demand.</b> You would order on ${date(Math.floor(act))} and run out ${late} day${late === 1 ? '' : 's'} before the delivery lands.`
+        : out !== null
+        ? `<b>Order by ${date(Math.floor(act))}.</b> At about ${num(u)} ${unit} a day you run out around ${date(Math.floor(out))}, and a delivery takes ${lead} days.`
+        : `<b>You are covered for now.</b> At this pace the stock lasts more than 90 days.`;
     };
-    el.querySelector('.ms-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; draw(); } });
-    el.querySelector('#msS').addEventListener('input', draw); draw();
+    const hide = () => { tip.hidden = true; svg.querySelector('#msH')?.setAttribute('visibility', 'hidden'); };
+    svg.addEventListener('pointermove', e => {
+      if (!G) return;
+      const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * G.W;
+      const d = Math.max(0, Math.min(G.max, Math.round((x - G.L) / (G.W - G.L - G.R) * 30)));
+      const v = Math.max(0, G.vals[d]), h = svg.querySelector('#msH');
+      h.setAttribute('visibility', 'visible');
+      h.firstElementChild.setAttribute('x1', G.X(d)); h.firstElementChild.setAttribute('x2', G.X(d));
+      h.lastElementChild.setAttribute('cx', G.X(d)); h.lastElementChild.setAttribute('cy', G.Y(v));
+      tip.hidden = false; tip.textContent = `${date(d)} · ${num(v)} ${G.unit}`;
+      tip.style.left = Math.max(70, Math.min(r.width - 70, G.X(d) / G.W * r.width)) + 'px';
+    });
+    svg.addEventListener('pointerleave', hide);
+    el.querySelector('.ms-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; hide(); draw(); } });
+    el.querySelector('#msS').addEventListener('input', () => { hide(); draw(); });
+    draw();
+    new ResizeObserver(() => { if (svg.clientWidth && (!G || Math.abs(svg.clientWidth - G.W) > 2)) draw(); }).observe(svg);
   }
 
   // 03 — a sample job on a dependency map; slip a task and see if the end date moves
