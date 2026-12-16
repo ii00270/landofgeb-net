@@ -19,6 +19,7 @@ window.gebTime = (d = new Date()) => {
     ['about.html', 'About'],
     ['team.html', 'Team'],
     ['request.html', 'Request'],
+    ['releases.html', 'Blitz'],
   ];
   const here = location.pathname.split('/').pop() || 'index.html'
   // How it works and the breakdowns sit behind Capabilities, so the menu marks Capabilities there.
