@@ -49,7 +49,7 @@
   var E = function (a) { return a * a * (3 - 2 * a); };
   function frame(now) {
     if (last) t += Math.min(.05, (now - last) / 1000); last = now;
-    var F = FACES[face], INK = dark ? '#EEF1EC' : '#0b1a20', PAPER = dark ? '#0b1a20' : '#ffffff', LNK = dark ? '168,210,203' : '11,26,32';
+    var F = FACES[face], INK = dark ? '#EEF1EC' : '#0b1a20', PAPER = dark ? '#131211' : '#ffffff', LNK = dark ? '45,212,191' : '11,26,32';
     ctx.clearRect(0, 0, W, H);
     var cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2, dir = face % 2 ? -1 : 1, rot = dir * t * .05;
     // the turning sky
