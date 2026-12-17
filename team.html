@@ -180,6 +180,8 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 .tm-svc{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px}
 .tm-svc h3{margin:0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.3}
 .tm-svc p{margin:0;font-size:12.5px;line-height:1.55;color:var(--soft);flex:1}
+.tm-svc ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.55;color:var(--soft);flex:1}
+.tm-svc li{margin:0}
 .tm-req{align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:999px;background:#A8D2CB;color:#131211;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 :root[data-theme="light"] .tm-req{background:#0b1a20;color:#EEF1EC}
 .tm-note{margin-top:20px;font-size:11.5px;color:var(--soft);display:flex;gap:8px;align-items:center}
@@ -250,7 +252,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
    {"title": "Stock trading", "text": "We go through how you trade: your rules, your routine, your risk and your records. You get a written map of where it breaks and what to fix first. Education only. No trade picks, and I never handle your money.", "service": "readiness-decomposition"},
    {"title": "Brand strategy and psychology", "text": "Who you are for, what they need to feel before they buy, and where your brand is losing them. You get the message, and the order to fix things in.", "service": "readiness-decomposition"},
    {"title": "Marketing and sales team training", "text": "How your team finds people, talks to them and closes. I find the point where the sales drop off and train the team on that part.", "service": "readiness-decomposition"},
-   {"title": "Gofer", "text": "Someone to go for it. Running around, getting your medicine, collecting a package, dropping something off, picking something up. Tell me what, where and by when.", "service": "general"}
+   {"title": "Gofer and operations support", "text": "Tell me what you need, where and by when.", "items": ["Logistics", "Budget planning", "Data segmentation", "Study skills tutoring", "Web development", "Roadmaps"], "service": "general"}
   ]
  },
  {
@@ -339,7 +341,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
       <span class="tm-chip ${p.role==='Executive Operator'?'ex':''}">${p.role==='Executive Operator'?'Operator':'Pending'}</span>
       <span class="tm-fg">—<small>Verified</small></span>
       ${p.wallet?`<span class="lb-w"><span>USDC on Base · ${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://basescan.org/address/${esc(p.wallet)}" target="_blank" rel="noopener">BaseScan</a></span>`:''}
-      ${p.services?`<details class="tm-prof" open><summary>What I do</summary>${p.about?`<p class="tm-about">${esc(p.about)}</p>`:''}<div class="tm-svcs">${p.services.map(x=>`<div class="tm-svc"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><a class="tm-req" href="request.html?service=${encodeURIComponent(x.service)}&src=${encodeURIComponent('team-profile')}&msg=${encodeURIComponent('For '+p.name+': '+x.title+'. ')}">Request</a></div>`).join('')}</div></details>`:''}
+      ${p.services?`<details class="tm-prof" open><summary>What I do</summary>${p.about?`<p class="tm-about">${esc(p.about)}</p>`:''}<div class="tm-svcs">${p.services.map(x=>`<div class="tm-svc"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.items?`<ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<a class="tm-req" href="request.html?service=${encodeURIComponent(x.service)}&src=${encodeURIComponent('team-profile')}&msg=${encodeURIComponent('For '+p.name+': '+x.title+'. ')}">Request</a></div>`).join('')}</div></details>`:''}
     </div>`).join('')+'</div></div>').join('');
   const pills=[...document.querySelectorAll('.lb-pill')], q=document.getElementById('tmq'), none=document.getElementById('tmnone');
   const apply=()=>{
