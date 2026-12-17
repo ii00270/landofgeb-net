@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a time — Land of Geb</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:site_name" content="Land of Geb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request a time — Land of Geb">
+<meta property="og:description" content="Ask for a time that suits you. Nothing is charged here. I reply by email to confirm.">
+<meta property="og:url" content="https://landofgeb.net/book.html">
+<meta property="og:image" content="https://landofgeb.net/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://landofgeb.net/img/share.png">
+<meta name="description" content="Ask for a time that suits you. Nothing is charged here. I reply by email to confirm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>(function(){try{var t=localStorage.getItem('bx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{
+  --ink:var(--t-ink);
+  --body:var(--t-text);
+  --soft:var(--t-muted);
+  --faint:var(--t-faint);
+  --bg:var(--t-bg);
+  --card:var(--t-surface);
+  --line:var(--t-line);
+  --yellow:var(--t-yellow);
+  --orange:var(--t-orange);
+  --pink:var(--t-pink);
+  --neon:var(--t-neon);
+  --mono:var(--t-font-mono);
+  --display:var(--t-font-display);
+  --gutter:var(--t-gutter);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--body);font-family:var(--mono);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink);color:var(--t-on-neon)}
+.idx{font-size:12px;letter-spacing:.08em;color:var(--soft)}
+.neon-text{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:14px 20px;border:1px solid var(--ink);font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,background .25s,color .25s;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.hl{background:var(--neon);color:#0b1a20;border-color:transparent;font-weight:600;box-shadow:0 6px 22px rgba(232,101,83,.28)}
+.btn:hover{box-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--yellow)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.arrow{width:12px;height:12px;flex:none}
+
+/* ── top bar (same as the home page) ── */
+.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:28px;
+  padding:14px var(--gutter);background:var(--t-bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);background:var(--neon)}
+.mark{font-family:var(--display);font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink)}
+.mark-glyph{width:21px;height:28px;background:currentColor;display:inline-block;flex:none;-webkit-mask:url(img/land-of-geb-mark.svg) center/contain no-repeat;mask:url(img/land-of-geb-mark.svg) center/contain no-repeat}
+.nav{display:flex;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.clock{font-size:12px;line-height:1.4;color:var(--soft);text-align:right;white-space:nowrap}
+.clock b{color:var(--ink);font-weight:500}
+
+footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:var(--gutter);border-top:1px solid var(--line);background:var(--t-surface-strong)}
+.co{font-size:12.5px;line-height:1.75;border:1px solid var(--ink);padding:12px 14px;overflow-wrap:anywhere;color:var(--ink)}
+.co b{font-weight:600}
+.f-col h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:12px;color:var(--ink)}
+.f-col a{display:block;color:var(--body);margin-bottom:6px}
+.f-col a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
+.fine{grid-column:1 / -1;font-size:12px;color:var(--soft);max-width:780px}
+.base{display:flex;justify-content:space-between;gap:16px;padding:14px var(--gutter);border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:var(--t-surface-strong)}
+
+</style>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="os-brand.css">
+<link rel="stylesheet" href="transition.css">
+<script src="transition.js"></script>
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js', 'js');</script>
+
+<header class="bar" id="bar">
+  <a class="mark" href="index.html" aria-label="Land of Geb — home"><span class="mark-glyph"></span>LAND OF GEB_</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="services.html">How it works</a>
+    <a href="index.html#pricing">Pricing</a>
+  </nav>
+  <div class="clock">LAND OF GEB<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
+</header>
+
+<main>
+  <section class="bk-hero">
+    <div class="idx">Request a time</div>
+    <h1>Work<br>with me</h1>
+    <p class="d-lead">Pick what you need and a time that suits you. This sends me a request. Nothing is charged here. I write back by email to confirm the time, and the $50 that starts a task is paid after that.</p>
+  </section>
+  <p class="bk-nojs">Booking needs JavaScript. You can write to <a href="mailto:bixxville@proton.me" style="text-decoration:underline">bixxville@proton.me</a> instead.</p>
+
+  <section class="bk-price" aria-label="How the price works">
+    <div class="bk-pc" style="--bk-c:#F3E516"><div class="k"><i></i>Start here</div><b>Readiness Decomposition · $100</b><p>$50 to start, $50 on delivery. Doing this first locks in your rate for the work that follows.</p></div>
+    <div class="bk-pc" style="--bk-c:#2DD4BF"><div class="k"><i></i>Then work with me</div><b>$50 up front, each task</b><p>Logistics, budgets, data, study skills, web development and roadmaps. $50 starts each one, whatever its size. We agree the rest on the call.</p></div>
+  </section>
+
+  <section class="bk-wrap" id="bkWrap">
+    <div class="bk-cal" aria-label="Pick a day">
+      <div class="bk-ch">
+        <label class="bk-selw"><span class="bk-sr">Month</span><select class="bk-sel" id="bkMonth"></select></label>
+        <label class="bk-selw"><span class="bk-sr">Year</span><select class="bk-sel" id="bkYear"></select></label>
+        <div class="bk-nav">
+          <button type="button" class="bk-rb" id="bkPrev" aria-label="Previous month"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2 3.5 6l4 4"/></svg></button>
+          <button type="button" class="bk-rb" id="bkNext" aria-label="Next month"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 2 4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <div class="bk-wd" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="bk-g" id="bkGrid"></div>
+      <p class="bk-tz">Times are St. Croix time (AST, UTC-04:00). Days with a number have open times.</p>
+    </div>
+
+    <aside class="bk-card" id="bkCard" aria-live="polite">
+      <div id="bkForm">
+        <h2>Request a time with Rueben</h2>
+        <div class="bk-r"><span class="l">Date</span><span class="bk-val dim" id="bkDate">Pick a day on the calendar</span></div>
+        <div class="bk-r"><label for="bkTask">What</label><div class="bk-type"><i id="bkDot"></i><select id="bkTask"></select></div></div>
+        <p class="bk-tnote" id="bkTNote" hidden></p>
+        <div class="bk-r"><span class="l">Time</span>
+          <div class="bk-hr"><span class="bk-stepper"><button type="button" class="bk-step" id="bkPrevT" aria-label="Earlier time"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2 3.5 6l4 4"/></svg></button><b id="bkFrom">--:--</b><button type="button" class="bk-step" id="bkNextT" aria-label="Later time"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 2 4 4-4 4"/></svg></button></span><span class="to">to</span><b id="bkTo" style="font-weight:500;font-size:14.5px;color:var(--ink)">--:--</b></div></div>
+        <div class="bk-times" id="bkTimes"></div>
+        <p class="bk-local" id="bkLocalT" hidden></p>
+        <div class="bk-r"><label for="bkName">Name</label><input class="bk-in" id="bkName" autocomplete="name" maxlength="120" placeholder="Your name"></div>
+        <div class="bk-r"><label for="bkEmail">Email</label><input class="bk-in" id="bkEmail" type="email" autocomplete="email" maxlength="254" placeholder="Where I reply to you"></div>
+        <div class="bk-r top"><label for="bkNote">Note</label><textarea class="bk-in" id="bkNote" maxlength="1000" placeholder="Add note"></textarea></div>
+        <div class="bk-due" id="bkDue"></div>
+        <div class="bk-hp" aria-hidden="true"><label for="bkWeb">Leave this empty</label><input type="text" id="bkWeb" tabindex="-1" autocomplete="off"></div>
+        <label class="bk-ok"><input type="checkbox" id="bkAgree"><span id="bkAgreeT">Yes, Land of Geb may reply to this request by email or phone. I can ask them to stop, or to erase my details, at any time. <a href="privacy.html" style="text-decoration:underline">Privacy note</a></span></label>
+        <p class="bk-hint" id="bkHint" role="status"></p>
+        <button type="button" class="bk-go" id="bkGo" disabled>Send my request</button>
+        <p class="bk-note">No payment is taken. A time is held only once I confirm it.</p>
+        <p class="bk-note">Prefer to write it out? <a href="request.html" style="text-decoration:underline">Send a written request</a> instead.</p>
+      </div>
+
+      <div id="bkWait" class="bk-wait" hidden><i></i><b id="bkWaitT">Sending your request</b><p id="bkWaitP">One moment.</p></div>
+
+      <div id="bkDone" class="bk-done" hidden>
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2>Request sent</h2>
+        <div class="bk-sum" id="bkSum"></div>
+        <ul class="bk-next" id="bkSteps"></ul>
+        <div class="bk-acts">
+          <button type="button" class="bk-ghost" id="bkAgain">Request another time</button>
+        </div>
+        <p class="bk-note">Nothing was charged.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <div class="co">
+    <b>Land of Geb, LLC</b><br>
+    Registered in Pennsylvania.<br>
+    Local time: <span id="sysdate">—</span>
+  </div>
+  <div class="f-col">
+    <h4>Land of Geb</h4>
+    <a href="index.html">Home</a>
+    <a href="capabilities.html">Capabilities</a>
+    <a href="about.html">About</a>
+    <a href="team.html">Team</a>
+    <a href="book.html">Book a time</a>
+    <a href="index.html#pricing">Price</a>
+  </div>
+  <div class="f-col">
+    <h4>More</h4>
+    <a href="why-crypto.html">Why crypto</a>
+    <a href="releases.html">Blitz</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://bixxville.xyz" rel="noopener">Bixxville</a>
+    <a href="mailto:bixxville@proton.me">bixxville@proton.me</a>
+  </div>
+  <p class="fine">Planning, analysis and administrative services. Not engineering, safety certification, legal, financial or medical advice.</p>
+</footer>
+<div class="base">
+  <span>Land of Geb, LLC</span>
+  <span>© <span id="yr"></span> Land of Geb, LLC</span>
+</div>
+
+
+<script src="site.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const tick = () => { const t = gebTime(); $('clock').textContent = `${t.date}, ${t.time}`; $('sysdate').textContent = t.full; $('yr').textContent = t.year; };
+  tick(); setInterval(tick, 15000);
+})();
+</script>
+
+<script src="book.js"></script>
+</body>
+</html>

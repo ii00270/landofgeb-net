@@ -295,7 +295,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
     <a href="capabilities.html">Capabilities</a>
     <a href="about.html">About</a>
     <a href="team.html">Team</a>
-    <a href="request.html">Request</a>
+    <a href="book.html">Book a time</a>
     <a href="index.html#pricing">Price</a>
   </div>
   <div class="f-col">
@@ -341,7 +341,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
       <span class="tm-chip ${p.role==='Executive Operator'?'ex':''}">${p.role==='Executive Operator'?'Operator':'Pending'}</span>
       <span class="tm-fg">—<small>Verified</small></span>
       ${p.wallet?`<span class="lb-w"><span>USDC on Base · ${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://basescan.org/address/${esc(p.wallet)}" target="_blank" rel="noopener">BaseScan</a></span>`:''}
-      ${p.services?`<details class="tm-prof" open><summary>What I do</summary>${p.about?`<p class="tm-about">${esc(p.about)}</p>`:''}<div class="tm-svcs">${p.services.map(x=>`<div class="tm-svc"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.items?`<ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<a class="tm-req" href="request.html?service=${encodeURIComponent(x.service)}&src=${encodeURIComponent('team-profile')}&msg=${encodeURIComponent('For '+p.name+': '+x.title+'. ')}">Request</a></div>`).join('')}</div></details>`:''}
+      ${p.services?`<details class="tm-prof" open><summary>What I do</summary>${p.about?`<p class="tm-about">${esc(p.about)}</p>`:''}<div class="tm-svcs">${p.services.map(x=>`<div class="tm-svc"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.items?`<ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<a class="tm-req" href="book.html?from=${encodeURIComponent('team-profile')}">Request</a></div>`).join('')}</div></details>`:''}
     </div>`).join('')+'</div></div>').join('');
   const pills=[...document.querySelectorAll('.lb-pill')], q=document.getElementById('tmq'), none=document.getElementById('tmnone');
   const apply=()=>{
