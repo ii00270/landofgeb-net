@@ -28,13 +28,13 @@
 
   // ── 1 · three ways ──
   const WAYS = [
-    { h: 'Do it yourself', lead: 'You get the blueprint and work from it alone. It is written so you can read it once and start.',
+    { h: 'Do it yourself', adds: 'Nothing more. The blueprint is the base every way starts from.', lead: 'You get the blueprint and work from it alone. It is written so you can read it once and start.',
       you: 'Read the blueprint, do each step, and check your own work against its checklist.', we: 'We wrote it, and we give you one focused one-on-one to get you ready to launch.',
       get: 'The blueprint for one step: an AI prompt, code, a PDF breakdown in pictures, and a one-on-one consultation with us.', good: 'People who learn by doing and want to move at their own speed.' },
-    { h: 'Learn with us', lead: 'The blueprint, plus someone who has done the work beside you. The extra is worked out from how much help you need.',
+    { h: 'Learn with us', adds: 'One thing: our help, sized to how much you need.', lead: 'The blueprint, plus someone who has done the work beside you. The extra is worked out from how much help you need.',
       you: 'Do the work, and ask for help where you need it.', we: 'We teach it, answer questions and look over what you did.',
       get: 'The blueprint, and our help on the parts you choose. How much help you take sets the extra, and we put it in writing first.', good: 'Teams that want to run it on their own afterward.' },
-    { h: 'Do it for you', lead: 'We do all of it. This is always premium work: trusted members of our network do each step, and each step is checked before anyone is paid.',
+    { h: 'Do it for you', adds: 'One thing: we carry out every step. Always premium.', lead: 'We do all of it. This is always premium work: trusted members of our network do each step, and each step is checked before anyone is paid.',
       you: 'Approve each step as it is checked.', we: 'We plan it, our members carry it out, someone else checks it, and every move goes in the work log.',
       get: 'The finished steps, with a record of who did what and what was checked.', good: 'People who want it done, and done properly.' }
   ];
@@ -42,7 +42,7 @@
   if (ways) tabs(ways, i => {
     const w = WAYS[i], p = $('#ways-panel');
     p.setAttribute('aria-labelledby', 'way-t' + i);
-    p.innerHTML = `<h3>${w.h}</h3><p class="lead">${w.lead}</p>
+    p.innerHTML = `<h3>${w.h}</h3><p class="lead">${w.lead}</p><p class="edu-note" style="margin:0 0 12px"><b>Adds to the blueprint:</b> ${w.adds}</p>
       <div class="edu-grid">
         <div><small>You</small><p>${w.you}</p></div><div><small>We</small><p>${w.we}</p></div>
         <div><small>What you get</small><p>${w.get}</p></div><div><small>Good for</small><p>${w.good}</p></div>

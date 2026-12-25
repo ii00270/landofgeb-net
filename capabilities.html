@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
-<script>document.documentElement.setAttribute('data-theme','light');/* Capabilities is always white */</script>
+<script>(function(){try{var t=localStorage.getItem('bx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <link rel="stylesheet" href="site.css">
 <style>
 /* ── Capabilities: a calm case-study layout. Light sans, small tracked labels, lots of air, one neon line. ── */
@@ -318,6 +318,31 @@ footer .co b{color:var(--ink);font-weight:500}
 .stp .ways b{color:var(--ink);font-weight:500;display:block}
 .stp .go{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
 .stp .go a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--t-pink)}
+
+/* selectable ways + breakdown panel */
+.x-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.x-opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;border-top:3px solid var(--line);padding:18px 18px 16px;color:var(--ink);transition:border-color .2s,background .2s}
+.x-opt:hover{border-color:var(--ink)}
+.x-opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.x-opt[aria-selected="true"]{border-color:var(--ink);border-top-color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--card))}
+.x-opt .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.x-opt b{font-weight:400;font-size:clamp(21px,2.4vw,26px);line-height:1.15}
+.x-opt .stack{display:flex;flex-direction:column;gap:4px}
+.x-opt .stack i{font-style:normal;font-size:12.5px;padding:6px 10px;border:1px solid var(--ink);border-radius:6px;color:var(--ink)}
+.x-opt .stack .ad{border-style:dashed;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.x-opt .add{font-size:13.5px;line-height:1.5;color:var(--body)}
+.x-wp{margin-top:14px;border:1px solid var(--ink);border-radius:12px;background:var(--card);padding:22px}
+.x-wp h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 6px}
+.x-wp .lead{font-size:15.5px;color:var(--ink);max-width:68ch;margin:0 0 14px}
+.x-wp .adds{border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:14.5px;color:var(--body)}
+.x-wp .adds b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:500;margin-bottom:2px}
+.x-wp .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.x-wp .grid>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.x-wp small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.x-wp .grid p{font-size:14.5px;line-height:1.55;color:var(--body)}
+.x-wp .note{font-size:13px;color:var(--soft);margin:14px 0 14px;max-width:70ch}
+@media (max-width:900px){.x-opts{grid-template-columns:1fr}.x-wp .grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.x-opt{transition:none}}
 @media (max-width:900px){.x-kit{grid-template-columns:repeat(2,minmax(0,1fr))}.x-three{grid-template-columns:1fr}.x-steps{grid-template-columns:repeat(4,minmax(0,1fr))}.x-ex{grid-template-columns:1fr}}
 @media (max-width:700px){.x-two{grid-template-columns:1fr}.stp .cols,.stp .ways{grid-template-columns:1fr}.stp summary{grid-template-columns:36px minmax(0,1fr)}.stp .tg{display:none}}
 @media (max-width:420px){.x-kit{grid-template-columns:1fr}.x-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -326,7 +351,7 @@ footer .co b{color:var(--ink);font-weight:500}
 <link rel="stylesheet" href="refine.css">
 <link rel="stylesheet" href="move.css">
 <link rel="stylesheet" href="os-brand.css">
-<style>.bar .t-theme{display:none !important}
+<style>
 /* white, not the bone of the light theme */
 :root[data-theme="light"]{--t-bar:rgba(255,255,255,.96)}</style>
 <link rel="stylesheet" href="transition.css">
@@ -359,7 +384,7 @@ footer .co b{color:var(--ink);font-weight:500}
       <div><span class="lbl">All of it</span><span><a href="#full">Full list ↓</a></span></div>
     </div>
     <nav class="jump rv" aria-label="On this page">
-      <a href="#two">Educate and operate</a><a href="#ways">Three ways</a><a href="#blueprint">The blueprint</a><a href="#how">How a move gets done</a><a href="#steps">The seven steps</a><a href="#find">Find your step</a><a href="#questions">Questions</a><a href="#full">Full list</a>
+      <a href="#two">Educate and operate</a><a href="#blueprint">The blueprint</a><a href="#ways">Each way adds one thing</a><a href="#how">How a move gets done</a><a href="#steps">The seven steps</a><a href="#find">Find your step</a><a href="#questions">Questions</a><a href="#full">Full list</a>
     </nav>
   </section>
 
@@ -453,70 +478,11 @@ footer .co b{color:var(--ink);font-weight:500}
     <p class="x-rule rv"><b>Rule</b>If we can run it, we can teach it. If we can teach it, we can write it down.</p>
   </section>
 
-  <!-- 3a · Three ways -->
-  <section class="area wrap" id="ways">
-    <div class="area-head">
-      <h2 class="rv">Three ways to approach any project.</h2>
-      <p class="rv">They are linked. Each starts from the same blueprint, and the more help you need, the more we do. Pick one, or mix them step by step below.</p>
-    </div>
-    <div class="x-two x-three">
-      <div class="x-card x-way rv">
-        <span class="n">1 · Educate</span>
-        <h3>Do it yourself</h3>
-        <p class="q">You get the blueprint.</p>
-        <ul>
-          <li>An AI prompt, written for the step.</li>
-          <li>Code, ready to use.</li>
-          <li>A PDF breakdown, explained in pictures.</li>
-          <li>A one-on-one consultation with us: a focused session to get you ready to launch.</li>
-        </ul>
-        <a class="btn ghost" href="request.html?service=general&src=capabilities-way-1&msg=I%20am%20interested%20in%20Do%20it%20yourself%3A%20the%20blueprint.">Ask for the blueprint <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
-      </div>
-      <div class="x-card x-way rv">
-        <span class="n">2 · Educate and help</span>
-        <h3>Learn with us</h3>
-        <p class="q">The blueprint, and us beside you.</p>
-        <ul>
-          <li>Everything in the blueprint.</li>
-          <li>We teach it, answer your questions and look over what you did.</li>
-          <li>You do the work, and we help where you ask.</li>
-          <li>The extra is worked out from how much help you need, and put in writing before you agree.</li>
-        </ul>
-        <a class="btn ghost" href="request.html?service=general&src=capabilities-way-2&msg=I%20am%20interested%20in%20Learn%20with%20us.">Ask about learning with us <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
-      </div>
-      <div class="x-card x-way rv">
-        <span class="n">3 · Operate</span>
-        <h3>Do it for you</h3>
-        <p class="q">We do all of it. This is always premium work.</p>
-        <ul>
-          <li>Trusted members of our network carry out every step.</li>
-          <li>Each step is checked before anyone is paid, and logged.</li>
-          <li>You approve each step as it is checked.</li>
-          <li>Scoped and priced in writing before anything starts.</li>
-        </ul>
-        <a class="btn solid" href="request.html?service=general&src=capabilities-way-3&msg=I%20am%20interested%20in%20Do%20it%20for%20you.">Ask us to do it for you <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
-      </div>
-    </div>
-
-    <div class="x-pick rv" id="pick">
-      <h3>How much help do you need?</h3>
-      <p>Tap a step to change who does it. The way that fits you best, and how heavy the help is, shows below. This is not a price. We work the price out with you and put it in writing.</p>
-      <div class="x-quick" role="group" aria-label="Set every step at once">
-        <button type="button" data-all="0">All me</button><button type="button" data-all="1">All with us</button><button type="button" data-all="2">All for me</button>
-      </div>
-      <div class="x-steps" id="x-steps"></div>
-      <div class="x-leg" aria-hidden="true"><span><i></i>You do it</span><span><i class="w"></i>We do it with you</span><span><i class="f"></i>We do it for you</span></div>
-      <div class="x-meter"><b id="x-lvl">No help</b><div class="tr" aria-hidden="true"><i id="x-fill"></i></div></div>
-      <p class="x-out" id="x-out" aria-live="polite"></p>
-      <div class="g-acts"><a class="btn solid" id="x-go" href="request.html">Tell us this plan <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
-    </div>
-  </section>
-
   <!-- 3b' · The blueprint -->
   <section class="area wrap" id="blueprint">
     <div class="area-head">
-      <h2 class="rv">What is in a blueprint.</h2>
-      <p class="rv">One blueprint covers one step. It is the same in all three ways, because it is what we know, written down. In an age when information is everywhere, the order things are done in is what is worth paying for.</p>
+      <h2 class="rv">Every step gets a blueprint.</h2>
+      <p class="rv">One blueprint covers one step, and each of the seven steps gets its own, whichever way you use us. It is what we know, written down. In an age when information is everywhere, the order things are done in is what is worth paying for. What changes from one way to the next is the one thing we add on top, shown below.</p>
     </div>
     <div class="x-kit">
       <div class="x-tile rv"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="92" height="50" rx="8"/><path d="M34 64 L30 78 L48 64"/><path d="M28 30h46M28 40h60M28 50h30"/><path d="M64 50v8" stroke-width="2"/></svg><b>An AI prompt</b><p>Written for the step, so the tool starts from your situation.</p></div>
@@ -543,6 +509,45 @@ footer .co b{color:var(--ink);font-weight:500}
         <p class="x-rule" style="margin-top:12px"><b>Rule</b>A handoff is not done until the next person says they have it.</p>
         <p class="area-note"><a href="index.html#blueprint">See a made-up blueprint on the home page</a></p>
       </div>
+    </div>
+  </section>
+
+  <!-- 3a · Three ways -->
+  <section class="area wrap" id="ways">
+    <div class="area-head">
+      <h2 class="rv">Each way adds one thing.</h2>
+      <p class="rv">Every step gets the blueprint. Each way after that adds one different thing, and the more help you need, the more we do. Pick one to see exactly what it means, or mix them step by step in the planner.</p>
+    </div>
+    <div class="x-opts rv" id="x-opts" role="tablist" aria-label="Pick a way to see its breakdown">
+      <button class="x-opt" type="button" role="tab" id="xw0" aria-selected="true" aria-controls="x-wp" data-i="0">
+        <span class="n">1 · Educate</span><b>Do it yourself</b>
+        <span class="stack" aria-hidden="true"><i class="bp">Blueprint</i></span>
+        <span class="add">Adds nothing. The blueprint is the base.</span>
+      </button>
+      <button class="x-opt" type="button" role="tab" id="xw1" aria-selected="false" aria-controls="x-wp" data-i="1" tabindex="-1">
+        <span class="n">2 · Educate and help</span><b>Learn with us</b>
+        <span class="stack" aria-hidden="true"><i class="bp">Blueprint</i><i class="ad">Our help</i></span>
+        <span class="add">Adds one thing: our help, sized to how much you need.</span>
+      </button>
+      <button class="x-opt" type="button" role="tab" id="xw2" aria-selected="false" aria-controls="x-wp" data-i="2" tabindex="-1">
+        <span class="n">3 · Operate</span><b>Do it for you</b>
+        <span class="stack" aria-hidden="true"><i class="bp">Blueprint</i><i class="ad">We do the work</i></span>
+        <span class="add">Adds one thing: we carry out every step. Always premium.</span>
+      </button>
+    </div>
+    <div class="x-wp rv" id="x-wp" role="tabpanel" aria-labelledby="xw0" aria-live="polite"></div>
+
+    <div class="x-pick rv" id="pick">
+      <h3>How much help do you need?</h3>
+      <p>Tap a step to change who does it. The way that fits you best, and how heavy the help is, shows below. This is not a price. We work the price out with you and put it in writing.</p>
+      <div class="x-quick" role="group" aria-label="Set every step at once">
+        <button type="button" data-all="0">All me</button><button type="button" data-all="1">All with us</button><button type="button" data-all="2">All for me</button>
+      </div>
+      <div class="x-steps" id="x-steps"></div>
+      <div class="x-leg" aria-hidden="true"><span><i></i>You do it</span><span><i class="w"></i>We do it with you</span><span><i class="f"></i>We do it for you</span></div>
+      <div class="x-meter"><b id="x-lvl">No help</b><div class="tr" aria-hidden="true"><i id="x-fill"></i></div></div>
+      <p class="x-out" id="x-out" aria-live="polite"></p>
+      <div class="g-acts"><a class="btn solid" id="x-go" href="request.html">Tell us this plan <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
     </div>
   </section>
 
@@ -905,6 +910,35 @@ footer .co b{color:var(--ink);font-weight:500}
   ask(0);
   const bar = document.getElementById('bar');
   addEventListener('scroll', () => { const d = document.documentElement; bar.style.setProperty('--progress', (scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'); }, { passive: true });
+})();
+
+(function(){
+  var W=[
+   {h:'Do it yourself',lead:'You get the blueprint and work from it alone. It is written so you can read it once and start.',adds:'Nothing more. The blueprint is the base that every way starts from.',you:'Read the blueprint, do each step, and check your own work against its checklist.',we:'We wrote it, and we give you one focused one-on-one to get you ready to launch.',get:'The blueprint for one step: an AI prompt, code, a PDF breakdown in pictures, and a one-on-one consultation with us.',good:'People who learn by doing and want to move at their own speed.',cta:'Ask for the blueprint',src:'capabilities-way-1',msg:'I am interested in Do it yourself: the blueprint.'},
+   {h:'Learn with us',lead:'The blueprint, plus someone who has done the work beside you.',adds:'One thing: our help. How much you take sets the extra, and we put it in writing before you agree.',you:'Do the work, and ask for help where you need it.',we:'We teach it, answer questions and look over what you did.',get:'The blueprint, and our help on the parts you choose.',good:'Teams that want to run it on their own afterward.',cta:'Ask about learning with us',src:'capabilities-way-2',msg:'I am interested in Learn with us.'},
+   {h:'Do it for you',lead:'We do all of it. This is always premium work: trusted members of our network do each step, and each step is checked before anyone is paid.',adds:'One thing: we carry out every step. It is scoped and priced in writing before anything starts.',you:'Approve each step as it is checked.',we:'We plan it, our members carry it out, someone else checks it, and every move goes in the work log.',get:'The finished steps, with a record of who did what and what was checked.',good:'People who want it done, and done properly.',cta:'Ask us to do it for you',src:'capabilities-way-3',msg:'I am interested in Do it for you.'}
+  ];
+  var tabs=[].slice.call(document.querySelectorAll('.x-opt')),p=document.getElementById('x-wp');
+  if(!tabs.length||!p)return;
+  function show(i,focus){
+    var w=W[i];
+    tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});
+    p.setAttribute('aria-labelledby','xw'+i);
+    p.innerHTML='<h3>'+w.h+'</h3><p class="lead">'+w.lead+'</p><p class="adds"><b>Adds to the blueprint</b>'+w.adds+'</p>'+
+      '<div class="grid"><div><small>You</small><p>'+w.you+'</p></div><div><small>We</small><p>'+w.we+'</p></div><div><small>What you get</small><p>'+w.get+'</p></div><div><small>Good for</small><p>'+w.good+'</p></div></div>'+
+      '<p class="note">You see the price and what \u201cdone\u201d means before anything starts. Nothing is automatic. Today, Step 01 is available as the $100 Readiness Decomposition. The other steps are scoped in writing when you ask.</p>'+
+      '<a class="btn '+(i===2?'solid':'ghost')+'" href="request.html?service=general&src='+w.src+'&msg='+encodeURIComponent(w.msg)+'">'+w.cta+' <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>';
+    if(focus)tabs[i].focus();
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){show(i)});
+    b.addEventListener('keydown',function(e){
+      var k=e.key,n=i;
+      if(k==='ArrowRight'||k==='ArrowDown')n=(i+1)%3;else if(k==='ArrowLeft'||k==='ArrowUp')n=(i+2)%3;else if(k==='Home')n=0;else if(k==='End')n=2;else return;
+      e.preventDefault();show(n,true);
+    });
+  });
+  show(0);
 })();
 </script>
 </body>

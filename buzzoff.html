@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
-<script>document.documentElement.setAttribute('data-theme','light');/* case studies are always white */</script>
+<script>(function(){try{var t=localStorage.getItem('bx-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})();/* case studies open white; the toggle switches to dark */</script>
 <link rel="stylesheet" href="site.css">
 <style>
 /* Case study. Structure from the Aye book (Poppins headings, Lora text, Plex labels, thin accent bar over each chapter,
@@ -33,14 +33,17 @@
   --head:'Hanken Grotesk',Arial,sans-serif; --body:'Hanken Grotesk',Georgia,serif; --mono:'Hanken Grotesk',ui-monospace,Menlo,monospace;
   --gutter:clamp(16px,4vw,48px);
 }
+:root[data-theme="dark"]{--ink:#f4ead9; --brown:#d49a6a; --paper:#14110d; --card:#1e1913; --line:#3a3026; --mute:#bda48c; --green:#8fbd4a; --leaf:#a9d062; --goldtxt:#f0b94a; --lede:#e4d6c2; color-scheme:dark}
+:root[data-theme="dark"] .pill.solid{background:#9a5a38;color:#fff}
+:root[data-theme="dark"] .note.warn{background:#3a2d12;border-color:#6b5320}
+:root[data-theme="dark"]{--t-bg:#14110d;--t-surface:#1e1913;--t-surface-strong:#14110d;--t-bar:rgba(20,17,13,.94);--t-line:#3a3026;--t-frame:none}
 :root[data-theme="light"]{--t-bg:#FFFFFF;--t-surface:#FBF3E4;--t-surface-strong:#FFFFFF;--t-bar:rgba(255,255,255,.94);--t-line:#E8DCC6;--t-frame:none}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:#fff;color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.bar .t-theme{display:none !important}
 .btn{display:inline-flex;align-items:center;gap:16px;padding:14px 20px;border:1px solid var(--ink);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink)}
-.btn.solid{background:var(--ink);color:#fff}
+.btn.solid{background:var(--ink);color:var(--paper)}
 .arrow{width:12px;height:12px;flex:none}
 .bar{position:sticky;top:0;z-index:20;display:grid;align-items:center;gap:28px;padding:14px var(--gutter);background:var(--t-bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--mono)}
 .bar::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);background:var(--t-neon)}
@@ -81,7 +84,7 @@ p{margin:.5em 0}
 .ch h2{position:relative;padding-top:20px;font-size:clamp(22px,3vw,28px);line-height:1.12;letter-spacing:-.03em}
 .ch h2::before{content:"";position:absolute;top:0;left:0;width:64px;height:5px;background:var(--bar);border-radius:3px}
 .ch .k{display:block;margin-bottom:6px}
-.lede{font:400 clamp(15px,1.9vw,17px)/1.5 var(--head);color:#4a2f20;margin:12px 0 4px;max-width:640px}
+.lede{font:400 clamp(15px,1.9vw,17px)/1.5 var(--head);color:var(--lede,#4a2f20);margin:12px 0 4px;max-width:640px}
 h3{font-size:15px;margin:22px 0 4px}
 h4{font:600 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
 
@@ -100,7 +103,7 @@ td:first-child{font-family:var(--head);font-weight:500;font-size:13.5px;color:va
 
 /* clause boxes */
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
-.clause{border:1px solid var(--line);border-left:3px solid var(--green);padding:10px 14px 12px;background:#fff;min-width:0}
+.clause{border:1px solid var(--line);border-left:3px solid var(--green);padding:10px 14px 12px;background:var(--paper);min-width:0}
 .clause h4{margin:0 0 4px;color:var(--leaf)}
 .clause p{font-size:14px;margin:0}
 
@@ -124,9 +127,9 @@ td:first-child{font-family:var(--head);font-weight:500;font-size:13.5px;color:va
 .brandrow img{width:130px;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
 
 /* timeline */
-.tl{border:1px solid var(--line);border-radius:10px;background:#fff;padding:18px 16px 14px;margin:14px 0}
+.tl{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:18px 16px 14px;margin:14px 0}
 .tl-track{position:relative;height:6px;border-radius:6px;background:var(--bar);margin:8px 6px 0}
-.tl-track i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid var(--brown)}
+.tl-track i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--paper);border:2px solid var(--brown)}
 .tl-days{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--mute);margin-top:8px}
 .tl ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 22px;margin-top:16px}
 .tl li{font-size:14px;min-width:0}

@@ -198,6 +198,36 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   .tm-row .lb-w{grid-column:2 / 4}
   .tm-lay{margin-left:0;padding-left:10px}
 }
+
+/* leaderboard rows open into a breakdown: rank, hours, skills, what they study */
+.tm-mem{display:block;padding:0;overflow:hidden}
+.tm-mem summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr) 62px 22px;gap:12px;align-items:center;padding:9px 12px;min-height:52px}
+.tm-mem summary::-webkit-details-marker{display:none}
+.tm-mem summary:focus-visible{outline:2px solid var(--pink);outline-offset:-2px;border-radius:12px}
+.tm-mem .tm-car{width:10px;height:10px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:rotate(45deg);transition:transform .25s;justify-self:end;margin-bottom:3px}
+.tm-mem[open] .tm-car{transform:rotate(-135deg);margin-bottom:-3px}
+.tm-mem[open]{border-color:var(--t-line-strong)}
+.tm-bd{border-top:1px solid var(--line);padding:14px 14px 16px;display:grid;gap:14px}
+.tm-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm-st div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg,transparent)}
+.tm-st b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.05;color:var(--ink)}
+.tm-st b small{font-family:var(--mono);font-size:11px;color:var(--soft);letter-spacing:.04em}
+.tm-st span{display:block;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.tm-st em{display:block;font-style:normal;font-size:11.5px;color:var(--soft);margin-top:2px}
+.tm-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tm-cols h4{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.tm-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tm-tags span{border:1px solid var(--t-line-strong);border-radius:999px;padding:4px 11px;font-size:12px;line-height:1.4;color:var(--ink)}
+.tm-tags .no{border-style:dashed;border-color:var(--line);color:var(--soft)}
+.tm-pay{font-size:11.5px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tm-pay button,.tm-pay a{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--t-line-strong);border-radius:999px;padding:3px 10px;cursor:pointer;min-height:26px;display:inline-flex;align-items:center}
+@media (max-width:700px){
+  .tm-mem summary{grid-template-columns:26px minmax(0,1fr) auto 18px;row-gap:4px}
+  .tm-mem summary .tm-chip{grid-column:3;grid-row:1}
+  .tm-mem summary .tm-fg{display:none}
+  .tm-st,.tm-cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.tm-mem .tm-car{transition:none}}
 </style>
 <link rel="stylesheet" href="refine.css">
 <link rel="stylesheet" href="os-brand.css">
@@ -221,7 +251,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   <section class="rq-hero">
     <div class="idx">The team</div>
     <h1>Members<br>and clients</h1>
-    <p class="d-lead">The people who do the work, one line each, and the clients it is done for. Updated as members join.</p>
+    <p class="d-lead">The people who do the work, ranked across the network. Open a row to see their rank, their hours of work, their skills and what they study. Updated as members join.</p>
   </section>
   <section class="tm" id="tm">
     <div class="tm-tools">
@@ -239,7 +269,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
       <div class="tm-row open"><span class="tm-av">+</span><p><b>No clients listed yet.</b> A client appears here only with their written yes; until then their work stays private.</p></div>
     </div>
     <p class="tm-none" id="tmnone">No one matches.</p>
-    <p class="tm-note"><i></i>Everyone in the network is listed here. New members appear as pending operators for their region.</p>
+    <p class="tm-note"><i></i>Everyone in the network is listed here. Rank is by level, then hours of work in the work log; people on the same level and hours share a rank. New members appear as pending operators.</p>
   </section>
   <script type="application/json" id="tmdata">[
  {
@@ -247,40 +277,17 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   "region": "St. Croix, USVI",
   "role": "Executive Operator",
   "wallet": "0x4f07779fd13a09c27db644bc74a4d2e7a2ac8940",
-  "teaches": ["Operations and team design", "Markets and risk (education only)"],
-  "about": "I do Readiness Decomposition in four areas. I look at what you are trying to do, find where it breaks and lay out what to do about it, in order.",
-  "services": [
-   {"title": "Stock trading", "text": "We go through how you trade: your rules, your routine, your risk and your records. You get a written map of where it breaks and what to fix first. Education only. No trade picks, and I never handle your money.", "service": "readiness-decomposition"},
-   {"title": "Brand strategy and psychology", "text": "Who you are for, what they need to feel before they buy, and where your brand is losing them. You get the message, and the order to fix things in.", "service": "readiness-decomposition"},
-   {"title": "Marketing and sales team training", "text": "How your team finds people, talks to them and closes. I find the point where the sales drop off and train the team on that part.", "service": "readiness-decomposition"},
-   {"title": "Gofer and operations support", "text": "Tell me what you need, where and by when.", "items": ["Logistics", "Budget planning", "Data segmentation", "Study skills tutoring", "Web development", "Roadmaps"], "service": "general"}
-  ]
+  "hours": 213,
+  "hoursNote": "Measured from work and commit times, 2 Jul to 25 Dec 2026. Work outside the computer is not counted.",
+  "skills": ["Decomposition", "Game theory", "First-principles thinking", "Second-order thinking", "Team building", "Technical analysis", "Fundamental analysis"],
+  "studying": ["Economic history", "Market psychology and mechanics", "Incentives and game theory"],
+  "teaches": ["Operations and team design", "Markets and risk (education only)"]
  },
- {
-  "name": "Owen Mutiganda",
-  "region": "",
-  "role": "Pending operator"
- },
- {
-  "name": "Gideon Hurtault",
-  "region": "",
-  "role": "Pending operator"
- },
- {
-  "name": "Michael Flemming",
-  "region": "",
-  "role": "Pending operator"
- },
- {
-  "name": "George Armstrong Jr",
-  "region": "",
-  "role": "Pending operator"
- },
- {
-  "name": "Dennis Riosa",
-  "region": "",
-  "role": "Pending operator"
- }
+ {"name": "Owen Mutiganda", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "Gideon Hurtault", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "Michael Flemming", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "George Armstrong Jr", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "Dennis Riosa", "region": "", "role": "Pending operator", "hours": 0}
 ]</script>
 </main>
 
@@ -335,15 +342,36 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   const pend=people.filter(p=>p.role!=='Executive Operator').length;
   document.getElementById('tmsum').innerHTML=[[people.length,'In the network'],[pend,'Pending operators'],[order.filter(r=>r!==NOREG).length,'Regions'],[0,'Clients listed']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
-  document.getElementById('tmlist').innerHTML=order.map(r=>`<div class="tm-sec" data-k="member"><h2><b>${esc(r)}</b> ${r===NOREG?'Waiting for the member to set their region':'Operators and pending operators'} <span>${regs[r].length}</span></h2><div class="tm-lay">`+regs[r].map((p,i)=>`
-    <div class="tm-row" data-n="${esc((p.name+' '+(p.region||'')+' '+(p.services||[]).map(x=>x.title).join(' ')).toLowerCase())}">
-      <span class="tm-rk">${i+1}</span>
-      <span class="tm-who"><span class="tm-av">${esc(ini(p.name))}</span><span class="tm-nm"><b>${esc(p.name)}</b><small>${esc(p.role)}${p.region?' · '+esc(p.region):''}</small></span></span>
-      <span class="tm-chip ${p.role==='Executive Operator'?'ex':''}">${p.role==='Executive Operator'?'Operator':'Pending'}</span>
-      <span class="tm-fg">—<small>Verified</small></span>
-      ${p.wallet?`<span class="lb-w"><span>USDC on Base · ${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://basescan.org/address/${esc(p.wallet)}" target="_blank" rel="noopener">BaseScan</a></span>`:''}
-      ${p.services?`<details class="tm-prof" open><summary>What I do</summary>${p.about?`<p class="tm-about">${esc(p.about)}</p>`:''}${p.teaches?`<p class="tm-about"><b>Teaches (two subjects at most):</b> ${p.teaches.map(esc).join(' · ')}</p>`:''}<div class="tm-svcs">${p.services.map(x=>`<div class="tm-svc"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.items?`<ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<a class="tm-req" href="book.html?from=${encodeURIComponent('team-profile')}">Request</a></div>`).join('')}</div></details>`:''}
-    </div>`).join('')+'</div></div>').join('');
+  // network rank: by level first, then hours of work. People with the same level and hours share a rank.
+  const LV={'Executive Operator':3,'Adjusted':2,'Operator':1};
+  const keyOf=p=>[LV[p.role]||0,p.hours||0];
+  const sorted=people.slice().sort((x,y)=>keyOf(y)[0]-keyOf(x)[0]||keyOf(y)[1]-keyOf(x)[1]);
+  const rankOf=p=>{const k=keyOf(p).join();const first=sorted.findIndex(q=>keyOf(q).join()===k);const same=sorted.filter(q=>keyOf(q).join()===k).length;return {n:first+1,tied:same-1}};
+  const tags=(a,none)=>a&&a.length?a.map(x=>`<span>${esc(x)}</span>`).join(''):`<span class="no">${none}</span>`;
+  const hrs=p=>p.hours==null?'Not synced yet':`${p.hours} h`;
+  document.getElementById('tmlist').innerHTML=order.map(r=>`<div class="tm-sec" data-k="member"><h2><b>${esc(r)}</b> ${r===NOREG?'Waiting for the member to set their region':'Operators and pending operators'} <span>${regs[r].length}</span></h2><div class="tm-lay">`+regs[r].map(p=>{const rk=rankOf(p);return `
+    <details class="tm-row tm-mem" data-n="${esc((p.name+' '+(p.region||'')+' '+(p.skills||[]).join(' ')+' '+(p.studying||[]).join(' ')+' '+(p.teaches||[]).join(' ')).toLowerCase())}">
+      <summary>
+        <span class="tm-rk">${rk.n}</span>
+        <span class="tm-who"><span class="tm-av">${esc(ini(p.name))}</span><span class="tm-nm"><b>${esc(p.name)}</b><small>${esc(p.role)}${p.region?' · '+esc(p.region):''}</small></span></span>
+        <span class="tm-chip ${p.role==='Executive Operator'?'ex':''}">${p.role==='Executive Operator'?'Operator':'Pending'}</span>
+        <span class="tm-fg">${p.hours==null?'—':p.hours}<small>Hours</small></span>
+        <span class="tm-car" aria-hidden="true"></span>
+      </summary>
+      <div class="tm-bd">
+        <div class="tm-st">
+          <div><b>${rk.n} <small>of ${people.length}</small></b><span>Rank in the network</span><em>${rk.tied?`Level ${esc(p.role)}, tied with ${rk.tied} other${rk.tied>1?'s':''}`:`Level ${esc(p.role)}`}</em></div>
+          <div><b>${p.hours==null?'—':p.hours+' <small>h</small>'}</b><span>Hours of work</span><em>${p.hoursNote?esc(p.hoursNote):(p.hours==null?'Not synced from the work log yet':'Logged in the work log')}</em></div>
+          <div><b style="font-size:19px;line-height:1.2">${esc(p.role)}</b><span>Level</span><em>${p.region?esc(p.region):'Region to be confirmed'}</em></div>
+        </div>
+        <div class="tm-cols">
+          <div><h4>Skills</h4><div class="tm-tags">${tags(p.skills,'Not added yet')}</div></div>
+          <div><h4>Studying</h4><div class="tm-tags">${tags(p.studying,'Not added yet')}</div></div>
+          <div><h4>Teaches · two at most</h4><div class="tm-tags">${tags(p.teaches,'Not teaching yet')}</div></div>
+        </div>
+        ${p.wallet?`<div class="tm-pay"><span>USDC on Base · ${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://basescan.org/address/${esc(p.wallet)}" target="_blank" rel="noopener">BaseScan</a></div>`:''}
+      </div>
+    </details>`}).join('')+'</div></div>').join('');
   const pills=[...document.querySelectorAll('.lb-pill')], q=document.getElementById('tmq'), none=document.getElementById('tmnone');
   const apply=()=>{
     const f=(pills.find(p=>p.getAttribute('aria-pressed')==='true')||{dataset:{f:'all'}}).dataset.f, t=q.value.trim().toLowerCase();
