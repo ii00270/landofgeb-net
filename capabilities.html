@@ -10,14 +10,14 @@
 <meta property="og:site_name" content="Land of Geb">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Capabilities — Land of Geb">
-<meta property="og:description" content="What Land of Geb plans and gets done: seven steps in four areas, from finding where an operation breaks first to teaching a team to run it.">
+<meta property="og:description" content="Land of Geb educates and operates. Take the blueprint and do it yourself, learn with us, or have us do it for you. The same seven steps sit under all three.">
 <meta property="og:url" content="https://landofgeb.net/capabilities.html">
 <meta property="og:image" content="https://landofgeb.net/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://landofgeb.net/img/share.png">
-<meta name="description" content="What Land of Geb plans and gets done: seven steps in four areas, from finding where an operation breaks first to teaching a team to run it.">
+<meta name="description" content="Land of Geb educates and operates. Take the blueprint and do it yourself, learn with us, or have us do it for you. The same seven steps sit under all three.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -163,6 +163,27 @@ h1,h2,h3{font-family:var(--sans);font-weight:400;color:var(--ink);text-wrap:bala
 .g-res p b{color:var(--ink);font-weight:500}
 .g-res .g-you{font-size:13.5px;color:var(--soft);margin-bottom:16px}
 .g-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.g-lead{font-size:clamp(15px,1.6vw,17px);color:var(--body);max-width:680px;margin-bottom:16px}
+.g-lead b{color:var(--ink);font-weight:500}
+.g-areas{display:grid;gap:12px;margin:6px 0 14px;max-width:760px}
+.g-area{border:1px solid var(--line);border-radius:10px;background:var(--t-surface-strong);padding:14px 16px 13px}
+.g-area.top{border-color:var(--ink)}
+.g-area-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.g-area-h b{font-weight:500;font-size:16px;color:var(--ink)}
+.g-area-h span{font-size:13.5px;color:var(--ink);white-space:nowrap}
+.g-area .g-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:9px}
+.g-area .g-bar i{display:block;height:100%;border-radius:4px;background:var(--neon);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.g-area p{font-size:14px;line-height:1.55;color:var(--body);margin:0;max-width:none}
+.g-note{font-size:12.5px;line-height:1.55;color:var(--soft);max-width:720px;border-left:2px solid var(--line);padding-left:12px;margin:14px 0 0}
+.g-next{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.g-next h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--soft);margin-bottom:12px}
+.g-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g-card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--t-surface-strong);display:flex;flex-direction:column;gap:8px}
+.g-card h5{font-size:18px;font-weight:500;line-height:1.2;color:var(--ink)}
+.g-card p{font-size:14px;line-height:1.55;color:var(--body);margin:0;max-width:none}
+.g-card .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:760px){.g-two{grid-template-columns:1fr}.g-area-h{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.g-area .g-bar i{transition:none}}
 /* questions */
 .faq{max-width:820px;margin-top:22px}
 .faq details{border-top:1px solid var(--line)}
@@ -218,6 +239,90 @@ footer .co b{color:var(--ink);font-weight:500}
   .strip small b{font-size:11px}
 }
 </style>
+<style id="cap2">
+/* Educate and operate, three ways, the blueprint, the seven steps. Thin lines: solid is checked, dashed is assumed. */
+.x-pic{color:var(--ink);width:100%;height:auto;display:block}
+.x-pic text{font-family:var(--sans);fill:var(--ink)}
+.x-pic .sm{font-size:12.5px;fill:var(--soft)}
+.x-pic .xc{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.x-pic .dash{stroke-dasharray:5 5}
+.x-pic *{vector-effect:non-scaling-stroke}
+.x-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.x-card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.x-card h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+.x-card .q{font-size:15.5px;color:var(--ink);font-weight:400}
+.x-card ul{list-style:none;display:grid;gap:7px;font-size:14.5px;color:var(--body)}
+.x-card li{padding-left:18px;position:relative}
+.x-card li::before{content:'';position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--ink)}
+.x-card .btn{margin-top:auto;align-self:flex-start}
+.x-rule{margin-top:18px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px 16px;font-style:italic;color:var(--ink);font-size:15px;max-width:720px}
+.x-rule b{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--soft);margin-right:10px}
+.x-way{border-top:3px solid var(--ink)}
+.x-way .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.x-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.x-sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.x-pick{margin-top:26px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:22px}
+.x-pick h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:6px}
+.x-pick>p{color:var(--soft);max-width:640px;font-size:14.5px;margin-bottom:14px}
+.x-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.x-st{min-height:92px;padding:10px 8px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.3;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border-radius:8px;transition:background .2s,color .2s}
+.x-st b{font-size:18px;font-weight:500}
+.x-st i{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.x-st[data-s="1"]{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 20%,transparent) 0 50%,transparent 50%);color:var(--ink);border-width:2px}
+.x-st[data-s="1"] b,.x-st[data-s="1"] span{text-shadow:0 0 0}
+.x-st[data-s="2"]{background:var(--ink);color:var(--bg)}
+.x-st:focus-visible{outline:2px solid var(--t-pink);outline-offset:2px}
+.x-leg{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;font-size:12.5px;color:var(--soft)}
+.x-leg span{display:inline-flex;align-items:center;gap:7px}
+.x-leg i{width:18px;height:12px;border:1px solid var(--ink);border-radius:3px;display:inline-block}
+.x-leg i.w{background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 20%,transparent) 0 50%,transparent 50%);border-width:2px}
+.x-leg i.f{background:var(--ink)}
+.x-quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.x-quick button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;border-radius:999px;cursor:pointer}
+.x-quick button:hover{border-color:var(--ink)}
+.x-meter{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+.x-meter .tr{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;max-width:420px}
+.x-meter .tr i{display:block;height:100%;background:var(--neon);width:0;border-radius:4px;transition:width .5s ease}
+.x-meter b{font-weight:500;color:var(--ink);font-size:14px;min-width:150px}
+.x-out{font-size:15px;color:var(--body);max-width:720px;min-height:3.2em}
+.x-out b{color:var(--ink);font-weight:500}
+.x-pick .g-acts{margin-top:14px}
+.x-kit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.x-tile{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 12px 14px;text-align:center}
+.x-tile svg{width:100%;max-width:120px;height:auto;color:var(--ink);margin:0 auto 8px;display:block}
+.x-tile svg *{vector-effect:non-scaling-stroke}
+.x-tile b{display:block;font-weight:500;font-size:15px;color:var(--ink);margin-bottom:3px}
+.x-tile p{font-size:13px;color:var(--soft);line-height:1.45}
+.x-ex{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:center;margin-top:22px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:20px}
+.x-ex .lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin-top:8px}
+.x-grp{margin:30px 0 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;gap:12px;align-items:center}
+.x-grp::after{content:'';flex:1;height:1px;background:var(--line)}
+.x-grp:first-of-type{margin-top:22px}
+.stp{border:1px solid var(--line);background:var(--card);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.stp[open]{border-color:var(--ink)}
+.stp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;min-height:64px}
+.stp summary::-webkit-details-marker{display:none}
+.stp .no{font-size:22px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.stp .tt b{display:block;font-weight:500;font-size:17px;color:var(--ink);line-height:1.25}
+.stp .tt em{font-style:normal;font-size:14px;color:var(--soft)}
+.stp .tg{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.stp .tg::after{content:' +';font-size:15px}
+.stp[open] .tg::after{content:' –'}
+.stp .bd{padding:4px 18px 18px;border-top:1px solid var(--line)}
+.stp .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 12px}
+.stp .cols>div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.stp .cols small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
+.stp .cols p{font-size:14.5px;color:var(--body);line-height:1.55}
+.stp .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;color:var(--soft);margin-bottom:12px}
+.stp .ways span{border-left:2px solid var(--ink);padding-left:10px;line-height:1.45}
+.stp .ways b{color:var(--ink);font-weight:500;display:block}
+.stp .go{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.stp .go a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--t-pink)}
+@media (max-width:900px){.x-kit{grid-template-columns:repeat(2,minmax(0,1fr))}.x-three{grid-template-columns:1fr}.x-steps{grid-template-columns:repeat(4,minmax(0,1fr))}.x-ex{grid-template-columns:1fr}}
+@media (max-width:700px){.x-two{grid-template-columns:1fr}.stp .cols,.stp .ways{grid-template-columns:1fr}.stp summary{grid-template-columns:36px minmax(0,1fr)}.stp .tg{display:none}}
+@media (max-width:420px){.x-kit{grid-template-columns:1fr}.x-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.x-meter .tr i{transition:none}}
+</style>
 <link rel="stylesheet" href="refine.css">
 <link rel="stylesheet" href="move.css">
 <link rel="stylesheet" href="os-brand.css">
@@ -244,24 +349,24 @@ footer .co b{color:var(--ink);font-weight:500}
   <!-- 1 · Title, then the line that sums it up -->
   <section class="cap-hero wrap">
     <span class="lbl rv">Land of Geb · Capabilities</span>
-    <h1 class="rv">What we plan, and how it gets done</h1>
-    <p class="cap-tag rv">Find the break. <b>Fix the order.</b> Get it done.</p>
-    <p class="lede rv">Seven steps in four areas, the same for all five ways we work. Each starts with how your operation really runs and ends in steps our members carry out, checked before anyone is paid.</p>
+    <h1 class="rv">Two things we do. Three ways to use them.</h1>
+    <p class="cap-tag rv">Educate it. Operate it. <b>You choose how much we do.</b></p>
+    <p class="lede rv">We are a network of educators and operators. We write down how the work is done and teach it, and we run the work ourselves. Take the blueprint and do it yourself, learn with us beside you, or have us do all of it. The same seven steps sit under all three.</p>
     <div class="meta rv">
-      <div><span class="lbl">Company</span><span>Land of Geb, LLC</span></div>
-      <div><span class="lbl">Areas</span><span>Assess · Plan · Staff · Teach</span></div>
+      <div><span class="lbl">We do two things</span><span>Educate · Operate</span></div>
+      <div><span class="lbl">Three ways</span><span>Yourself · With us · For you</span></div>
       <div><span class="lbl">First step</span><span>$100, five working days</span></div>
       <div><span class="lbl">All of it</span><span><a href="#full">Full list ↓</a></span></div>
     </div>
     <nav class="jump rv" aria-label="On this page">
-      <a href="#how">How it gets done</a><a href="#ways">Five ways we work</a><a href="#approach">How we approach each</a><a href="#assess">The seven steps</a><a href="#find">Find your step</a><a href="#questions">Questions</a><a href="#full">Full list</a>
+      <a href="#two">Educate and operate</a><a href="#ways">Three ways</a><a href="#blueprint">The blueprint</a><a href="#how">How a move gets done</a><a href="#steps">The seven steps</a><a href="#find">Find your step</a><a href="#questions">Questions</a><a href="#full">Full list</a>
     </nav>
   </section>
 
   <!-- 2 · The seven, as one strip in fix order -->
   <div class="wrap">
     <div class="band rv" aria-label="The seven steps">
-      <div class="band-top"><span>Seven steps · start with 01</span><span>01 → 07</span></div>
+      <div class="band-top"><span>Seven steps · under all three ways · start with 01</span><span>01 → 07</span></div>
       <div class="strip">
         <a href="#readiness-decomposition" aria-label="01 Readiness Decomposition"><i style="height:92%"></i><small><b>01</b>Readiness</small></a>
         <a href="#market-and-supply-readiness" aria-label="02 Market and Supply Readiness"><i style="height:78%"></i><small><b>02</b>Supply</small></a>
@@ -279,7 +384,7 @@ footer .co b{color:var(--ink);font-weight:500}
     <a class="feat rv" href="buzzoff.html" aria-label="Read the full BuzzOff case study">
       <img src="img/buzzoff/shot-home.jpg" alt="Akilah's BuzzOff store home page" loading="lazy">
       <div class="feat-b">
-        <span class="lbl">Example · Client work</span>
+        <span class="lbl">Example · Done for the client</span>
         <h2>Akilah's BuzzOff: a store of her own in 13 days.</h2>
         <p>The Shopify set-up, the custom website and how the job ran through the seven steps.</p>
         <div class="row"><span>Shopify set-up</span><span>Custom website</span><span>Branding</span><span>Timeline</span></div>
@@ -288,15 +393,156 @@ footer .co b{color:var(--ink);font-weight:500}
     </a>
   </div>
 
-  <!-- 3 · The summary: four quick answers -->
-  <section class="wrap">
-    <div class="sum">
-      <h2 class="rv">The short version, for anyone in a hurry.</h2>
-      <div class="row rv"><span class="lbl">The mission</span><p>Keep your operation running when demand rises, people are out or a supplier goes quiet, and know beforehand where it will give first.</p></div>
-      <div class="row rv"><span class="lbl">What we make</span><p>Written reports, dated maps, plans, rosters, brand sheets and lessons, each built from how your operation actually runs, not from a template.</p></div>
-      <div class="row rv"><span class="lbl">What changes</span><p>You hold the weak points ranked and the fixes in order. Any fix you choose becomes steps our members carry out, and each step is checked against what “done” meant before it is paid.</p></div>
-      <div class="row rv"><span class="lbl">The seven steps</span><ul>
-        <li>Readiness Decomposition</li><li>Market and Supply Readiness</li><li>Project Mapping</li><li>Continuity and Communications</li><li>Talent Management</li><li>Brand and Voice</li><li>Teaching and Training</li></ul></div>
+  <!-- 3 · Educate and operate -->
+  <section class="area wrap" id="two">
+    <div class="area-head">
+      <h2 class="rv">Educate and operate.</h2>
+      <p class="rv">Everything we do is one of these two, and each makes the other better. What we run is written down, so someone else can learn it. What we teach has been done by the people teaching it.</p>
+    </div>
+    <svg class="x-pic rv" viewBox="0 0 760 296" role="img" aria-label="Two boxes, Educate on the left and Operate on the right, joined by two solid arrows and a work log between them. A dashed line from a figure marked You shows that you choose how much of each we do.">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="20" y="40" width="250" height="150" rx="10"/>
+        <rect x="490" y="40" width="250" height="150" rx="10"/>
+        <rect x="300" y="82" width="160" height="66" rx="8"/>
+        <!-- book -->
+        <path d="M46 150 Q70 138 94 150 V176 Q70 164 46 176Z"/><path d="M94 150 Q118 138 142 150 V176 Q118 164 94 176Z"/>
+        <!-- gear -->
+        <circle cx="540" cy="162" r="13"/><circle cx="540" cy="162" r="5"/>
+        <path d="M540 142v6M540 176v6M520 162h6M554 162h6M526 148l4 4M550 172l4 4M554 148l-4 4M530 172l-4 4"/>
+        <!-- work log lines -->
+        <path d="M316 102h128M316 116h96M316 130h112" opacity=".55"/>
+        <!-- arrows -->
+        <path d="M270 100 H300"/><path d="M292 94l8 6-8 6"/>
+        <path d="M460 130 H490"/><path d="M468 124l-8 6 8 6"/>
+        <!-- the loop: operate writes down, educate teaches -->
+        <path d="M600 40 V18 H170 V40"/><path d="M164 32l6 8 6-8"/>
+        <path d="M170 190 V228 H600 V190"/><path d="M594 198l6-8 6 8"/>
+        <!-- you -->
+        <circle cx="380" cy="254" r="6"/><path d="M366 270 Q380 254 394 270"/>
+        <path class="dash" d="M374 252 H170 V228" opacity=".8"/><path class="dash" d="M386 252 H600 V228" opacity=".8"/>
+      </g>
+      <text class="xc" x="40" y="68">Educate</text><text class="xc" x="510" y="68">Operate</text>
+      <text x="40" y="98" font-size="16" font-weight="500">We write it down</text><text x="40" y="118" class="sm">and teach it, from zero.</text>
+      <text x="510" y="98" font-size="16" font-weight="500">We run it</text><text x="510" y="118" class="sm">members carry out each step.</text>
+      <text class="xc" x="316" y="72">Work log</text><text class="sm" x="300" y="166">who did it, what was</text><text class="sm" x="300" y="181">checked, what was paid</text>
+      <text class="sm" x="378" y="12" text-anchor="middle">what we run, we write down</text>
+      <text class="sm" x="378" y="292" text-anchor="middle">You choose how much we do</text><text class="sm" x="378" y="221" text-anchor="middle">what we teach, we have done</text>
+    </svg>
+    <div class="x-two">
+      <div class="x-card rv">
+        <span class="x-sub">Educate</span>
+        <h3>We write it down, and we teach it.</h3>
+        <ul>
+          <li>A blueprint for each of the seven steps: the order, the roles, the checks and where it usually fails.</li>
+          <li>Lessons in plain words, starting from zero, on your own numbers and jobs.</li>
+          <li>Explanations in pictures: how the game works, who gains from what, and what is assumed.</li>
+          <li>A one-on-one consultation, to get you ready to launch.</li>
+        </ul>
+      </div>
+      <div class="x-card rv">
+        <span class="x-sub">Operate</span>
+        <h3>We run the work, and we show our record.</h3>
+        <ul>
+          <li>Trusted members of our network carry out each step.</li>
+          <li>Each step is checked against what “done” meant before it started, and only then paid.</li>
+          <li>Every move goes in the work log: who did it, what was checked, what was paid.</li>
+          <li>Always scoped in writing before anything starts.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="x-rule rv"><b>Rule</b>If we can run it, we can teach it. If we can teach it, we can write it down.</p>
+  </section>
+
+  <!-- 3a · Three ways -->
+  <section class="area wrap" id="ways">
+    <div class="area-head">
+      <h2 class="rv">Three ways to approach any project.</h2>
+      <p class="rv">They are linked. Each starts from the same blueprint, and the more help you need, the more we do. Pick one, or mix them step by step below.</p>
+    </div>
+    <div class="x-two x-three">
+      <div class="x-card x-way rv">
+        <span class="n">1 · Educate</span>
+        <h3>Do it yourself</h3>
+        <p class="q">You get the blueprint.</p>
+        <ul>
+          <li>An AI prompt, written for the step.</li>
+          <li>Code, ready to use.</li>
+          <li>A PDF breakdown, explained in pictures.</li>
+          <li>A one-on-one consultation with us: a focused session to get you ready to launch.</li>
+        </ul>
+        <a class="btn ghost" href="request.html?service=general&src=capabilities-way-1&msg=I%20am%20interested%20in%20Do%20it%20yourself%3A%20the%20blueprint.">Ask for the blueprint <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+      </div>
+      <div class="x-card x-way rv">
+        <span class="n">2 · Educate and help</span>
+        <h3>Learn with us</h3>
+        <p class="q">The blueprint, and us beside you.</p>
+        <ul>
+          <li>Everything in the blueprint.</li>
+          <li>We teach it, answer your questions and look over what you did.</li>
+          <li>You do the work, and we help where you ask.</li>
+          <li>The extra is worked out from how much help you need, and put in writing before you agree.</li>
+        </ul>
+        <a class="btn ghost" href="request.html?service=general&src=capabilities-way-2&msg=I%20am%20interested%20in%20Learn%20with%20us.">Ask about learning with us <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+      </div>
+      <div class="x-card x-way rv">
+        <span class="n">3 · Operate</span>
+        <h3>Do it for you</h3>
+        <p class="q">We do all of it. This is always premium work.</p>
+        <ul>
+          <li>Trusted members of our network carry out every step.</li>
+          <li>Each step is checked before anyone is paid, and logged.</li>
+          <li>You approve each step as it is checked.</li>
+          <li>Scoped and priced in writing before anything starts.</li>
+        </ul>
+        <a class="btn solid" href="request.html?service=general&src=capabilities-way-3&msg=I%20am%20interested%20in%20Do%20it%20for%20you.">Ask us to do it for you <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="x-pick rv" id="pick">
+      <h3>How much help do you need?</h3>
+      <p>Tap a step to change who does it. The way that fits you best, and how heavy the help is, shows below. This is not a price. We work the price out with you and put it in writing.</p>
+      <div class="x-quick" role="group" aria-label="Set every step at once">
+        <button type="button" data-all="0">All me</button><button type="button" data-all="1">All with us</button><button type="button" data-all="2">All for me</button>
+      </div>
+      <div class="x-steps" id="x-steps"></div>
+      <div class="x-leg" aria-hidden="true"><span><i></i>You do it</span><span><i class="w"></i>We do it with you</span><span><i class="f"></i>We do it for you</span></div>
+      <div class="x-meter"><b id="x-lvl">No help</b><div class="tr" aria-hidden="true"><i id="x-fill"></i></div></div>
+      <p class="x-out" id="x-out" aria-live="polite"></p>
+      <div class="g-acts"><a class="btn solid" id="x-go" href="request.html">Tell us this plan <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- 3b' · The blueprint -->
+  <section class="area wrap" id="blueprint">
+    <div class="area-head">
+      <h2 class="rv">What is in a blueprint.</h2>
+      <p class="rv">One blueprint covers one step. It is the same in all three ways, because it is what we know, written down. In an age when information is everywhere, the order things are done in is what is worth paying for.</p>
+    </div>
+    <div class="x-kit">
+      <div class="x-tile rv"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="92" height="50" rx="8"/><path d="M34 64 L30 78 L48 64"/><path d="M28 30h46M28 40h60M28 50h30"/><path d="M64 50v8" stroke-width="2"/></svg><b>An AI prompt</b><p>Written for the step, so the tool starts from your situation.</p></div>
+      <div class="x-tile rv"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 24 22 45 44 66"/><path d="M76 24 98 45 76 66"/><path d="M66 18 54 72"/></svg><b>Code</b><p>The part that can be automated, ready to use.</p></div>
+      <div class="x-tile rv"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 10h38l16 16v54H34z"/><path d="M72 10v16h16"/><circle cx="46" cy="52" r="6"/><circle cx="76" cy="52" r="6"/><path d="M52 52h18"/><path d="M68 48l4 4-4 4"/><path class="dash" d="M42 70h40" stroke-dasharray="4 4"/></svg><b>A PDF breakdown</b><p>The method drawn as pictures, with the steps, roles and checks.</p></div>
+      <div class="x-tile rv"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="30" r="10"/><rect x="62" y="20" width="28" height="20" rx="4"/><circle cx="96" cy="68" r="10"/><path d="M34 30h28"/><path d="M56 26l6 4-6 4"/><path d="M76 40 V68 H86" stroke-dasharray="4 4"/><path d="M24 40v28" /><path d="M24 68h50"/></svg><b>Pictures</b><p>How the game works, who gains, what is checked and what is only assumed.</p></div>
+      <div class="x-tile rv"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="38" cy="30" r="10"/><path d="M20 66 Q38 40 56 66"/><circle cx="82" cy="30" r="10"/><path d="M64 66 Q82 40 100 66"/><path d="M52 18h16M52 24h10" opacity=".7"/></svg><b>A one-on-one</b><p>A focused consultation with us, to get you ready to launch.</p></div>
+    </div>
+    <div class="x-ex rv">
+      <svg class="x-pic" viewBox="0 0 460 150" role="img" aria-label="An example picture from a PDF: an order is taken, then packed, then shipped. The first arrow is solid, meaning it was checked. The second is dashed, meaning it is only assumed.">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="10" y="40" width="110" height="52" rx="8"/><rect x="175" y="40" width="110" height="52" rx="8"/><rect x="340" y="40" width="110" height="52" rx="8"/>
+          <path d="M120 66h55"/><path d="M167 60l8 6-8 6"/>
+          <path class="dash" d="M285 66h55"/><path d="M332 60l8 6-8 6"/>
+          <circle cx="147" cy="66" r="0"/>
+        </g>
+        <text x="65" y="70" text-anchor="middle" font-size="14">Order taken</text><text x="230" y="70" text-anchor="middle" font-size="14">Packed</text><text x="395" y="70" text-anchor="middle" font-size="14">Shipped</text>
+        <text class="sm" x="148" y="52" text-anchor="middle">checked</text><text class="sm" x="313" y="52" text-anchor="middle">assumed</text>
+        <text class="sm" x="313" y="118" text-anchor="middle">nobody confirms the pickup</text>
+        <path d="M313 82v22" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" fill="none"/>
+      </svg>
+      <div>
+        <p style="font-size:15px;color:var(--body)">This is the style of our pictures. <b style="color:var(--ink);font-weight:500">A solid line was checked. A dashed line is only assumed.</b> Most things go wrong at a dashed line, so we draw them where you can see them.</p>
+        <p class="x-rule" style="margin-top:12px"><b>Rule</b>A handoff is not done until the next person says they have it.</p>
+        <p class="area-note"><a href="index.html#blueprint">See a made-up blueprint on the home page</a></p>
+      </div>
     </div>
   </section>
 
@@ -304,7 +550,7 @@ footer .co b{color:var(--ink);font-weight:500}
   <section class="area wrap" id="how">
     <div class="area-head">
       <h2 class="rv">How a move gets done.</h2>
-      <p class="rv">Every move goes round the same six stops. We plan it. We open it to our members, one claims it and is awarded it, the work is checked, and only then is it paid. Turn the dial: drag it, scroll over it, use the arrow keys, or press play.</p>
+      <p class="rv">When we operate, every move goes round the same six stops. We plan it. We open it to our members, one claims it and is awarded it, the work is checked, and only then is it paid. The work log is the record behind it: who did what, what was checked, what was paid. It is how the network and the work stay tied together, and why we can show you how it was done. Turn the dial: drag it, scroll over it, use the arrow keys, or press play.</p>
     </div>
     <div class="mv rv" data-mv></div>
     <div class="goals rv">
@@ -314,151 +560,94 @@ footer .co b{color:var(--ink);font-weight:500}
     </div>
   </section>
 
-  <!-- 3c · Five ways we work (same five as the home page) -->
-  <section class="area wrap" id="ways">
+  <!-- 4 · The seven steps, for each way -->
+  <section class="area wrap" id="steps">
     <div class="area-head">
-      <h2 class="rv">Five ways we work.</h2>
-      <p class="rv">Every one goes through the same seven steps below, starting with 01. Each ends in moves we open to our members, so the plan does not sit in a drawer: it gets done, step by step.</p>
+      <h2 class="rv">The seven steps, under every way.</h2>
+      <p class="rv">Whichever way you choose, the work goes through the same seven steps, starting with 01. Open a step to see what you learn from the blueprint and what we do when we operate. Each step is a module, and each is scoped in writing.</p>
     </div>
-    <div class="caps">
-      <a class="cap rv" href="#approach-consult">
-        <div class="cap-n"><b>Consult</b></div>
-        <h3>Private consulting</h3>
-        <q>We map how an operation really runs, find where it breaks first, and put the fixes in order.</q>
-        <span class="go">How we approach it</span>
-      </a>
-      <a class="cap rv" href="#approach-build">
-        <div class="cap-n"><b>Build</b></div>
-        <h3>Operating system development</h3>
-        <q>We build the operating system behind the work: who did what, what was checked, what was paid.</q>
-        <span class="go">How we approach it</span>
-      </a>
-      <a class="cap rv" href="#approach-teach">
-        <div class="cap-n"><b>Teach</b></div>
-        <h3>Training and education</h3>
-        <q>We teach your people the work, so what we fix stays fixed after we leave.</q>
-        <span class="go">How we approach it</span>
-      </a>
-      <a class="cap rv" href="#approach-distribute">
-        <div class="cap-n"><b>Distribute</b></div>
-        <h3>Distribution channels</h3>
-        <q>We run shipping, buying, selling and wholesale, and measure it, so you can see how well a product sells.</q>
-        <span class="go">How we approach it</span>
-      </a>
-      <a class="cap rv" href="#approach-fix">
-        <div class="cap-n"><b>Fix</b></div>
-        <h3>Fixing operations</h3>
-        <q>Trusted members of our network carry out each fix, step by step. Each step is checked before anyone is paid.</q>
-        <span class="go">How we approach it</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 3d · How we approach each one -->
-  <section class="wrap" id="approach">
-    <div class="sum">
-      <h2 class="rv">How we approach each one.</h2>
-      <p class="rv" style="grid-column:1/-1;max-width:62ch">We start by asking, not pitching. In every one of the five we want to know how the work really happens before we say what should change. Then it goes through the seven steps, starting with 01.</p>
-      <div class="row rv" id="approach-consult"><span class="lbl">Consult</span><p>We ask who does what, what each task waits on, and what goes wrong on a bad week, because the written process and the real one are rarely the same. Step 01 turns that into your weak points in order. We go through the order with you, since you know what cannot wait.</p></div>
-      <div class="row rv" id="approach-build"><span class="lbl">Build</span><p>We begin with the people who will use the system: what they write down today, what gets lost, and who is left asking whether something was checked. Steps 03 and 04 map the path and the hand-offs. The system then keeps one record of who did what, what was checked and what was paid.</p></div>
-      <div class="row rv" id="approach-teach"><span class="lbl">Teach</span><p>We start from the work your people already do and teach on that, with your real jobs and your real numbers. We write it down as we go, so the next person can learn it without us. We do not give investment advice.</p></div>
-      <div class="row rv" id="approach-distribute"><span class="lbl">Distribute</span><p>We want to know where a product really goes: who buys it, how it ships, what it costs to arrive and where it stalls. Step 02 sets what has to be on hand and when to reorder, and we measure each channel so you see how it sells instead of guessing. In the BuzzOff job that meant one shipping rule: $5.50, free from $50.</p></div>
-      <div class="row rv" id="approach-fix"><span class="lbl">Fix operations</span><p>We care that the fix actually happens. Each fix becomes steps. A member who has done that kind of work claims one, someone else checks it against what “done” meant before it started, and only then is it paid. Steps 05 and 07 matter most here: who does the work, and teaching your team so it stays fixed.</p></div>
-    </div>
-  </section>
-
-  <!-- 4 · The four areas -->
-  <section class="area wrap" id="assess">
-    <div class="area-head">
-      <h2 class="rv">Assess. Find where it breaks first.</h2>
-      <p class="rv">Before anything is fixed, we look at the whole operation: the tasks, who does them, what each one waits on, and what comes in from outside. You get the weak points in order.</p>
-    </div>
-    <div class="caps">
-      <a class="cap rv" id="readiness-decomposition" href="services.html#readiness-decomposition">
-        <div class="cap-n"><b>01</b><em>Start here</em></div>
-        <h3>Readiness Decomposition</h3>
-        <q>Where will we break first?</q>
-        <dl><dt class="lbl">For</dt><dd>Operations leads who need their weak points before the next surge.</dd>
-            <dt class="lbl">You get</dt><dd>A written report: weak points ranked, and the order to fix them.</dd>
-            <dt class="lbl">Price</dt><dd>$100 fixed, five working days.</dd></dl>
-        <span class="go">See the step</span>
-      </a>
-      <a class="cap rv" id="market-and-supply-readiness" href="services.html#market-and-supply-readiness">
-        <div class="cap-n"><b>02</b></div>
-        <h3>Market and Supply Readiness</h3>
-        <q>What do we need on hand, and when do we reorder?</q>
-        <dl><dt class="lbl">For</dt><dd>Teams that depend on fuel, parts, goods or port capacity they do not control.</dd>
-            <dt class="lbl">You get</dt><dd>A supply and market brief, with a trigger point for each outside input.</dd></dl>
-        <span class="go">See the step</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="area wrap" id="plan">
-    <div class="area-head">
-      <h2 class="rv">Plan. Put every step in its place.</h2>
-      <p class="rv">A plan that sits in a drawer is not a plan. We date the work, mark what cannot slip, and write down who calls whom when something goes wrong.</p>
-    </div>
-    <div class="caps">
-      <a class="cap rv" id="project-mapping" href="services.html#project-mapping">
-        <div class="cap-n"><b>03</b></div>
-        <h3>Project Mapping</h3>
-        <q>What happens in what order, and what can slip?</q>
-        <dl><dt class="lbl">For</dt><dd>Anyone running a job with many hands and a fixed end date.</dd>
-            <dt class="lbl">You get</dt><dd>A dependency map with dates and the critical path, plus action cards.</dd></dl>
-        <span class="go">See the step</span>
-      </a>
-      <a class="cap rv" id="continuity-and-communications" href="services.html#continuity-and-communications">
-        <div class="cap-n"><b>04</b></div>
-        <h3>Continuity and Communications Plans</h3>
-        <q>Who do we call, how, when, and what if they don't answer?</q>
-        <dl><dt class="lbl">For</dt><dd>Teams that must keep working through a shift change, an outage or a storm.</dd>
-            <dt class="lbl">You get</dt><dd>A plan and a one-page field card you can print.</dd></dl>
-        <span class="go">See the step</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="area wrap" id="staff">
-    <div class="area-head">
-      <h2 class="rv">Staff and present. The right people, read the right way.</h2>
-      <p class="rv">Every critical role needs a qualified person and a backup, and every notice needs to be understood in one read by someone in a hurry.</p>
-    </div>
-    <div class="caps">
-      <a class="cap rv" id="talent-management" href="services.html#talent-management">
-        <div class="cap-n"><b>05</b></div>
-        <h3>Talent Management</h3>
-        <q>Who is qualified, available and covered?</q>
-        <dl><dt class="lbl">For</dt><dd>Operations that lean on a few people who cannot be replaced at short notice.</dd>
-            <dt class="lbl">You get</dt><dd>A staffing plan and a roster system, with backups and cross-training.</dd></dl>
-        <span class="go">See the step</span>
-      </a>
-      <a class="cap rv" id="brand-and-voice" href="services.html#brand-and-voice">
-        <div class="cap-n"><b>06</b></div>
-        <h3>Brand and Voice</h3>
-        <q>Can people understand us in one read?</q>
-        <dl><dt class="lbl">For</dt><dd>Organizations whose notices, forms and signs must be read fast.</dd>
-            <dt class="lbl">You get</dt><dd>A brand sheet, and your templates rebuilt from it.</dd></dl>
-        <span class="go">See the step</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="area wrap" id="teach">
-    <div class="area-head">
-      <h2 class="rv">Teach. So your team can run it without us.</h2>
-      <p class="rv">The last step hands the method over. We teach the fundamentals on your own numbers, or sit beside your team while they do the real work.</p>
-    </div>
-    <div class="caps">
-      <a class="cap rv" id="teaching-and-training" href="services.html#teaching-and-training">
-        <div class="cap-n"><b>07</b></div>
-        <h3>Teaching and Training</h3>
-        <q>Can my team read this on its own?</q>
-        <dl><dt class="lbl">For</dt><dd>Teams, schools and organizations that want the fundamentals, or a hand while they work.</dd>
-            <dt class="lbl">You get</dt><dd>A course or a coaching plan: lessons, worked examples on your numbers, exercises.</dd></dl>
-        <span class="go">See the step</span>
-      </a>
-    </div>
+    <div class="x-grp rv">Assess. Find where it breaks first.</div>
+    <details class="stp rv" id="readiness-decomposition">
+      <summary><span class="no">01</span><span class="tt"><b>Readiness Decomposition</b><em>Where will we break first?</em></span><span class="tg">Start here</span></summary>
+      <div class="bd">
+        <div class="cols">
+          <div><small>Educate · what you learn</small><p>How to take your operation apart: list the tasks, who does each one and what each waits on, then pick out the single points of failure and rank them.</p></div>
+          <div><small>Operate · what we do</small><p>We do the decomposition on your real operation and hand you a written report: weak points ranked, and the order to fix them. $100 fixed, five working days.</p></div>
+        </div>
+        <div class="ways"><span><b>Do it yourself</b>The blueprint for this step: AI prompt, code, PDF breakdown and a one-on-one.</span><span><b>Learn with us</b>The blueprint, plus our help. The extra is worked out from how much you need.</span><span><b>Do it for you</b>We do the step. Premium work, scoped in writing.</span></div>
+        <div class="go"><a href="request.html?service=readiness-decomposition&src=capabilities-step&msg=I%20would%20like%20to%20talk%20about%20step%2001%2C%20Readiness%20Decomposition.%20Which%20way%3A%20yourself%2C%20with%20us%2C%20or%20for%20me%3F">Ask about this step</a><a href="services.html#readiness-decomposition">The full detail</a></div>
+      </div>
+    </details>
+    <details class="stp rv" id="market-and-supply-readiness">
+      <summary><span class="no">02</span><span class="tt"><b>Market and Supply Readiness</b><em>What do we need on hand, and when do we reorder?</em></span><span class="tg">Open</span></summary>
+      <div class="bd">
+        <div class="cols">
+          <div><small>Educate · what you learn</small><p>How to find the outside things you depend on (fuel, parts, goods, port capacity) and set a trigger point for each one.</p></div>
+          <div><small>Operate · what we do</small><p>We build the supply and market brief, with a trigger point for each outside input. Scoped in writing.</p></div>
+        </div>
+        <div class="ways"><span><b>Do it yourself</b>The blueprint for this step: AI prompt, code, PDF breakdown and a one-on-one.</span><span><b>Learn with us</b>The blueprint, plus our help. The extra is worked out from how much you need.</span><span><b>Do it for you</b>We do the step. Premium work, scoped in writing.</span></div>
+        <div class="go"><a href="request.html?service=market-and-supply-readiness&src=capabilities-step&msg=I%20would%20like%20to%20talk%20about%20step%2002%2C%20Market%20and%20Supply%20Readiness.%20Which%20way%3A%20yourself%2C%20with%20us%2C%20or%20for%20me%3F">Ask about this step</a><a href="services.html#market-and-supply-readiness">The full detail</a></div>
+      </div>
+    </details>
+    <div class="x-grp rv">Plan. Put every step in its place.</div>
+    <details class="stp rv" id="project-mapping">
+      <summary><span class="no">03</span><span class="tt"><b>Project Mapping</b><em>What happens in what order, and what can slip?</em></span><span class="tg">Open</span></summary>
+      <div class="bd">
+        <div class="cols">
+          <div><small>Educate · what you learn</small><p>How to put the steps in order, find the ones that cannot slip and put dates on them.</p></div>
+          <div><small>Operate · what we do</small><p>We draw the dependency map with dates and the critical path, plus action cards. Scoped in writing.</p></div>
+        </div>
+        <div class="ways"><span><b>Do it yourself</b>The blueprint for this step: AI prompt, code, PDF breakdown and a one-on-one.</span><span><b>Learn with us</b>The blueprint, plus our help. The extra is worked out from how much you need.</span><span><b>Do it for you</b>We do the step. Premium work, scoped in writing.</span></div>
+        <div class="go"><a href="request.html?service=project-mapping&src=capabilities-step&msg=I%20would%20like%20to%20talk%20about%20step%2003%2C%20Project%20Mapping.%20Which%20way%3A%20yourself%2C%20with%20us%2C%20or%20for%20me%3F">Ask about this step</a><a href="services.html#project-mapping">The full detail</a></div>
+      </div>
+    </details>
+    <details class="stp rv" id="continuity-and-communications">
+      <summary><span class="no">04</span><span class="tt"><b>Continuity and Communications Plans</b><em>Who do we call, how, when, and what if they don’t answer?</em></span><span class="tg">Open</span></summary>
+      <div class="bd">
+        <div class="cols">
+          <div><small>Educate · what you learn</small><p>How to write a call order with a backup for every person on it, and a one-page card for the field.</p></div>
+          <div><small>Operate · what we do</small><p>We write the plan and the printable field card. Scoped in writing.</p></div>
+        </div>
+        <div class="ways"><span><b>Do it yourself</b>The blueprint for this step: AI prompt, code, PDF breakdown and a one-on-one.</span><span><b>Learn with us</b>The blueprint, plus our help. The extra is worked out from how much you need.</span><span><b>Do it for you</b>We do the step. Premium work, scoped in writing.</span></div>
+        <div class="go"><a href="request.html?service=continuity-and-communications&src=capabilities-step&msg=I%20would%20like%20to%20talk%20about%20step%2004%2C%20Continuity%20and%20Communications%20Plans.%20Which%20way%3A%20yourself%2C%20with%20us%2C%20or%20for%20me%3F">Ask about this step</a><a href="services.html#continuity-and-communications">The full detail</a></div>
+      </div>
+    </details>
+    <div class="x-grp rv">Staff and present. The right people, read the right way.</div>
+    <details class="stp rv" id="talent-management">
+      <summary><span class="no">05</span><span class="tt"><b>Talent Management</b><em>Who is qualified, available and covered?</em></span><span class="tg">Open</span></summary>
+      <div class="bd">
+        <div class="cols">
+          <div><small>Educate · what you learn</small><p>How to match each critical role to a qualified person and a backup, and how to cross-train.</p></div>
+          <div><small>Operate · what we do</small><p>We build the staffing plan and the roster system, with backups and cross-training. Scoped in writing.</p></div>
+        </div>
+        <div class="ways"><span><b>Do it yourself</b>The blueprint for this step: AI prompt, code, PDF breakdown and a one-on-one.</span><span><b>Learn with us</b>The blueprint, plus our help. The extra is worked out from how much you need.</span><span><b>Do it for you</b>We do the step. Premium work, scoped in writing.</span></div>
+        <div class="go"><a href="request.html?service=talent-management&src=capabilities-step&msg=I%20would%20like%20to%20talk%20about%20step%2005%2C%20Talent%20Management.%20Which%20way%3A%20yourself%2C%20with%20us%2C%20or%20for%20me%3F">Ask about this step</a><a href="services.html#talent-management">The full detail</a></div>
+      </div>
+    </details>
+    <details class="stp rv" id="brand-and-voice">
+      <summary><span class="no">06</span><span class="tt"><b>Brand and Voice</b><em>Can people understand us in one read?</em></span><span class="tg">Open</span></summary>
+      <div class="bd">
+        <div class="cols">
+          <div><small>Educate · what you learn</small><p>How to write a notice, a form or a sign so that someone in a hurry understands it in one read.</p></div>
+          <div><small>Operate · what we do</small><p>We write the brand sheet and rebuild your templates from it. Scoped in writing.</p></div>
+        </div>
+        <div class="ways"><span><b>Do it yourself</b>The blueprint for this step: AI prompt, code, PDF breakdown and a one-on-one.</span><span><b>Learn with us</b>The blueprint, plus our help. The extra is worked out from how much you need.</span><span><b>Do it for you</b>We do the step. Premium work, scoped in writing.</span></div>
+        <div class="go"><a href="request.html?service=brand-and-voice&src=capabilities-step&msg=I%20would%20like%20to%20talk%20about%20step%2006%2C%20Brand%20and%20Voice.%20Which%20way%3A%20yourself%2C%20with%20us%2C%20or%20for%20me%3F">Ask about this step</a><a href="services.html#brand-and-voice">The full detail</a></div>
+      </div>
+    </details>
+    <div class="x-grp rv">Teach. So your team can run it without us.</div>
+    <details class="stp rv" id="teaching-and-training">
+      <summary><span class="no">07</span><span class="tt"><b>Teaching and Training</b><em>Can my team read this on its own?</em></span><span class="tg">Open</span></summary>
+      <div class="bd">
+        <div class="cols">
+          <div><small>Educate · what you learn</small><p>How to hand the method over: the fundamentals on your own numbers, so the work stays fixed after we leave.</p></div>
+          <div><small>Operate · what we do</small><p>We build a course or a coaching plan: lessons, worked examples on your numbers, exercises. Or we sit beside your team while they do the real work.</p></div>
+        </div>
+        <div class="ways"><span><b>Do it yourself</b>The blueprint for this step: AI prompt, code, PDF breakdown and a one-on-one.</span><span><b>Learn with us</b>The blueprint, plus our help. The extra is worked out from how much you need.</span><span><b>Do it for you</b>We do the step. Premium work, scoped in writing.</span></div>
+        <div class="go"><a href="request.html?service=teaching-and-training&src=capabilities-step&msg=I%20would%20like%20to%20talk%20about%20step%2007%2C%20Teaching%20and%20Training.%20Which%20way%3A%20yourself%2C%20with%20us%2C%20or%20for%20me%3F">Ask about this step</a><a href="services.html#teaching-and-training">The full detail</a></div>
+      </div>
+    </details>
+    <p class="area-note rv">Step 01 is the one we recommend first. Every other step builds on it. <a href="#find">Not sure where to start? Answer three questions.</a></p>
   </section>
 
   <!-- 5b · Find your step: three questions, one answer (moved from the home page) -->
@@ -480,6 +669,9 @@ footer .co b{color:var(--ink);font-weight:500}
       <p class="rv">What people ask before they decide.</p>
     </div>
     <div class="faq rv">
+      <details><summary>What is in a blueprint?</summary><p>One blueprint covers one step. It has an AI prompt written for the step, code, a PDF breakdown explained in pictures, and a one-on-one consultation with us to get you ready to launch. The <a href="#blueprint">blueprint section</a> shows each part.</p></details>
+      <details><summary>How is Learn with us priced?</summary><p>You start from the blueprint. On top of that, the extra is worked out from how much help you need: the more steps you want us beside you on, the more it is. We put the figure in writing before you agree to anything. The planner in <a href="#ways">three ways</a> shows how heavy your help is, but it is not a price.</p></details>
+      <details><summary>Why is Do it for you always premium?</summary><p>Because we carry all of it. Trusted members of our network do each step, each step is checked before anyone is paid, and every move goes in the work log. That takes planning and checking on every step, so we scope it in writing first and treat it as premium work.</p></details>
       <details><summary>Why only $100?</summary><p>It is a first step, priced so you can try us without risk. We would rather earn the next step with a report you can use.</p></details>
       <details><summary>Who does the work?</summary><p>Land of Geb plans it. The steps are done by members of our skilled network, who claim them and are awarded them on their record. The <a href="team.html">Team page</a> shows the network.</p></details>
       <details><summary>Do you guarantee a result?</summary><p>No. We map, plan and see each step through to done or not done. We do not promise outcomes, and we will tell you plainly if this is not right for you.</p></details>
@@ -570,6 +762,39 @@ footer .co b{color:var(--ink);font-weight:500}
     const s = document.getElementById('sysdate'); if (s) s.textContent = t.full; };
   tick(); setInterval(tick, 30000);
 
+
+  // open a step when its link is followed
+  const openHash = () => { const el = document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') el.open = true; };
+  addEventListener('hashchange', openHash); openHash();
+
+  // ── How much help do you need? One tap per step: you, with us, for you ──
+  (() => {
+    const ST = [['readiness-decomposition', 'Readiness Decomposition'], ['market-and-supply-readiness', 'Market and Supply Readiness'], ['project-mapping', 'Project Mapping'], ['continuity-and-communications', 'Continuity and Communications Plans'], ['talent-management', 'Talent Management'], ['brand-and-voice', 'Brand and Voice'], ['teaching-and-training', 'Teaching and Training']];
+    const SHORT = ['Readiness', 'Supply', 'Mapping', 'Continuity', 'Talent', 'Brand', 'Teaching'];
+    const WHO = ['I do it', 'With us', 'For me'];
+    const grid = $('x-steps'); if (!grid) return;
+    const st = ST.map(() => 0);
+    grid.innerHTML = ST.map((s, i) => `<button class="x-st" type="button" data-i="${i}" data-s="0"><b>${String(i + 1).padStart(2, '0')}</b><span>${SHORT[i]}</span><i>I do it</i></button>`).join('');
+    const out = $('x-out'), lvl = $('x-lvl'), fill = $('x-fill'), go = $('x-go');
+    const paint = () => {
+      grid.querySelectorAll('.x-st').forEach((b, i) => { b.dataset.s = st[i]; b.querySelector('i').textContent = WHO[st[i]]; b.setAttribute('aria-label', `Step ${i + 1}, ${ST[i][1]}: ${['you do it', 'we do it with you', 'we do it for you'][st[i]]}. Press to change.`); });
+      const n = [0, 1, 2].map(k => st.filter(x => x === k).length), score = n[1] + 2 * n[2];
+      fill.style.width = (score / 14 * 100) + '%';
+      lvl.textContent = score === 0 ? 'No help from us' : score <= 3 ? 'Light help' : score <= 7 ? 'Medium help' : 'Heavy help';
+      let way, text;
+      if (n[0] === 7) { way = 'Do it yourself'; text = '<b>Do it yourself.</b> You take the blueprint for each step, with the AI prompt, the code, the PDF breakdown and a one-on-one consultation to get you ready to launch.'; }
+      else if (n[2] === 7) { way = 'Do it for you'; text = '<b>Do it for you.</b> We do all seven steps. This is always premium work, scoped and priced in writing before anything starts.'; }
+      else { way = 'Learn with us'; text = `<b>Learn with us.</b> You start from the blueprint, and we help on ${n[1] + n[2]} of the 7 steps.${n[2] ? ` We do ${n[2]} of them for you, and that part is premium work.` : ''} The extra is worked out from how much help you need, and we put it in writing before you agree.`; }
+      out.innerHTML = text;
+      const list = k => ST.filter((s, i) => st[i] === k).map(s => s[1]).join(', ') || 'none';
+      const msg = `From the help planner on the capabilities page. Closest way: ${way}. Help level: ${lvl.textContent}. I do it: ${list(0)}. With us: ${list(1)}. For me: ${list(2)}.`;
+      go.href = 'request.html?service=general&src=capabilities-planner&msg=' + encodeURIComponent(msg);
+    };
+    grid.addEventListener('click', e => { const b = e.target.closest('.x-st'); if (!b) return; const i = +b.dataset.i; st[i] = (st[i] + 1) % 3; paint(); });
+    document.querySelectorAll('.x-quick button').forEach(b => b.addEventListener('click', () => { st.fill(+b.dataset.all); paint(); }));
+    paint();
+  })();
+
   // ── The guide: three questions, one recommendation, and the request filled in ──
   const Q = [
     { key: 'problem', q: 'What goes wrong most?', opts: [
@@ -599,22 +824,81 @@ footer .co b{color:var(--ink);font-weight:500}
     box.innerHTML = `<h3 class="g-q">${esc(q.q)}</h3><div class="g-opts${q.opts.length === 3 ? ' three' : ''}">${q.opts.map((o, k) => `<button class="g-opt" type="button" data-k="${k}"><b>${esc(o.t)}</b><span>${esc(o.s)}</span></button>`).join('')}</div>`;
     box.querySelectorAll('.g-opt').forEach(b => b.addEventListener('click', () => { ans[i] = q.opts[+b.dataset.k]; i < 2 ? ask(i + 1) : result(); }));
   };
+  // Areas of struggle for each kind of problem. The weights are our rule of thumb (an estimate), not measured data.
+  // Each area has a base weight and a size multiplier [just me, small team, organization].
+  const AREAS = {
+    stall: [
+      { k: 'Handoffs', w: 40, m: [.6, 1, 1.4], why: 'Work moves from one person to the next with no clear moment when it is received. It sits, and nobody notices until it is late.' },
+      { k: 'Communication', w: 35, m: [.8, 1, 1.3], why: 'People assume the other person already knows. Updates live in heads, texts and side conversations, so things get asked twice or not at all.' },
+      { k: 'Ownership', w: 25, m: [1.5, 1, .9], why: 'Nobody is named as the one who finishes it. When it gets stuck, it belongs to everyone, which means no one.' }
+    ],
+    busy: [
+      { k: 'Capacity', w: 40, m: [1.3, 1, .9], why: 'One person, or a few, hold too much of it. When demand rises, there is nowhere for the extra work to go.' },
+      { k: 'Priorities', w: 35, m: [.9, 1, 1.2], why: 'Everything is urgent, so the loudest request wins and the important work waits.' },
+      { k: 'Cover', w: 25, m: [1.2, 1, .9], why: 'There is no trained backup. A sick day, a storm or a resignation stops a part of the work completely.' }
+    ],
+    order: [
+      { k: 'Sequence', w: 40, m: [.9, 1, 1.2], why: 'The steps are not written in the order they depend on each other, so people start something that is waiting on something else.' },
+      { k: 'Dates and dependencies', w: 35, m: [.7, 1, 1.4], why: 'Dates are set without checking what each one needs first, so one slip pushes everything after it.' },
+      { k: 'Scope', w: 25, m: [1, 1, 1], why: 'What counts as finished is not agreed. The project grows, and nobody can say when it is done.' }
+    ],
+    people: [
+      { k: 'Roles', w: 40, m: [.8, 1, 1.3], why: 'Nobody has written down who does what, so gaps and overlaps show up only when something goes wrong.' },
+      { k: 'Paperwork and qualifications', w: 35, m: [1, 1, 1], why: 'Licences, checks and records are missing or out of date, which can stop work that is otherwise ready.' },
+      { k: 'Coverage', w: 25, m: [1.2, 1, .9], why: 'The right people exist but not at the right hours, so some shifts or tasks are left uncovered.' }
+    ],
+    new: [
+      { k: 'Foundations', w: 40, m: [1, 1, 1], why: 'The basics are not settled before launch: who it is for, what it costs to run, and what has to be true to begin.' },
+      { k: 'Market and supply', w: 35, m: [1.1, 1, .9], why: 'Demand and the things you need to deliver (stock, tools, suppliers) are assumed instead of checked.' },
+      { k: 'First steps in order', w: 25, m: [1, 1, 1], why: 'Early work is done in whatever order it came up, and the order is what costs you time later.' }
+    ],
+    teach: [
+      { k: 'What they need to know', w: 40, m: [1, 1, 1], why: 'The process lives in one person’s head. It has never been written as steps someone else can follow.' },
+      { k: 'Practice', w: 35, m: [.8, 1, 1.3], why: 'People hear it once and are expected to do it. Skills come from doing it with someone checking.' },
+      { k: 'Checking it', w: 25, m: [1, 1, 1], why: 'There is no simple way to see whether someone can do it on their own yet.' }
+    ]
+  };
+  // turn weights into whole percentages in steps of 5 that add to 100
+  const spread = (items, sizeIdx) => {
+    const raw = items.map(a => a.w * a.m[sizeIdx]), sum = raw.reduce((x, y) => x + y, 0);
+    const exact = raw.map(r => r / sum * 20), base = exact.map(Math.floor);
+    let left = 20 - base.reduce((x, y) => x + y, 0);
+    exact.map((e, i) => [e - Math.floor(e), i]).sort((x, y) => y[0] - x[0]).slice(0, left).forEach(([, i]) => base[i]++);
+    return base.map(n => n * 5);
+  };
   const result = () => {
     head(3);
     const [p, w, z] = ans, direct = !!p.direct;
     const svc = direct ? p.direct : 'readiness-decomposition';
-    const msg = `From the guide on the capabilities page. What goes wrong most: ${p.t}. Needed by: ${w.t}. Size: ${z.v}.`;
-    const href = `request.html?service=${svc}&src=capabilities-guide&msg=${encodeURIComponent(msg)}`;
-    const timing = w.v === 'This month' ? 'You need it this month, so send the request now. We answer by email.' : w.v === 'This quarter' ? 'You have some time. Send the request when you are ready.' : 'No date yet, so no rush. Look at the example report on the home page, then ask when you are ready.';
+    const sizeIdx = z.v === 'Just me' ? 0 : z.v.startsWith('A small') ? 1 : 2;
+    const key = p.v, list = AREAS[key].map(a => a), pc = spread(list, sizeIdx);
+    const rows = list.map((a, i) => ({ k: a.k, why: a.why, pc: pc[i] })).sort((x, y) => y.pc - x.pc);
+    const top = rows[0];
+    const you = `${p.t.toLowerCase()} · ${w.t.toLowerCase()} · ${z.v.toLowerCase()}`;
+    const areaNames = rows.map(r => r.k.toLowerCase()).join(', ');
+    const msg = `From the guide on the capabilities page. What goes wrong most: ${p.t}. Needed by: ${w.t}. Size: ${z.v}. The guide estimated the first break at: ${top.k} (${top.pc} in 100).`;
+    const base = `request.html?src=capabilities-guide&msg=`;
+    const hrefRD = `request.html?service=${svc}&src=capabilities-guide&msg=${encodeURIComponent(msg)}`;
+    const hrefDeep = `request.html?service=general&src=capabilities-guide-deeper&msg=${encodeURIComponent(msg + ' I would like a deeper guide on these areas: ' + areaNames + '.')}`;
+    const timing = w.v === 'This month' ? 'You need it this month, so the cost of waiting is already running. Send a request now and we answer by email.' : w.v === 'This quarter' ? 'You have some time, which is when this is cheapest to fix. Send a request when you are ready.' : 'No date yet, so no rush. Ask when you are ready.';
+    const arrow = '<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg>';
     box.innerHTML = `<div class="g-res">
-      <p class="g-you">You told us: ${esc(p.t.toLowerCase())} · ${esc(w.t.toLowerCase())} · ${esc(z.v.toLowerCase())}.</p>
-      <h3>${direct ? 'Start with a conversation.' : 'Start with a Readiness Decomposition.'}</h3>
-      ${direct
-        ? `<p><b>${esc(p.directName)}</b> is built around your team. Tell us what they need to run, and we reply with a plan.</p>`
-        : `<p>It shows <b>where yours breaks first</b> and the <b>order to fix it</b>, in five working days, for <b>$100</b>. Every other step builds on it.</p>
-           <p>After that, the likely next step for you is <b>${esc(p.next)}</b>, scoped in writing and paid one step at a time.</p>`}
-      <p>${esc(timing)}</p>
-      <div class="g-acts"><a class="btn solid" href="${href}">${direct ? 'Ask about Teaching and Training' : 'Request my Readiness Decomposition'} <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a><button class="btn ghost" type="button" id="gAgain">Start over</button></div></div>`;
+      <p class="g-you">You told us: ${esc(you)}.</p>
+      <h3>Most likely, it breaks first at ${esc(top.k.toLowerCase())}.</h3>
+      <p class="g-lead">Our estimate is <b>${top.pc} in 100</b> that <b>${esc(top.k.toLowerCase())}</b> is where it gives way first, then ${rows.slice(1).map(r => `<b>${esc(r.k.toLowerCase())}</b> (${r.pc} in 100)`).join(' and ')}. Here is what each one usually means.</p>
+      <div class="g-areas">${rows.map((r, i) => `<div class="g-area${i === 0 ? ' top' : ''}"><div class="g-area-h"><b>${esc(r.k)}</b><span>${r.pc} in 100</span></div><div class="g-bar" role="img" aria-label="${esc(r.k)}: ${r.pc} in 100"><i data-w="${r.pc}"></i></div><p>${esc(r.why)}</p></div>`).join('')}</div>
+      <p class="g-note"><b>An estimate, not a measurement.</b> These numbers are our rule of thumb for your three answers: the kind of problem you chose, and how many people are involved. We have not tested them on a set of real businesses, so treat them as a starting guess about where to look. A Readiness Decomposition replaces the guess with a measurement of your own operation.</p>
+      <p class="g-note" style="margin-top:8px">${esc(timing)}</p>
+      <div class="g-next"><h4>Two ways to go from here. Contact us for either.</h4>
+        <div class="g-two">
+          <div class="g-card"><h5>A deeper guide</h5><p>A written walk-through of ${esc(areaNames)} for your kind of work, with questions to ask your own team. Ask for it and we tell you what it covers, and whether it costs anything, before you agree to anything.</p><a class="btn ghost" href="${hrefDeep}">Ask for the deeper guide ${arrow}</a></div>
+          ${direct
+            ? `<div class="g-card"><h5>Teaching and Training</h5><p>It is built around your team. Tell us what they need to run, and we reply with a plan, scoped in writing.</p><a class="btn solid" href="${hrefRD}">Ask about Teaching and Training ${arrow}</a></div>`
+            : `<div class="g-card"><h5>The Readiness Decomposition</h5><p>It shows <b>where yours breaks first</b> and the <b>order to fix it</b>, in five working days, for <b>$100</b>. Every other step builds on it. The likely next step for you is <b>${esc(p.next)}</b>, scoped in writing and paid one step at a time.</p><a class="btn solid" href="${hrefRD}">Request my Readiness Decomposition ${arrow}</a></div>`}
+        </div>
+      </div>
+      <div class="g-acts"><button class="btn ghost" type="button" id="gAgain">Start over</button></div></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.g-bar i').forEach(i => i.style.width = i.dataset.w + '%')));
     $('gAgain').addEventListener('click', () => { ans.length = 0; ask(0); });
   };
   back.addEventListener('click', () => { const i = ans.length >= 3 ? 2 : Math.max(0, ans.length - 1); ans.length = i; ask(i); });

@@ -28,15 +28,15 @@
 
   // ── 1 · three ways ──
   const WAYS = [
-    { h: 'Do it yourself', lead: 'Take the blueprint and work from it alone. It is written so you can read it once and start.',
-      you: 'Read the blueprint, do each step, and check your own work against its checklist.', we: 'We wrote it. We are not part of the work.',
-      get: 'The blueprint for one step: steps, roles, checklists, time and cost ranges, where it usually fails, what to do first.', good: 'People who learn by doing and want to move at their own speed.' },
-    { h: 'Learn with us', lead: 'The blueprint, plus someone who has done the work to teach it to you and your team.',
-      you: 'Do the work, with lessons on your own numbers and your own jobs.', we: 'We teach it, answer questions and look over what you did.',
-      get: 'The blueprint, lessons, worked examples on your numbers and exercises. Or a coaching plan while your team does the real work.', good: 'Teams that want to run it on their own afterward.' },
-    { h: 'Do it with us', lead: 'We carry it out with you. Trusted members of our network do each step, and each step is checked before anyone is paid.',
-      you: 'Approve each step and pay for each step as it is checked.', we: 'We plan it, our members carry it out, and someone else checks it.',
-      get: 'The finished steps, with a record of who did what and what was checked.', good: 'People who want it done, and want to see it done properly.' }
+    { h: 'Do it yourself', lead: 'You get the blueprint and work from it alone. It is written so you can read it once and start.',
+      you: 'Read the blueprint, do each step, and check your own work against its checklist.', we: 'We wrote it, and we give you one focused one-on-one to get you ready to launch.',
+      get: 'The blueprint for one step: an AI prompt, code, a PDF breakdown in pictures, and a one-on-one consultation with us.', good: 'People who learn by doing and want to move at their own speed.' },
+    { h: 'Learn with us', lead: 'The blueprint, plus someone who has done the work beside you. The extra is worked out from how much help you need.',
+      you: 'Do the work, and ask for help where you need it.', we: 'We teach it, answer questions and look over what you did.',
+      get: 'The blueprint, and our help on the parts you choose. How much help you take sets the extra, and we put it in writing first.', good: 'Teams that want to run it on their own afterward.' },
+    { h: 'Do it for you', lead: 'We do all of it. This is always premium work: trusted members of our network do each step, and each step is checked before anyone is paid.',
+      you: 'Approve each step as it is checked.', we: 'We plan it, our members carry it out, someone else checks it, and every move goes in the work log.',
+      get: 'The finished steps, with a record of who did what and what was checked.', good: 'People who want it done, and done properly.' }
   ];
   const ways = $('#ways-tabs');
   if (ways) tabs(ways, i => {
