@@ -421,41 +421,17 @@ footer{padding:44px var(--gutter) 28px;display:grid;grid-template-columns:minmax
   <section class="step" id="lesson">
     <div class="step-head">
       <div><div class="idx rv">/06 — A lesson, in a minute</div><h2 class="rv">Education is<br><span class="neon-text">the bridge.</span></h2></div>
-      <p class="rv">This is how our short lessons work: one idea, six scenes, captions you can read at your own speed. Press play, or step through with back and next.</p>
+      <p class="rv">This is how our short lessons work: one idea, nine short scenes, captions you can read at your own speed. Press play, or step through with back and next. Tap and break things as you go.</p>
     </div>
     <div class="lp rv" id="lp" role="group" aria-label="Lesson: Education is the bridge to the outcome">
-      <div class="lp-top"><span>Lesson · Education is the bridge</span><span id="lp-time" aria-live="off">0s / 50s</span></div>
+      <div class="lp-top"><span id="lp-title">Where you are</span><span id="lp-time" aria-live="off">0s / 58s</span></div>
+      <div class="lp-head swap"><strong id="lp-big">2 shores</strong><span id="lp-sub">and a gap between them</span></div>
       <div class="lp-stage" id="lp-art">
-        <svg viewBox="0 0 800 450" role="img" aria-label="Two banks with a gap between them. Planks appear to form a bridge, and a person crosses.">
-          <rect width="800" height="450" fill="#0A0A0A"/>
-          <!-- water -->
-          <g stroke="#2A878F" stroke-width="2" opacity=".5" fill="none"><path d="M250 330 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M250 360 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M250 390 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0"/></g>
-          <!-- banks -->
-          <rect x="0" y="300" width="250" height="150" fill="#1b1b1b"/><rect x="550" y="300" width="250" height="150" fill="#1b1b1b"/>
-          <rect x="0" y="296" width="250" height="6" fill="#EEF1EC"/><rect x="550" y="296" width="250" height="6" fill="#EEF1EC"/>
-          <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" fill="#9A9A9A" letter-spacing="1"><text x="20" y="344">WHAT YOU</text><text x="20" y="374">KNOW NOW</text><text x="570" y="344">THE OUTCOME</text><text x="570" y="374">YOU WANT</text></g>
-          <!-- planks -->
-          <g fill="#F3E516">
-            <rect class="plank" x="256" y="292" width="40" height="8"/><rect class="plank" x="300" y="292" width="40" height="8"/><rect class="plank" x="344" y="292" width="40" height="8"/>
-            <rect class="plank" x="388" y="292" width="40" height="8"/><rect class="plank" x="432" y="292" width="40" height="8"/><rect class="plank" x="476" y="292" width="40" height="8"/><rect class="plank" x="520" y="292" width="26" height="8"/>
-          </g>
-          <!-- scene 0, 1: the gap -->
-          <g class="sc" data-s="0,1" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#fff"><text x="372" y="250" font-size="96" fill="#F3E516">?</text></g>
-          <!-- scene 1: guesses -->
-          <g class="sc" data-s="1" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#E86553" font-size="34"><text x="285" y="190">?</text><text x="470" y="150">?</text><text x="345" y="120">?</text><text x="520" y="230">?</text></g>
-          <!-- scene 2: the blueprint -->
-          <g class="sc" data-s="2" stroke="#2A878F" stroke-width="1.5" fill="none"><rect x="285" y="90" width="230" height="130"/><path d="M285 133h230M285 176h230M362 90v130M438 90v130"/></g>
-          <g class="sc" data-s="2" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" fill="#CFCFCF" letter-spacing="1"><text x="275" y="78">STEPS · ROLES · CHECKS</text></g>
-          <!-- scene 3, 4: someone who has crossed -->
-          <g class="sc" data-s="3,4" fill="#EEF1EC"><circle cx="120" cy="244" r="14"/><rect x="108" y="260" width="24" height="36" rx="4"/></g>
-          <g class="sc" data-s="3,4" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" fill="#CFCFCF" letter-spacing="1"><text x="78" y="226">A GUIDE</text></g>
-          <!-- scene 4, 5: the other side -->
-          <g class="sc" data-s="4,5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" fill="#F3E516" letter-spacing="1"><text x="610" y="238">REPEATABLE</text><path d="M690 262l10 10 18-22" stroke="#F3E516" stroke-width="3" fill="none"/></g>
-          <!-- scene 5: your move -->
-          <g class="sc" data-s="5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" fill="#fff"><rect x="190" y="90" width="420" height="96" fill="none" stroke="#F3E516"/><text x="210" y="130">1. The outcome I want.</text><text x="210" y="168">2. The first step toward it.</text></g>
-          <!-- the person -->
-          <g id="walker" class="walker"><circle cx="170" cy="262" r="12" fill="#fff"/><rect x="160" y="276" width="20" height="20" rx="3" fill="#fff"/></g>
-        </svg>
+        <svg id="lp-svg" viewBox="0 0 1000 700" role="img" aria-label="A night river with a gap between two shores. A bridge is built across it."></svg>
+      </div>
+      <div class="lp-act" id="lp-act" hidden>
+        <div class="lp-pick" id="lp-pick" hidden></div>
+        <button class="lp-btn" type="button" id="lp-break" aria-pressed="false" hidden>Break it: remove step 4</button>
       </div>
       <div class="lp-cap" id="lp-cap" role="status" aria-live="polite"></div>
       <div class="lp-ctl">
@@ -463,6 +439,12 @@ footer{padding:44px var(--gutter) 28px;display:grid;grid-template-columns:minmax
         <button class="lp-btn main" type="button" id="lp-play" aria-label="Play the lesson">Play</button>
         <button class="lp-btn" type="button" id="lp-next" aria-label="Next scene">Next</button>
         <div class="lp-bar" id="lp-bar"></div>
+      </div>
+      <div class="lp-recap">
+        <h3>Recap</h3>
+        <div><b>Education is the bridge</b><p>It joins what you know now to the result you want.</p></div>
+        <div><b>The process is the piers</b><p>Seven steps, in order, and each one is checked.</p></div>
+        <div><b>The blueprint is what you keep</b><p>The steps, the roles and the checks, to use again.</p></div>
       </div>
     </div>
     <p class="rp-note rv">An example of the format. Each lesson is one idea, 45 to 60 seconds, with captions. Anything uncertain is marked as uncertain.</p>
@@ -601,6 +583,7 @@ footer{padding:44px var(--gutter) 28px;display:grid;grid-template-columns:minmax
 <script src="site.js"></script>
 <script src="theme.js"></script>
 <script src="edu.js"></script>
+<script src="lesson.js"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

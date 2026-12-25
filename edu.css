@@ -73,30 +73,73 @@
 /* the lesson player */
 .lp{max-width:900px;border:1px solid var(--line-dark);position:relative;background:#0A0A0A;color:#fff}
 .lp::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:4px;background:var(--neon);z-index:2}
-.lp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-dark);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-band-muted)}
-.lp-stage{position:relative;aspect-ratio:16/9;max-height:420px;width:100%;overflow:hidden;background:#0A0A0A}
+.lp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;font-size:clamp(17px,2.6vw,22px);font-weight:700;letter-spacing:0;color:#fff}
+.lp-top #lp-time{font-size:12px;font-weight:400;letter-spacing:.08em;color:var(--t-band-muted)}
+.lp-head{padding:6px 20px 0;min-height:86px;display:grid;gap:2px;align-content:start}
+.lp-head strong{font-size:clamp(30px,5.4vw,46px);line-height:1.02;font-weight:700;letter-spacing:-.01em}
+.lp-head span{font-size:clamp(14px,2.2vw,17px);font-weight:600;color:#fff}
+.lp-head.swap{animation:lpIn .5s ease both}
+@keyframes lpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lp-stage{position:relative;aspect-ratio:1000/700;width:100%;overflow:hidden;background:#0A0A0A}
 .lp-stage svg{display:block;width:100%;height:100%}
-.lp-cap{min-height:92px;padding:16px 20px 6px;font-size:clamp(14px,2.2vw,17px);line-height:1.5;color:#fff}
+.lp-stage svg *{vector-effect:non-scaling-stroke}
+.lp-stage svg text{vector-effect:none}
+.lp-stage svg{font-family:inherit;stroke-width:1.5}
+.lp-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 20px 0}
+.lp-pick{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lp-pick span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-band-muted);margin-right:4px}
+.lp-pick .lp-btn{min-width:44px;padding:0}
+.lp-pick .lp-btn[aria-pressed="true"],.lp-act .lp-btn[aria-pressed="true"]{background:#2DD4BF;border-color:#2DD4BF;color:#0A0A0A}
+.lp-cap{min-height:92px;max-width:640px;padding:14px 20px 6px;font-size:clamp(15px,2.3vw,18px);line-height:1.45;color:#fff}
 .lp-cap small{display:block;margin-bottom:4px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-band-muted)}
 .lp-ctl{display:flex;align-items:center;gap:10px;padding:10px 16px 16px;flex-wrap:wrap}
 .lp-btn{min-width:44px;min-height:44px;padding:0 14px;background:transparent;border:1px solid var(--line-dark);color:#fff;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .lp-btn:hover{background:#fff;color:#0A0A0A}
 .lp-btn.main{background:#fff;color:#0A0A0A;min-width:96px}
 .lp-btn.main:hover{background:var(--neon);color:#0A0A0A}
-.lp-bar{flex:1;display:flex;gap:6px;min-width:120px}
+.lp-bar{flex:1;display:flex;gap:6px;min-width:140px}
 .lp-bar button{flex:1;height:22px;background:transparent;border:0;padding:0;cursor:pointer;position:relative}
-.lp-bar button::after{content:'';position:absolute;left:0;right:0;top:9px;height:4px;background:var(--line-dark)}
-.lp-bar button i{position:absolute;left:0;top:9px;height:4px;width:0;background:var(--neon);z-index:1}
-.lp-bar button.done i{width:100%}
-.lp-time{font-size:12px;letter-spacing:.08em;color:var(--t-band-muted);min-width:74px;text-align:right}
+.lp-bar button::after{content:'';position:absolute;left:0;right:0;top:9px;height:4px;background:#2b2b2b}
+.lp-bar button i{position:absolute;left:0;top:9px;height:4px;width:0;background:#fff;z-index:1}
+.lp-bar button.cur i{background:#2DD4BF}
+.lp-recap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 20px 20px;border-top:1px solid var(--line-dark)}
+.lp-recap h3{grid-column:1/-1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-band-muted);font-weight:400}
+.lp-recap div{border-top:2px solid #2DD4BF;padding-top:8px}
+.lp-recap b{display:block;font-size:15px;margin-bottom:4px}
+.lp-recap p{font-size:13.5px;line-height:1.5;color:var(--t-band-text)}
+@media (max-width:700px){.lp-recap{grid-template-columns:1fr}.lp-head{min-height:78px}}
 
-/* scene art: SVG parts show or hide by scene */
-.sc{opacity:0;transition:opacity .7s ease}
-.sc.show{opacity:1}
-.plank{opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease}
-.plank.show{opacity:1;transform:none}
-.walker{transition:transform 3s ease-in-out}
-@media (prefers-reduced-motion:reduce){.sc,.plank,.walker{transition:none}}
+/* scene art: drawing parts fade in by scene; the camera is the viewBox */
+.lp-stage svg [data-s]{opacity:0;transition:opacity .6s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.lp-stage svg [data-s].on{opacity:1}
+.lp-stage svg .pier{transform:translateY(26px)}
+.lp-stage svg .pier.on{transform:none}
+.lp-stage svg .span{transform:translateY(-16px)}
+.lp-stage svg .span.on{transform:none}
+.lp-stage svg.broke .pier.on[data-i="4"]{opacity:0;transform:translateY(70px)}
+.lp-stage svg.broke #sp3.on{transform:rotate(4deg);transform-origin:437.5px 470px}
+.lp-stage svg.broke #sp4.on{transform:rotate(-4deg);transform-origin:562.5px 470px}
+.lp-stage svg #cart{transition:transform .7s ease}
+.lp-stage svg #needle{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.lp-stage svg .pier.sel>path:first-child{stroke:#2DD4BF;stroke-width:2.6}
+.lp-stage svg .num.sel circle{fill:#2DD4BF;stroke:#2DD4BF}
+.lp-stage svg .num.sel text{fill:#0A0A0A}
+.lp-stage svg .fig{transition-property:transform,opacity;transition-timing-function:ease-in-out;transition-duration:1.2s}
+.lp-stage svg .fig.walk{transition-timing-function:linear}
+.lp-stage svg .fig.walk .bob{animation:bob .55s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.lp-stage svg .lamp{animation:flick 2.4s ease-in-out infinite alternate}
+.lp-stage svg .beam{animation:flick 4s ease-in-out infinite alternate}
+@keyframes flick{from{opacity:.65}to{opacity:1}}
+.lp-stage svg .flow{animation:flow 7s ease-in-out infinite alternate}
+@keyframes flow{to{transform:translateX(-26px)}}
+.lp-stage svg .smoke{animation:smoke 4s ease-in-out infinite alternate}
+@keyframes smoke{to{transform:translate(4px,-6px);opacity:.5}}
+.lp-stage svg .qm{animation:qm 3.6s ease-in-out infinite alternate}
+@keyframes qm{to{transform:translateY(-12px)}}
+.lp-stage svg .caret{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lp-stage svg [data-s],.lp-stage svg .fig,.lp-stage svg #cart,.lp-stage svg #needle{transition:none}.lp-stage svg *{animation:none!important}.lp-head.swap{animation:none}}
 
 /* regions */
 .keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter);align-items:start}
@@ -123,3 +166,5 @@
 .dark .edu-grid,.dark .edu-grid > div{border-color:var(--line-dark)}
 .dark .edu-grid small,.dark .edu-note{color:var(--t-band-muted)}
 .dark .edu-note a{color:var(--t-band-ink)}
+
+.lp [hidden]{display:none!important}
