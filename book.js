@@ -53,6 +53,7 @@
   const S = { y: today.y, m: today.m, day: null, slot: null, task: '' };
   const q = new URLSearchParams(location.search);
   if (taskOf(q.get('task'))) S.task = q.get('task');
+  const PATHS = { education: 'Education', operation: 'Operation', collaborate: 'Collaborate' };
   const from = (q.get('from') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
 
   const sameDay = (a, b) => a && b && a.y === b.y && a.m === b.m && a.d === b.d;
@@ -117,6 +118,7 @@
   }
   function problem() {
     const em = $('bkEmail').value.trim();
+    if (!PATHS[$('bkPath').value]) return 'Choose education, operation or collaborate.';
     if (!S.task) return 'Choose what you need.';
     if (!S.day) return 'Pick a day on the calendar.';
     if (!S.slot) return 'Pick a time.';
@@ -148,7 +150,7 @@
     const t = taskOf(S.task), start = S.slot, w = wall(start);
     const when = `${fmtD(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate())}, ${fmtT(start)} to ${fmtT(start + HOURS.slot * 60000)} AST (UTC-04:00)`;
     const note = $('bkNote').value.trim();
-    const message = ['BOOKING REQUEST (no payment taken)', 'For: ' + t.full, 'Asked for: ' + when, 'Starts at: ' + new Date(start).toISOString(), note ? 'Note: ' + note : ''].filter(Boolean).join('\n');
+    const message = ['Path: ' + PATHS[$('bkPath').value], 'BOOKING REQUEST (no payment taken)', 'For: ' + t.full, 'Asked for: ' + when, 'Starts at: ' + new Date(start).toISOString(), note ? 'Note: ' + note : ''].filter(Boolean).join('\n');
     $('bkGo').disabled = true; show('bkWait');
     try {
       const res = await fetch(SB_URL + '/rest/v1/rpc/submit_prospect', {
@@ -204,6 +206,8 @@
     const i = sl.indexOf(S.slot); S.slot = sl[i < 0 ? (dir > 0 ? 0 : sl.length - 1) : Math.min(sl.length - 1, Math.max(0, i + dir))]; drawTimes(); sync();
   };
   $('bkPrevT').onclick = () => step(-1); $('bkNextT').onclick = () => step(1);
+  { const pp = (q.get('path') || '').toLowerCase(); if (PATHS[pp]) $('bkPath').value = pp; }
+  $('bkPath').onchange = sync;
   $('bkTask').onchange = e => { S.task = e.target.value; syncTask(); sync(); };
   ['bkName', 'bkEmail', 'bkNote'].forEach(id => $(id).addEventListener('input', () => { $('bkHint').className = 'bk-hint'; sync(); }));
   $('bkAgree').onchange = sync;

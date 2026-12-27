@@ -99,13 +99,13 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   <section class="bk-hero">
     <div class="idx">Request a time</div>
     <h1>Work<br>with me</h1>
-    <p class="d-lead">Pick what you need and a time that suits you. This sends me a request. Nothing is charged here. I write back by email to confirm the time, and the $50 that starts a task is paid after that.</p>
+    <p class="d-lead">Pick what you need and a time that suits you. This sends me a request with your name and an email, nothing more. Nothing is charged here. I write back by email to confirm the time, and we go over the rest on the call. We settle in crypto only (USDC), after the call.</p>
   </section>
   <p class="bk-nojs">Booking needs JavaScript. You can write to <a href="mailto:bixxville@proton.me" style="text-decoration:underline">bixxville@proton.me</a> instead.</p>
 
   <section class="bk-price" aria-label="How the price works">
-    <div class="bk-pc" style="--bk-c:#F3E516"><div class="k"><i></i>Start here</div><b>Readiness Decomposition · $100</b><p>$50 to start, $50 on delivery. Doing this first locks in your rate for the work that follows.</p></div>
-    <div class="bk-pc" style="--bk-c:#2DD4BF"><div class="k"><i></i>Then work with me</div><b>$50 up front, each task</b><p>Logistics, budgets, data, study skills, web development and roadmaps. $50 starts each one, whatever its size. We agree the rest on the call.</p></div>
+    <div class="bk-pc" style="--bk-c:#F3E516"><div class="k"><i></i>Start here</div><b>Readiness Decomposition · $100</b><p>$50 to start, $50 on delivery. Doing this first locks in your rate for the work that follows. <span class="bk-call">Schedule a call below</span> and we go over it together.</p></div>
+    <div class="bk-pc" style="--bk-c:#2DD4BF"><div class="k"><i></i>Then work with me</div><b>$50 up front, each task</b><p>Logistics, budgets, data, study skills, web development and roadmaps. $50 starts each one, whatever its size. <span class="bk-call">Schedule a call below</span>; we agree the rest on the call.</p></div>
   </section>
 
   <section class="bk-wrap" id="bkWrap">
@@ -127,6 +127,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
       <div id="bkForm">
         <h2>Request a time with Rueben</h2>
         <div class="bk-r"><span class="l">Date</span><span class="bk-val dim" id="bkDate">Pick a day on the calendar</span></div>
+        <div class="bk-r"><label for="bkPath">I want</label><div class="bk-type"><i></i><select id="bkPath"><option value="">Choose one</option><option value="education">I want education</option><option value="operation">I need operation</option><option value="collaborate">I want to collaborate</option></select></div></div>
         <div class="bk-r"><label for="bkTask">What</label><div class="bk-type"><i id="bkDot"></i><select id="bkTask"></select></div></div>
         <p class="bk-tnote" id="bkTNote" hidden></p>
         <div class="bk-r"><span class="l">Time</span>
@@ -135,13 +136,13 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
         <p class="bk-local" id="bkLocalT" hidden></p>
         <div class="bk-r"><label for="bkName">Name</label><input class="bk-in" id="bkName" autocomplete="name" maxlength="120" placeholder="Your name"></div>
         <div class="bk-r"><label for="bkEmail">Email</label><input class="bk-in" id="bkEmail" type="email" autocomplete="email" maxlength="254" placeholder="Where I reply to you"></div>
-        <div class="bk-r top"><label for="bkNote">Note</label><textarea class="bk-in" id="bkNote" maxlength="1000" placeholder="Add note"></textarea></div>
+        <div class="bk-r top" hidden><label for="bkNote">Note</label><textarea class="bk-in" id="bkNote" maxlength="1000" placeholder="Add note"></textarea></div>
         <div class="bk-due" id="bkDue"></div>
         <div class="bk-hp" aria-hidden="true"><label for="bkWeb">Leave this empty</label><input type="text" id="bkWeb" tabindex="-1" autocomplete="off"></div>
         <label class="bk-ok"><input type="checkbox" id="bkAgree"><span id="bkAgreeT">Yes, Land of Geb may reply to this request by email or phone. I can ask them to stop, or to erase my details, at any time. <a href="privacy.html" style="text-decoration:underline">Privacy note</a></span></label>
         <p class="bk-hint" id="bkHint" role="status"></p>
         <button type="button" class="bk-go" id="bkGo" disabled>Send my request</button>
-        <p class="bk-note">No payment is taken. A time is held only once I confirm it.</p>
+        <p class="bk-note">No payment is taken here. We settle in crypto (USDC) only, after the call. A time is held only once I confirm it.</p>
         <p class="bk-note">Prefer to write it out? <a href="request.html" style="text-decoration:underline">Send a written request</a> instead.</p>
       </div>
 

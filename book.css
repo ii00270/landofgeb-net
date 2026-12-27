@@ -137,3 +137,5 @@ textarea.bk-in{min-height:76px;resize:vertical;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.bk-wait i{animation:none}.bk-d{transition:none}}
 
 .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bk-pc .bk-call{font-weight:600;color:var(--ink)}
+[hidden]{display:none !important}

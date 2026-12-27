@@ -82,6 +82,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 .rq-hero .d-lead{margin-top:14px;max-width:640px;font-size:16px}
 .rq-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--gutter);padding:32px var(--gutter) 56px;align-items:start}
 .rq-form{display:grid;gap:18px;max-width:700px}
+[hidden]{display:none !important}
 .rq-g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .rq-f > label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
 .rq-f > label small{letter-spacing:.04em;text-transform:none;font-size:12px}
@@ -161,13 +162,15 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
         <div class="rq-f"><label for="rq-name">Your name</label><input type="text" id="rq-name" name="name" autocomplete="name" maxlength="120" required></div>
         <div class="rq-f"><label for="rq-email">Email</label><input type="email" id="rq-email" name="email" autocomplete="email" maxlength="254" required></div>
       </div>
-      <div class="rq-g2">
+      <div class="rq-g2" hidden>
         <div class="rq-f"><label for="rq-org">Organization <small>(optional)</small></label><input type="text" id="rq-org" name="organization" autocomplete="organization" maxlength="160"></div>
         <div class="rq-f"><label for="rq-phone">Phone <small>(optional)</small></label><input type="tel" id="rq-phone" name="phone" autocomplete="tel" maxlength="40"></div>
       </div>
-      <div class="rq-f"><label for="rq-svc">What would you like help with?</label>
+      <div class="rq-f"><label for="rq-path">I want</label>
+        <select id="rq-path" name="path" required><option value="">Choose one</option><option value="education">I want education</option><option value="operation">I need operation</option><option value="collaborate">I want to collaborate</option></select></div>
+      <div class="rq-f" hidden><label for="rq-svc">What would you like help with?</label>
         <select id="rq-svc" name="service"><option value="general">I am not sure yet</option><option value="readiness-decomposition">Readiness Decomposition</option><option value="market-and-supply-readiness">Market and Supply Readiness</option><option value="project-mapping">Project Mapping</option><option value="continuity-and-communications">Continuity and Communications Plans</option><option value="talent-management">Talent Management</option><option value="brand-and-voice">Brand and Voice</option><option value="teaching-and-training">Teaching and Training</option><option value="network">I want to work with the network (18 or older)</option></select></div>
-      <div class="rq-f"><label for="rq-msg">Tell us a little about it <small>(optional)</small></label><textarea id="rq-msg" name="message" maxlength="2000" placeholder="What you run, what keeps going wrong, and when you need it."></textarea></div>
+      <div class="rq-f" hidden><label for="rq-msg">Tell us a little about it <small>(optional)</small></label><textarea id="rq-msg" name="message" maxlength="2000" placeholder="What you run, what keeps going wrong, and when you need it."></textarea></div>
       <div class="rq-hp" aria-hidden="true"><label for="rq-web">Leave this empty</label><input type="text" id="rq-web" name="website" tabindex="-1" autocomplete="off"></div>
       <label class="rq-chk"><input type="checkbox" id="rq-ok" required><span id="rq-ok-text">Yes, Land of Geb may reply to this request by email or phone. I can ask them to stop, or to erase my details, at any time. <a href="privacy.html">Privacy note</a></span></label>
       <div class="rq-msg" id="rq-out" role="alert" aria-live="polite"></div>
@@ -178,7 +181,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
       <ol>
         <li>We read your request.</li>
         <li>We write back by email, and may ask a question or two.</li>
-        <li>If it is a fit, we agree the scope and the price with you before any work starts.</li>
+        <li>If it is a fit, we agree the scope and the price with you before any work starts. We settle in crypto only (USDC), after the call.</li>
       </ol>
       <p>Prefer email? Write to <a href="mailto:bixxville@proton.me">bixxville@proton.me</a>.</p>
     </aside>
@@ -237,7 +240,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
   const svc = q.get('service');
   if (svc && [...$('rq-svc').options].some(o => o.value === svc)) $('rq-svc').value = svc;
   const pre = (q.get('msg') || '').trim().slice(0, 600);   // the home page guide fills this in; the visitor can change it
-  if (pre && $('rq-msg') && !$('rq-msg').value) $('rq-msg').value = pre;
+  { const pp = (q.get('path') || '').toLowerCase(); if ([...$('rq-path').options].some(o => o.value === pp)) $('rq-path').value = pp; }
   const src = (q.get('src') || '').trim().slice(0, 80);
 
   const say = (msg, err) => { const o = $('rq-out'); o.textContent = msg || ''; o.classList.toggle('err', !!err); };
@@ -254,7 +257,7 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
         headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
         body: JSON.stringify({
           p_name: v('rq-name'), p_email: v('rq-email'), p_phone: v('rq-phone') || null, p_organization: v('rq-org') || null,
-          p_interest: $('rq-svc').value, p_message: v('rq-msg') || null, p_source: src || null,
+          p_interest: $('rq-svc').value, p_message: ('Path: ' + {education:'Education',operation:'Operation',collaborate:'Collaborate'}[$('rq-path').value] + (v('rq-msg') ? '\n' + v('rq-msg') : '')).slice(0, 1990), p_source: src || null,
           p_consent: $('rq-ok').checked, p_consent_text: $('rq-ok-text').textContent.trim(),
           p_website: v('rq-web') || null, p_elapsed_ms: Date.now() - t0,
         }),
