@@ -29,6 +29,18 @@
   ];
   const GROUPS = { start: ['Start here · Readiness Decomposition', '#F3E516'], work: ['Work with me · $50 to start each task', '#2DD4BF'] };
   const taskOf = id => TASKS.find(t => t.id === id);
+  // WHO CAN BE ASKED FOR. Names are the ones already on the Team page. `on: false` hides a person until they have agreed to take requests.
+  // `pending` people get a plain note: Land of Geb confirms the time and who takes the work. 'any' sends the request to whoever fits best.
+  const PEOPLE = [
+    { id: 'rueben', name: 'Rueben James', first: 'Rueben', on: true },
+    { id: 'owen', name: 'Owen Mutiganda', first: 'Owen', on: true, pending: true },
+    { id: 'gideon', name: 'Gideon Hurtault', first: 'Gideon', on: true, pending: true },
+    { id: 'michael', name: 'Michael Flemming', first: 'Michael', on: true, pending: true },
+    { id: 'george', name: 'George Armstrong Jr', first: 'George', on: true, pending: true },
+    { id: 'dennis', name: 'Dennis Riosa', first: 'Dennis', on: true, pending: true },
+    { id: 'any', name: 'Whoever fits best', first: 'Land of Geb', on: true },
+  ].filter(p => p.on);
+  const personOf = id => PEOPLE.find(p => p.id === id) || PEOPLE[0];
 
   const wall = t => new Date(t - AST);                                       // read with getUTC*: the St. Croix clock
   const inst = (y, m, d, min) => Date.UTC(y, m, d, 0, min) + AST;            // a St. Croix wall time as a real moment
@@ -50,9 +62,10 @@
   const a0 = wall(Date.now());
   const today = { y: a0.getUTCFullYear(), m: a0.getUTCMonth(), d: a0.getUTCDate() };
   const lastD = wall(Date.now() + HORIZON_DAYS * 864e5);
-  const S = { y: today.y, m: today.m, day: null, slot: null, task: '' };
+  const S = { y: today.y, m: today.m, day: null, slot: null, task: '', who: PEOPLE[0].id };
   const q = new URLSearchParams(location.search);
   if (taskOf(q.get('task'))) S.task = q.get('task');
+  { const w = (q.get('with') || '').toLowerCase(); if (PEOPLE.some(p => p.id === w)) S.who = w; }
   const PATHS = { education: 'Education', operation: 'Operation', collaborate: 'Collaborate' };
   const from = (q.get('from') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
 
@@ -82,6 +95,16 @@
   }
 
   // ── the request card ──
+  function drawWho() {
+    $('bkWith').innerHTML = PEOPLE.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    $('bkWith').value = S.who;
+    const p = personOf(S.who);
+    $('bkTitle').textContent = 'Request a time with ' + p.first;
+    $('bkWithDot').style.background = p.id === 'any' ? '#F3E516' : '#2DD4BF';
+    const n = $('bkWNote');
+    n.textContent = p.pending ? p.first + ' is a pending operator. Land of Geb confirms the time, and who takes the work.' : p.id === 'any' ? 'Land of Geb picks the person who fits what you need, and says who in the reply.' : '';
+    n.hidden = !n.textContent;
+  }
   function drawTask() {
     let html = '<option value="">Choose what you need</option>';
     for (const g of Object.keys(GROUPS)) html += `<optgroup label="${esc(GROUPS[g][0])}">${TASKS.filter(t => t.group === g).map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join('')}</optgroup>`;
@@ -94,8 +117,8 @@
     $('bkTNote').textContent = t && t.note ? t.note : '';
     $('bkTNote').hidden = !(t && t.note);
     const due = $('bkDue');
-    if (!t || t.group === 'work') due.innerHTML = '<div class="row"><span>Charged now</span><b>$0</b></div><small>$50 up front starts each task, whatever its size. You pay it after I confirm the time, and we agree the rest on the call.</small>';
-    else due.innerHTML = '<div class="row"><span>Charged now</span><b>$0</b></div><small>Readiness Decomposition is $100: $50 to start, once I confirm the time, and $50 on delivery. Starting here locks in your rate for the work after.</small>';
+    if (!t || t.group === 'work') due.innerHTML = '<div class="row"><span>Charged now</span><b>$0</b></div><small>$50 up front starts each task, whatever its size. You pay it after the time is confirmed, and we agree the rest on the call.</small>';
+    else due.innerHTML = '<div class="row"><span>Charged now</span><b>$0</b></div><small>Readiness Decomposition is $100: $50 to start, once the time is confirmed, and $50 on delivery. Starting here locks in your rate for the work after.</small>';
   }
   function drawTimes() {
     const box = $('bkTimes'), dayEl = $('bkDate');
@@ -147,10 +170,10 @@
   async function send() {
     const p = problem(); if (p) { $('bkHint').textContent = p; return; }
     if (!slotsFor(S.day.y, S.day.m, S.day.d).includes(S.slot)) { fail('That time has passed. Please pick another.'); S.slot = null; drawCal(); drawTimes(); sync(); return; }
-    const t = taskOf(S.task), start = S.slot, w = wall(start);
+    const t = taskOf(S.task), start = S.slot, w = wall(start), who = personOf(S.who);
     const when = `${fmtD(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate())}, ${fmtT(start)} to ${fmtT(start + HOURS.slot * 60000)} AST (UTC-04:00)`;
     const note = $('bkNote').value.trim();
-    const message = ['Path: ' + PATHS[$('bkPath').value], 'BOOKING REQUEST (no payment taken)', 'For: ' + t.full, 'Asked for: ' + when, 'Starts at: ' + new Date(start).toISOString(), note ? 'Note: ' + note : ''].filter(Boolean).join('\n');
+    const message = ['Path: ' + PATHS[$('bkPath').value], 'BOOKING REQUEST (no payment taken)', 'For: ' + t.full, 'With: ' + who.name + (S.who === 'any' ? '' : ' (chosen by the visitor)'), 'Asked for: ' + when, 'Starts at: ' + new Date(start).toISOString(), note ? 'Note: ' + note : ''].filter(Boolean).join('\n');
     $('bkGo').disabled = true; show('bkWait');
     try {
       const res = await fetch(SB_URL + '/rest/v1/rpc/submit_prospect', {
@@ -169,20 +192,21 @@
         fail(body && body.code === 'P0001' && body.message ? body.message : 'Something went wrong on our side. Please email bixxville@proton.me instead.');
         return;
       }
-      done(t, start, w);
+      done(t, start, w, who);
     } catch (x) {
       fail('We could not reach the server. Check your connection, or email bixxville@proton.me instead.');
     }
   }
-  function done(t, start, w) {
+  function done(t, start, w, who) {
     const off = new Date().getTimezoneOffset() !== 240;
     $('bkSum').innerHTML = [
+      ['With', esc(who.name)],
       ['What', esc(t.full)],
       ['Asked for', `${esc(fmtD(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate()))}<br>${fmtT(start)} to ${fmtT(start + HOURS.slot * 60000)} AST`],
       off ? ['Your time', esc(new Date(start).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }))] : null,
       ['Charged', '$0. Nothing has been taken.'],
     ].filter(Boolean).map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
-    $('bkSteps').innerHTML = ['This is a request, not a booking yet. The time is not held.', 'I write to you at ' + esc($('bkEmail').value.trim()) + ' to confirm it, or to suggest another time if it is taken.', 'After you agree to the time, the $50 that starts the task is paid, and we meet.']
+    $('bkSteps').innerHTML = ['This is a request, not a booking yet. The time is not held.', 'We write to you at ' + esc($('bkEmail').value.trim()) + ' to confirm it, or to suggest another time if it is taken.', 'After you agree to the time, the $50 that starts the task is paid, and we meet.']
       .map(x => `<li>${x}</li>`).join('');
     S.slot = null; drawCal(); drawTimes();
     show('bkDone'); $('bkCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -193,7 +217,7 @@
   }
 
   // ── wiring ──
-  fillSelects(); drawTask();
+  fillSelects(); drawWho(); drawTask();
   function clamp() { const i = Math.min(maxM, Math.max(minM, monthIdx(S.y, S.m))); S.y = Math.floor(i / 12); S.m = i % 12; drawCal(); }
   $('bkMonth').onchange = e => { S.m = +e.target.value; clamp(); };
   $('bkYear').onchange = e => { S.y = +e.target.value; clamp(); };
@@ -208,6 +232,7 @@
   $('bkPrevT').onclick = () => step(-1); $('bkNextT').onclick = () => step(1);
   { const pp = (q.get('path') || '').toLowerCase(); if (PATHS[pp]) $('bkPath').value = pp; }
   $('bkPath').onchange = sync;
+  $('bkWith').onchange = e => { S.who = e.target.value; drawWho(); sync(); };
   $('bkTask').onchange = e => { S.task = e.target.value; syncTask(); sync(); };
   ['bkName', 'bkEmail', 'bkNote'].forEach(id => $(id).addEventListener('input', () => { $('bkHint').className = 'bk-hint'; sync(); }));
   $('bkAgree').onchange = sync;
