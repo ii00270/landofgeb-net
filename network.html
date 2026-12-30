@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Enter the network · Land of Geb</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F2F0;--card:#fff;--surface:#FAFAF8;--ink:#0A0A0A;--soft:#1C1C1C;--faint:#5A5A5A;--line:#DCDCD8;--teal:#2A878F;--orange:#E86553;--yellow:#F3E516;--ok:#1d7a46;--bad:#b3261e;--neon:linear-gradient(90deg,#F3E516,#E86553 50%,#2A878F)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:13px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+.mono,.k,.sec,th{font-family:'IBM Plex Mono',monospace}
+h1,h2,.big,.lead{font-family:'Newsreader',Georgia,serif}
+.bar{position:sticky;top:0;z-index:9;background:#0A0A0A;color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;align-items:center}
+.bar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--neon)}
+.bar .brand{font:10px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;color:#cfcfcf;margin-right:auto}
+.bar .st{font:10px 'IBM Plex Mono';letter-spacing:.08em;color:#9fe0b4}.bar .st.bad{color:#ff9d94}
+main{max-width:860px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 70px}
+h1{font-weight:500;font-size:clamp(28px,6vw,38px);letter-spacing:-.02em;line-height:1.05;margin-top:6px;text-wrap:balance}
+.sub{font:italic 16px 'Newsreader',serif;color:var(--soft);margin-top:4px}
+.rule{height:3px;background:var(--neon);margin:14px 0}
+section{margin-bottom:26px}
+.sec{font-weight:600;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+h2{font-weight:500;font-size:22px;line-height:1.15;margin-bottom:8px}
+p{color:var(--soft);margin-bottom:6px}
+.teach{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--orange);padding:10px 14px;margin:8px 0 12px}
+.teach summary{cursor:pointer;font:600 10px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.teach p{margin-top:6px}.teach b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);padding:12px 14px}
+.k{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:10px}
+label.f{display:block;min-width:0}
+input[type=text],input[type=number],input:not([type]){font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 8px;width:100%;min-width:0}
+input:focus{outline:2px solid var(--teal);outline-offset:-1px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{font-weight:500;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;padding:4px 6px 5px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:4px 6px 4px 0;border-bottom:1px solid var(--line)}
+td.n{font:12px 'IBM Plex Mono';white-space:nowrap;text-align:right;padding-right:0}
+.add,.x{font:inherit;background:none;border:1px dashed #aaa;border-radius:3px;padding:5px 10px;margin-top:8px;cursor:pointer;color:var(--soft)}
+.x{border:0;padding:2px 6px;margin:0;color:var(--faint)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid var(--line);background:var(--card);margin-top:10px}
+.stats>div{padding:10px 12px;border-left:1px solid var(--line);border-top:1px solid var(--line);margin:-1px 0 0 -1px;min-width:0}
+.big{font-size:26px;line-height:1.1;margin-top:3px}
+.good{color:var(--ok)}.warn{color:var(--bad)}
+.tog{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:10px 14px;margin:8px 0}
+.tog input{width:auto}
+.flag{border-left:4px solid var(--bad);background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 12px;margin-bottom:8px}
+.flag.ok{border-left-color:var(--ok)}
+.flag b{display:block}
+.route{font:600 10px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-top:3px;display:block}
+.note{font-size:11px;color:var(--faint)}
+.hid{display:none!important}
+a{color:var(--teal)}
+.go{font:600 13px 'IBM Plex Sans';background:var(--ink);color:#fff;border:0;border-radius:4px;padding:11px 18px;cursor:pointer;margin-top:10px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.agree{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-top:12px}
+.agree input{margin-top:3px}
+</style></head><body>
+<div class="bar"><span class="brand">Land of Geb · Readiness Decomposition</span><span class="st" id="st"></span></div>
+<main>
+
+<div id="vLoad"><p class="note">Opening your session…</p></div>
+
+<div id="vClosed" class="hid">
+<div class="sec">Land of Geb</div><h1>This link is not open.</h1>
+<div class="rule"></div>
+<p>It may have ended, been replaced by a newer link, or been copied wrongly. Ask the person you spoke with for a new one.</p>
+</div>
+
+<div id="vWelcome" class="hid">
+<div class="sec">Land of Geb · Readiness Decomposition</div><h1>Enter the network</h1>
+<div class="sub" id="wHi"></div><div class="rule"></div>
+<p>This is a working sheet. You will put in what your job costs, who does the work, what you buy, and what a customer is worth. It tells you, in plain numbers, what to adjust before you pick up the phone to your first client.</p>
+<p><b>Your numbers are shared with <span class="who"></span> at Land of Geb while you fill this in.</b> <span class="who"></span> sees them change as you type, and uses them to teach you each step.</p>
+<p class="note">Please type business numbers only. No passwords, bank, card or ID numbers, and no one under 18 named.</p>
+<label class="agree"><input type="checkbox" id="agree"><span id="agreeT">I agree to share the numbers I type on this page with <span class="who"></span> at Land of Geb while we work through them.</span></label>
+<button class="go" id="enter" disabled>Enter the network</button>
+<p class="note" style="margin-top:14px">Planning and analysis only. Not legal, financial, tax or medical advice.</p>
+</div>
+
+<div id="vForm" class="hid">
+<div class="sec">Land of Geb · Readiness Decomposition</div>
+<h1>Start-up economics</h1>
+<div class="sub">Everything you need to be ready, before you pick up the phone to your first client.</div>
+<div class="rule"></div>
+<p class="note">Keep this page open. <span class="who"></span> sees your numbers as you type. It saves by itself.</p>
+
+<section><div class="sec">Step 1 · The job</div><h2>What you sell, and what you promised</h2>
+<details class="teach" open><summary>Learn this step</summary><p><b>A job is one order, start to finish.</b> Everything else in this sheet is counted per job, then rolled up per month. Price is what the customer pays. Duration is the number of days you told them you would take.</p><p><b>Ask yourself:</b> if a customer said yes today, could I finish by the date I promised?</p></details>
+<div class="tog"><input type="checkbox" id="dig"><label for="dig"><b>This is a digital product or service</b> <span class="note">(switches the materials table)</span></label></div>
+<div class="row">
+<label class="f"><span class="k">What you sell</span><input id="what"></label>
+<label class="f"><span class="k">Price per job ($)</span><input id="price" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="f"><span class="k">Days promised per job</span><input id="days" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="f"><span class="k">Jobs you expect per month</span><input id="jobs" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="f"><span class="k">Hours one person can give per day</span><input id="avail" type="number" min="0" step="any" inputmode="decimal"></label></div></section>
+
+<section><div class="sec">Step 2 · Labor</div><h2>Man-hours, and what they cost</h2>
+<details class="teach" open><summary>Learn this step</summary><p><b>Your time is a cost, even if you are the one doing it.</b> List every task for one job and how long it takes. We multiply the hours by an hourly rate. It starts at $15, and you can change it to what it really costs you.</p><p><b>Ask yourself:</b> which task did I forget? Delivery, setup, answering messages and cleaning up all take hours.</p></details>
+<label class="f" style="max-width:180px"><span class="k">Hourly rate ($)</span><input id="rate" type="number" min="0" step="any" inputmode="decimal"></label>
+<div class="tw"><table id="tasks"><thead><tr><th>Task</th><th>Hours per job</th><th style="text-align:right">Cost</th><th></th></tr></thead><tbody></tbody></table></div>
+<button class="add" data-add="tasks">+ Add a task</button>
+<div class="stats"><div><div class="k">Man-hours / job</div><div class="big" id="oH"></div></div><div><div class="k">Labor cost / job</div><div class="big" id="oL"></div></div><div><div class="k">Hours needed per day</div><div class="big" id="oHD"></div></div></div></section>
+
+<section><div class="sec" id="matSec">Step 3 · Materials</div><h2 id="matH">What you must buy, from where, how much</h2>
+<details class="teach" open><summary>Learn this step</summary><p id="matT"></p></details>
+<div class="tw"><table id="mats"><thead></thead><tbody></tbody></table></div>
+<button class="add" data-add="mats">+ Add a line</button>
+<div class="stats"><div><div class="k" id="oMk">Materials / job</div><div class="big" id="oM"></div></div></div></section>
+
+<section><div class="sec">Step 4 · Cost, price, margin</div><h2>COGS: what one job really costs you</h2>
+<details class="teach" open><summary>Learn this step</summary><p><b>COGS is the cost of goods sold: labor plus materials for one job.</b> Price minus COGS is your gross margin. The other costs you pay every month, like rent, tools and your phone plan, are overhead. You need enough margin to cover overhead and still leave you something.</p></details>
+<div class="row" style="max-width:520px"><label class="f"><span class="k">Other monthly costs ($): rent, tools, phone</span><input id="over" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="f"><span class="k">Margin you want to keep (%)</span><input id="tm" type="number" min="0" max="95" step="any" inputmode="decimal"></label></div>
+<div class="stats" id="s4"></div></section>
+
+<section><div class="sec">Step 5 · Customers</div><h2>CAC and CLTV</h2>
+<details class="teach" open><summary>Learn this step</summary><p><b>CAC</b> is what it costs to win one new customer: marketing spend ÷ new customers. <b>CLTV</b> is what one customer is worth to you over all the time they stay: your margin per job × how many jobs a year × how many years.</p><p><b>The rule of thumb:</b> CLTV should be at least three times CAC. Below that, you pay too much to win people, or they do not stay.</p></details>
+<div class="row">
+<label class="f"><span class="k">Marketing spend / month ($)</span><input id="mkt" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="f"><span class="k">New customers / month</span><input id="newc" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="f"><span class="k">Jobs per customer per year</span><input id="jpy" type="number" min="0" step="any" inputmode="decimal"></label>
+<label class="f"><span class="k">Years a customer stays</span><input id="yrs" type="number" min="0" step="any" inputmode="decimal"></label></div>
+<div class="stats" id="s5"></div></section>
+
+<section><div class="sec">Step 6 · Taxes</div><h2>What you owe is set by your state, not by us</h2>
+<details class="teach" open><summary>Learn this step</summary><p><b>We do not calculate taxes.</b> The rules and rates depend on where you operate and how you are set up. Use your state's own site, and ask a licensed tax professional before you rely on any number.</p></details>
+<label class="f" style="max-width:260px"><span class="k">Where you operate</span><input id="state" placeholder="e.g. Pennsylvania"></label>
+<p style="margin-top:8px"><a id="taxlink" target="_blank" rel="noopener noreferrer">Find your state's business tax information</a> <span class="note">(opens the IRS list of state tax sites)</span></p></section>
+
+<section><div class="sec">Step 7 · Are you ready?</div><h2>What to adjust to get started</h2><div id="adjust"></div><h2 style="margin-top:18px">What the numbers say</h2><div id="verdict"></div>
+<p class="note">Planning and analysis only. Not legal, financial, tax or medical advice.</p></section>
+</div>
+</main>
+
+<script type="module">
+import * as E from './econ.js';
+const SB_URL = 'https://deotcopartijomfveakr.supabase.co';
+const SB_KEY = 'sb_publishable_yi4AJEt5MLMafDBgTgXnBg_1gvB4gtz';   // the public key; the database does the guarding
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TOKEN = (location.hash || '').replace(/^#/, '').trim();
+const FIELDS = ['what', 'price', 'days', 'jobs', 'avail', 'rate', 'over', 'tm', 'mkt', 'newc', 'jpy', 'yrs', 'state'];
+let S = E.blank(), withName = 'your guide', consent = '', timer = null, dirty = false, saving = false, ok = true;
+
+const show = v => ['vLoad', 'vClosed', 'vWelcome', 'vForm'].forEach(id => $(id).classList.toggle('hid', id !== v));
+const status = (t, bad) => { $('st').textContent = t; $('st').className = 'st' + (bad ? ' bad' : ''); };
+async function rpc(fn, body, keepalive) {
+  const res = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: !!keepalive,
+    headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify(body) });
+  const j = await res.json().catch(() => null);
+  if (!res.ok) { const e = new Error(j && j.code === 'P0001' && j.message ? j.message : 'We could not reach the server.'); e.code = j && j.code; throw e; }
+  return j;
+}
+document.querySelectorAll('.who').forEach(n => n.textContent = withName);
+const setWho = n => { withName = n || 'your guide'; document.querySelectorAll('.who').forEach(x => x.textContent = withName); };
+
+// ---------- save ----------
+async function save(keepalive) {
+  if (!dirty || saving || !TOKEN) return;
+  saving = true; dirty = false; status('Saving…');
+  try { await rpc('disc_save', { p_token: TOKEN, p_data: S, p_consent_text: consent || null }, keepalive); ok = true; status('Saved'); }
+  catch (e) { dirty = true; ok = false; status(e.message === 'This link is not open.' ? 'This link has ended' : 'Not saved. Retrying…', true); }
+  saving = false;
+}
+const touch = () => { dirty = true; status('…'); clearTimeout(timer); timer = setTimeout(() => save(), 1200); };
+setInterval(() => { if (dirty && !saving) save(); }, 8000);
+addEventListener('pagehide', () => { if (dirty) save(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) save(true); });
+
+// ---------- draw ----------
+const money = E.money, num = E.num;
+const A = () => S.dig ? S.digs : S.mats;
+function paintRows() {
+  $('tasks').querySelector('tbody').innerHTML = S.tasks.map((r, i) => `<tr><td><input data-t="${i}" data-c="0" value="${esc(r[0])}"></td><td><input type="number" min="0" step="any" inputmode="decimal" data-t="${i}" data-c="1" value="${esc(r[1])}" style="width:90px"></td><td class="n" data-tc="${i}"></td><td><button class="x" data-del="t${i}" aria-label="Remove">✕</button></td></tr>`).join('');
+  $('mats').querySelector('thead').innerHTML = S.dig ? '<tr><th>Tool or service</th><th>Provider</th><th>Billed</th><th>Qty</th><th>Cost each ($)</th><th style="text-align:right">Total</th><th></th></tr>' : '<tr><th>Item</th><th>Where from</th><th>Unit</th><th>Qty</th><th>Cost per unit ($)</th><th style="text-align:right">Total</th><th></th></tr>';
+  $('mats').querySelector('tbody').innerHTML = A().map((r, i) => `<tr>${[0, 1, 2].map(c => `<td><input data-m="${i}" data-c="${c}" value="${esc(r[c])}"></td>`).join('')}<td><input type="number" min="0" step="any" inputmode="decimal" data-m="${i}" data-c="3" value="${esc(r[3])}" style="width:70px"></td><td><input type="number" min="0" step="any" inputmode="decimal" data-m="${i}" data-c="4" value="${esc(r[4])}" style="width:90px"></td><td class="n" data-mc="${i}"></td><td><button class="x" data-del="m${i}" aria-label="Remove">✕</button></td></tr>`).join('');
+  $('matSec').textContent = S.dig ? 'Step 3 · Tools and delivery' : 'Step 3 · Materials';
+  $('matH').textContent = S.dig ? 'What you must pay for to deliver it' : 'What you must buy, from where, how much';
+  $('matT').innerHTML = S.dig ? '<b>A digital product has no flour, but it still has costs.</b> List the software, licences, hosting and fees it takes to deliver one job, who you buy them from, and what you pay. If a tool is billed monthly, put the share that belongs to one job.' : '<b>List every material for one job.</b> For each: the unit you buy it in (sack, case, meter), how many units one job uses, and what one unit costs. Then say where you get it. If you cannot name a source, you are not ready yet.<br><b>Ask yourself:</b> what happens to my promised date if this arrives a week late?';
+  $('oMk').textContent = S.dig ? 'Tools / job' : 'Materials / job';
+}
+const st = (k, v, c) => `<div><div class="k">${k}</div><div class="big ${c || ''}">${v}</div></div>`;
+function paint() {
+  const c = E.calc(S), rate = num(S.rate);
+  S.tasks.forEach((r, i) => { const n = document.querySelector(`[data-tc="${i}"]`); if (n) n.textContent = money(num(r[1]) * rate); });
+  A().forEach((r, i) => { const n = document.querySelector(`[data-mc="${i}"]`); if (n) n.textContent = money(num(r[3]) * num(r[4])); });
+  $('oH').textContent = c.H + ' h'; $('oL').textContent = money(c.L); $('oHD').textContent = c.hpd.toFixed(1) + ' h'; $('oM').textContent = money(c.Mt);
+  $('s4').innerHTML = st('COGS / job', money(c.cogs)) + st('Price / job', money(c.price)) + st('Gross margin / job', money(c.gm) + ' · ' + (c.gmp * 100).toFixed(0) + '%', c.gm > 0 ? 'good' : 'warn') + st('Break-even jobs / month', isFinite(c.be) ? Math.ceil(c.be) : '—') + st('Monthly profit', money(c.profit), c.profit >= 0 ? 'good' : 'warn');
+  $('s5').innerHTML = st('CAC', money(c.cac)) + st('CLTV', money(c.cltv)) + st('CLTV : CAC', c.ratio ? c.ratio.toFixed(1) + ' : 1' : '—', c.ratio >= 3 ? 'good' : c.ratio ? 'warn' : '') + st('Jobs to win CAC back', c.pay ? c.pay.toFixed(1) : '—');
+  const f = E.flags(c), ad = E.adjust(c);
+  $('adjust').innerHTML = (ad.length ? `<div class="flag"><b>Not ready yet: ${ad.length} ${ad.length > 1 ? 'things' : 'thing'} to change before you start</b></div>` : '<div class="flag ok"><b>Ready to begin</b>Nothing needs to change. Your numbers cover your costs, your date and your customers.</div>')
+    + ad.map((x, i) => `<div class="card" style="margin-bottom:8px"><span class="k">${i + 1} · ${esc(x.w)}</span><div style="font-weight:600;margin:2px 0">${esc(x.n)}</div><p style="margin:0">${esc(x.t)}</p>${x.r ? `<span class="route">Support to line up: ${esc(x.r)}</span>` : ''}</div>`).join('');
+  $('verdict').innerHTML = f.map(x => `<div class="flag ${x[3] ? 'ok' : ''}"><b>${esc(x[0])}</b>${esc(x[1])}${x[2] ? `<span class="route">Support to line up: ${esc(x[2])}</span>` : ''}</div>`).join('');
+  $('taxlink').href = E.TAX_LINK;
+}
+function fill() { for (const k of FIELDS) $(k).value = S[k]; $('dig').checked = S.dig; paintRows(); paint(); }
+
+document.addEventListener('input', e => {
+  const t = e.target; if (!$('vForm') || $('vForm').classList.contains('hid')) return;
+  if (t.dataset.t !== undefined) S.tasks[+t.dataset.t][+t.dataset.c] = t.value;
+  else if (t.dataset.m !== undefined) A()[+t.dataset.m][+t.dataset.c] = t.value;
+  else if (FIELDS.includes(t.id)) S[t.id] = t.value;
+  else return;
+  paint(); touch();
+});
+document.addEventListener('change', e => { if (e.target.id === 'dig') { S.dig = e.target.checked; paintRows(); paint(); touch(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.add === 'tasks') { if (S.tasks.length < 60) S.tasks.push(['', '']); paintRows(); paint(); touch(); }
+  if (b.dataset.add === 'mats') { if (A().length < 60) A().push(['', '', '', '', '']); paintRows(); paint(); touch(); }
+  if (b.dataset.del) { const arr = b.dataset.del[0] === 't' ? S.tasks : A(); arr.splice(+b.dataset.del.slice(1), 1); if (!arr.length) arr.push(b.dataset.del[0] === 't' ? ['', ''] : ['', '', '', '', '']); paintRows(); paint(); touch(); }
+});
+
+// ---------- the welcome step ----------
+$('agree').addEventListener('change', () => { $('enter').disabled = !$('agree').checked; });
+$('enter').addEventListener('click', async () => {
+  consent = $('agreeT').textContent.trim() + ' (agreed ' + new Date().toISOString().slice(0, 10) + ')';
+  $('enter').disabled = true; dirty = true; await save();
+  if (ok) { show('vForm'); fill(); } else { $('enter').disabled = false; }
+});
+
+// ---------- open ----------
+(async () => {
+  if (!/^[0-9a-f]{48}$/.test(TOKEN)) return show('vClosed');
+  try {
+    const r = await rpc('disc_open', { p_token: TOKEN });
+    setWho(r.with); $('wHi').textContent = 'Hello ' + (r.client || '') + '.';
+    S = E.clean(r.data);
+    if (r.consented) { consent = ''; show('vForm'); fill(); status('Saved'); } else show('vWelcome');
+  } catch (e) { show('vClosed'); }
+})();
+</script></body></html>
