@@ -32,13 +32,14 @@
   // WHO CAN BE ASKED FOR. Names are the ones already on the Team page. `on: false` hides a person until they have agreed to take requests.
   // `pending` people get a plain note: Land of Geb confirms the time and who takes the work. 'any' sends the request to whoever fits best.
   const PEOPLE = [
-    { id: 'rueben', name: 'Rueben James', first: 'Rueben', on: true },
+    { id: 'any', name: 'Whoever fits best', first: 'Land of Geb', on: true },
+    // Rueben James is the Operator on Call (Amendment XII, draft): the front door, not someone to choose.
+    { id: 'rueben', name: 'Rueben James', first: 'Rueben', on: false },
     { id: 'owen', name: 'Owen Mutiganda', first: 'Owen', on: true, pending: true },
     { id: 'gideon', name: 'Gideon Hurtault', first: 'Gideon', on: true, pending: true },
     { id: 'michael', name: 'Michael Flemming', first: 'Michael', on: true, pending: true },
     { id: 'george', name: 'George Armstrong Jr', first: 'George', on: true, pending: true },
     { id: 'dennis', name: 'Dennis Riosa', first: 'Dennis', on: true, pending: true },
-    { id: 'any', name: 'Whoever fits best', first: 'Land of Geb', on: true },
   ].filter(p => p.on);
   const personOf = id => PEOPLE.find(p => p.id === id) || PEOPLE[0];
 
