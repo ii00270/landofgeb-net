@@ -14,7 +14,7 @@
   const HORIZON_DAYS = 60;
   // WHEN REQUESTS ARE OPEN. Edit here to change the calendar: days 0=Sun..6=Sat, from/to in St. Croix hours, slot in minutes,
   // notice in hours (nothing sooner than this), off = whole dates that are closed ('2026-12-25').
-  const HOURS = { days: [1, 2, 3, 4, 5], from: 10, to: 16, slot: 30, notice: 24, off: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'] };
+  const HOURS = { days: [0, 1, 2, 3, 4, 5, 6], from: 7, to: 19, slot: 30, notice: 24, off: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'] };
 
   const TASKS = [
     { id: 'rd-stock', group: 'start', title: 'Stock trading', full: 'Readiness Decomposition: Stock trading', interest: 'readiness-decomposition', note: 'Education only. No trade picks, and I never handle your money.' },

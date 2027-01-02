@@ -238,6 +238,112 @@ footer .co b{color:var(--ink);font-weight:500}
   .strip small{font-size:0}
   .strip small b{font-size:11px}
 }
+
+/* The team, merged in from the old Team page */
+#team{--display:var(--t-font-display);--pink:var(--t-pink);--faint:var(--t-faint);--yellow:var(--t-yellow);--orange:var(--t-orange)}
+#team .tm{max-width:none;margin:0;padding:6px 0 8px;font-family:var(--mono);font-size:15px;font-weight:400;line-height:1.65}
+#team .tm-note{margin-top:20px}
+#team .tm-fo{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){#team .tm-fo{grid-template-columns:1fr}}
+.tm{max-width:1080px;margin:0 auto;padding:10px var(--gutter) 64px}
+.tm-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.tm-tools .lb-filter{margin:0}
+.tm-find{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--t-line-strong);border-radius:999px;padding:0 14px;min-height:30px;min-width:200px}
+.tm-find input{all:unset;flex:1;min-width:0;font:400 12px var(--mono);color:var(--ink)}
+.tm-find input::placeholder{color:var(--soft)}
+.tm-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.tm-sum div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}
+.tm-sum b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1;color:var(--ink)}
+.tm-sum span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.tm-sec{margin:20px 0 0}
+.tm-sec h2{display:flex;align-items:baseline;gap:10px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 6px;padding:0 6px}
+.tm-sec h2 b{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.02em;color:var(--ink)}
+.tm-sec h2 span{margin-left:auto;letter-spacing:.06em;text-transform:none}
+.tm-row{display:grid;grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr) 62px;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:6px;min-height:52px;font-size:12.5px}
+.tm-row[hidden]{display:none}
+.tm-row:hover{border-color:var(--t-line-strong);background:linear-gradient(90deg,rgba(243,229,22,.07),rgba(232,101,83,.05) 50%,rgba(42,135,143,.06)),var(--card)}
+.tm-rk{font-family:var(--display);font-size:18px;color:var(--soft)}
+.tm-who{display:flex;gap:10px;align-items:center;min-width:0}
+.tm-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 11px var(--mono);letter-spacing:.04em;color:var(--ink);background:var(--card);border:1.5px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--neon);background-origin:border-box;background-clip:padding-box,border-box}
+.tm-nm{min-width:0}
+.tm-nm b{display:block;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-nm small{display:block;font-size:11px;color:var(--soft)}
+.tm-lv{min-width:0}
+.tm-lv span{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tm-lv span em{font-style:normal;color:var(--ink)}
+.tm-bar{height:5px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}
+.tm-bar i{display:block;height:100%;border-radius:5px;background:var(--neon);width:var(--p,0%)}
+.tm-fg{text-align:right;font-family:var(--display);font-size:18px;color:var(--ink);line-height:1}
+.tm-fg small{display:block;font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:3px}
+.tm-row .lb-w{justify-content:flex-end}
+.tm-chip{justify-self:start;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border:1px dashed var(--t-line-strong);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tm-chip.ex{border-style:solid;color:var(--ink);border-color:var(--ink)}
+.tm-lay{border-left:2px solid transparent;border-image:var(--neon) 1;padding-left:12px;margin-left:6px}
+.tm-row .lb-w{grid-column:2 / -1;justify-content:flex-start;font-size:11.5px}
+.tm-row.open{border-style:dashed;background:transparent;grid-template-columns:30px minmax(0,1fr)}
+.tm-row.open .tm-av{border:1px dashed var(--t-line-strong);background:none;color:var(--soft)}
+.tm-row.open p{font-size:12px;color:var(--soft)}
+.tm-row.open p b{color:var(--ink);font-weight:600}
+.tm-prof{grid-column:1 / -1;min-width:0}
+.tm-prof summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--t-line-strong);color:var(--ink);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tm-prof summary::-webkit-details-marker{display:none}
+.tm-prof summary::after{content:'+';font-size:14px;letter-spacing:0}
+.tm-prof[open] summary::after{content:'\2212'}
+.tm-prof summary:hover,.tm-prof[open] summary{border-color:#2DD4BF;background:rgba(45,212,191,.08)}
+.tm-prof summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.tm-about{margin:12px 2px;font-size:13px;line-height:1.6;color:var(--body);max-width:620px}
+.tm-svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:4px}
+.tm-svc{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.tm-svc h3{margin:0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.tm-svc p{margin:0;font-size:12.5px;line-height:1.55;color:var(--soft);flex:1}
+.tm-svc ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.55;color:var(--soft);flex:1}
+.tm-svc li{margin:0}
+.tm-req{align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:999px;background:#2DD4BF;color:#131211;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+:root[data-theme="light"] .tm-req{background:#0F766E;color:#FFFFFF}
+.tm-note{margin-top:20px;font-size:11.5px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.tm-note i{width:7px;height:7px;border-radius:50%;background:var(--t-faint);flex:none}
+.tm-none{display:none;margin:18px 6px;font-size:13px;color:var(--soft)}
+@media (max-width:760px){
+  .tm-svcs{grid-template-columns:1fr}
+  .tm-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tm-find{margin-left:0;width:100%}
+  .tm-row{grid-template-columns:26px minmax(0,1fr) auto;row-gap:8px}
+  .tm-chip{grid-column:3;grid-row:1}
+  .tm-fg{display:none}
+  .tm-row{row-gap:4px}
+  .tm-row .lb-w{grid-column:2 / 4}
+  .tm-lay{margin-left:0;padding-left:10px}
+}
+
+/* leaderboard rows open into a breakdown: rank, hours, skills, what they study */
+.tm-mem{display:block;padding:0;overflow:hidden}
+.tm-mem summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr) 62px 22px;gap:12px;align-items:center;padding:9px 12px;min-height:52px}
+.tm-mem summary::-webkit-details-marker{display:none}
+.tm-mem summary:focus-visible{outline:2px solid var(--pink);outline-offset:-2px;border-radius:12px}
+.tm-mem .tm-car{width:10px;height:10px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:rotate(45deg);transition:transform .25s;justify-self:end;margin-bottom:3px}
+.tm-mem[open] .tm-car{transform:rotate(-135deg);margin-bottom:-3px}
+.tm-mem[open]{border-color:var(--t-line-strong)}
+.tm-bd{border-top:1px solid var(--line);padding:14px 14px 16px;display:grid;gap:14px}
+.tm-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm-st div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg,transparent)}
+.tm-st b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.05;color:var(--ink)}
+.tm-st b small{font-family:var(--mono);font-size:11px;color:var(--soft);letter-spacing:.04em}
+.tm-st span{display:block;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.tm-st em{display:block;font-style:normal;font-size:11.5px;color:var(--soft);margin-top:2px}
+.tm-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tm-cols h4{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.tm-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tm-tags span{border:1px solid var(--t-line-strong);border-radius:999px;padding:4px 11px;font-size:12px;line-height:1.4;color:var(--ink)}
+.tm-tags .no{border-style:dashed;border-color:var(--line);color:var(--soft)}
+.tm-pay{font-size:11.5px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tm-pay button,.tm-pay a{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--t-line-strong);border-radius:999px;padding:3px 10px;cursor:pointer;min-height:26px;display:inline-flex;align-items:center}
+@media (max-width:700px){
+  .tm-mem summary{grid-template-columns:26px minmax(0,1fr) auto 18px;row-gap:4px}
+  .tm-mem summary .tm-chip{grid-column:3;grid-row:1}
+  .tm-mem summary .tm-fg{display:none}
+  .tm-st,.tm-cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.tm-mem .tm-car{transition:none}}
 </style>
 <style id="cap2">
 /* Educate and operate, three ways, the blueprint, the seven steps. Thin lines: solid is checked, dashed is assumed. */
@@ -384,7 +490,7 @@ footer .co b{color:var(--ink);font-weight:500}
       <div><span class="lbl">All of it</span><span><a href="#full">Full list ↓</a></span></div>
     </div>
     <nav class="jump rv" aria-label="On this page">
-      <a href="#two">Educate and operate</a><a href="#blueprint">The blueprint</a><a href="#ways">Each way adds one thing</a><a href="#how">How a move gets done</a><a href="#steps">The seven steps</a><a href="#find">Find your step</a><a href="#questions">Questions</a><a href="#full">Full list</a>
+      <a href="#two">Educate and operate</a><a href="#blueprint">The blueprint</a><a href="#ways">Each way adds one thing</a><a href="#how">How a move gets done</a><a href="#steps">The seven steps</a><a href="#find">Find your step</a><a href="#questions">Questions</a><a href="#full">Full list</a><a href="#team">The team</a>
     </nav>
   </section>
 
@@ -678,7 +784,7 @@ footer .co b{color:var(--ink);font-weight:500}
       <details><summary>How is Learn with us priced?</summary><p>You start from the blueprint. On top of that, the extra is worked out from how much help you need: the more steps you want us beside you on, the more it is. We put the figure in writing before you agree to anything. The planner in <a href="#ways">three ways</a> shows how heavy your help is, but it is not a price.</p></details>
       <details><summary>Why is Do it for you always premium?</summary><p>Because we carry all of it. Trusted members of our network do each step, each step is checked before anyone is paid, and every move goes in the work log. That takes planning and checking on every step, so we scope it in writing first and treat it as premium work.</p></details>
       <details><summary>Why only $100?</summary><p>It is a first step, priced so you can try us without risk. We would rather earn the next step with a report you can use.</p></details>
-      <details><summary>Who does the work?</summary><p>Land of Geb plans it. The steps are done by members of our skilled network, who claim them and are awarded them on their record. The <a href="team.html">Team page</a> shows the network.</p></details>
+      <details><summary>Who does the work?</summary><p>Land of Geb plans it. The steps are done by members of our skilled network, who claim them and are awarded them on their record. The <a href="#team">team</a> shows the network.</p></details>
       <details><summary>Do you guarantee a result?</summary><p>No. We map, plan and see each step through to done or not done. We do not promise outcomes, and we will tell you plainly if this is not right for you.</p></details>
       <details><summary>Do you do licensed work?</summary><p>No legal, medical, electrical or other work that needs a licence. We tell you so, and point you to someone who holds one. And if you are in an emergency right now, call for help first.</p></details>
       <details><summary>How do I work with Land of Geb?</summary><p>Send a request and choose “work with the network” (18 or older). We send you your own invite, and you start with steps that fit your record.</p></details>
@@ -705,6 +811,51 @@ footer .co b{color:var(--ink);font-weight:500}
     </div>
   </section>
 
+  <!-- 6b · The team (was its own page) -->
+  <section class="area wrap" id="team">
+    <div class="area-head">
+      <h2 class="rv">The team.</h2>
+      <p class="rv">The people who carry out the seven steps, ranked across the network. Open a row to see their rank, their hours of work, their skills and what they study. Updated as members join.</p>
+    </div>
+<div class="tm" id="tm">
+    <div class="tm-tools">
+      <div class="lb-filter" role="group" aria-label="Show">
+        <button class="lb-pill" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="lb-pill" type="button" data-f="member" aria-pressed="false">Members</button>
+        <button class="lb-pill" type="button" data-f="client" aria-pressed="false">Clients</button>
+      </div>
+      <label class="tm-find"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="5" cy="5" r="3.6"/><path d="m8 8 3 3"/></svg><input id="tmq" type="search" placeholder="Find a name or service" aria-label="Find a name, region or service"></label>
+    </div>
+    <div class="tm-sum" id="tmsum" aria-label="Summary"></div>
+    <div id="tmlist"></div>
+    <div class="tm-sec" data-k="client">
+      <h2><b>Clients</b> Listed only when they agree <span>0</span></h2>
+      <div class="tm-row open"><span class="tm-av">+</span><p><b>No clients listed yet.</b> A client appears here only with their written yes; until then their work stays private.</p></div>
+    </div>
+    <p class="tm-none" id="tmnone">No one matches.</p>
+    <p class="tm-note"><i></i>Each person has one focus, the field they work in, and one operation, how they run the work. Focus areas describe what each person works in. None of it is investment advice. Everyone in the network is listed here. Rank is by level, then hours of work in the work log; people on the same level and hours share a rank. New members appear as pending operators.</p>
+  </div>
+    <script type="application/json" id="tmdata">[
+ {
+  "name": "Rueben James",
+  "focus": "Trading Financial Markets",
+  "operation": "Business Operations",
+  "region": "St. Croix, USVI",
+  "role": "Executive Operator",
+  "hours": 213,
+  "hoursNote": "Measured from work and commit times, 2 Jul to 25 Dec 2026. Work outside the computer is not counted.",
+  "skills": ["Decomposition", "Game theory", "First-principles thinking", "Second-order thinking", "Team building", "Technical analysis", "Fundamental analysis"],
+  "studying": ["Economic history", "Market psychology and mechanics", "Incentives and game theory"],
+  "teaches": ["Operations and team design", "Markets and risk (education only)"]
+ },
+ {"name": "Owen Mutiganda", "focus": "Arts And Entertainment", "operation": "Team Building", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "Gideon Hurtault", "focus": "Real Estate", "operation": "Mastering Leverage", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "Michael Flemming", "focus": "Communication", "operation": "Family Holistic And Record Keeping", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "George Armstrong Jr", "focus": "Community Engagement", "operation": "Market Research", "region": "", "role": "Pending operator", "hours": 0},
+ {"name": "Dennis Riosa", "focus": "Investing", "operation": "Behavioral Economics", "region": "", "role": "Pending operator", "hours": 0}
+]</script>
+  </section>
+
   <!-- 7 · Example work and where to go next -->
   <section class="rel" id="example">
     <div class="wrap">
@@ -713,7 +864,7 @@ footer .co b{color:var(--ink);font-weight:500}
         <a class="rv" href="buzzoff.html"><div class="rel-art bz"><span>BUZZOFF</span></div><h3>Case study</h3><small>A store in 13 days, in full</small></a>
         <a class="rv" href="#how"><div class="rel-art"><span>THE DIAL</span></div><h3>How it works</h3><small>Six stops, every move</small></a>
         <a class="rv" href="index.html#get"><div class="rel-art"><span>$100</span></div><h3>The first report</h3><small>An example, made-up numbers</small></a>
-        <a class="rv" href="team.html"><div class="rel-art"><span>MEMBERS</span></div><h3>Team</h3><small>Who carries it out</small></a>
+        <a class="rv" href="#team"><div class="rel-art"><span>MEMBERS</span></div><h3>Team</h3><small>Who carries it out</small></a>
       </div>
     </div>
   </section>
@@ -739,7 +890,6 @@ footer .co b{color:var(--ink);font-weight:500}
     <a href="index.html">Home</a>
     <a href="capabilities.html">Capabilities</a>
     <a href="about.html">About</a>
-    <a href="team.html">Team</a>
     <a href="book.html">Book a time</a>
   </div>
   <div class="f-col">
@@ -939,6 +1089,65 @@ footer .co b{color:var(--ink);font-weight:500}
     });
   });
   show(0);
+})();
+</script>
+<script>
+(() => {
+  const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const people=JSON.parse(document.getElementById('tmdata').textContent||'[]');
+  const NOREG='Region to be confirmed';
+  const regs={}; people.forEach(p=>{(regs[p.region||NOREG]=regs[p.region||NOREG]||[]).push(p)});
+  const order=Object.keys(regs).sort((x,y)=>(x===NOREG)-(y===NOREG)||x.localeCompare(y));
+  const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const pend=people.filter(p=>p.role!=='Executive Operator').length;
+  document.getElementById('tmsum').innerHTML=[[people.length,'In the network'],[pend,'Pending operators'],[order.filter(r=>r!==NOREG).length,'Regions'],[0,'Clients listed']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  // network rank: by level first, then hours of work. People with the same level and hours share a rank.
+  const LV={'Executive Operator':3,'Adjusted':2,'Operator':1};
+  const keyOf=p=>[LV[p.role]||0,p.hours||0];
+  const sorted=people.slice().sort((x,y)=>keyOf(y)[0]-keyOf(x)[0]||keyOf(y)[1]-keyOf(x)[1]);
+  const rankOf=p=>{const k=keyOf(p).join();const first=sorted.findIndex(q=>keyOf(q).join()===k);const same=sorted.filter(q=>keyOf(q).join()===k).length;return {n:first+1,tied:same-1}};
+  const tags=(a,none)=>a&&a.length?a.map(x=>`<span>${esc(x)}</span>`).join(''):`<span class="no">${none}</span>`;
+  const hrs=p=>p.hours==null?'Not synced yet':`${p.hours} h`;
+  document.getElementById('tmlist').innerHTML=order.map(r=>`<div class="tm-sec" data-k="member"><h2><b>${esc(r)}</b> ${r===NOREG?'Waiting for the member to set their region':'Operators and pending operators'} <span>${regs[r].length}</span></h2><div class="tm-lay">`+regs[r].map(p=>{const rk=rankOf(p);return `
+    <details class="tm-row tm-mem" data-n="${esc((p.name+' '+(p.region||'')+' '+(p.skills||[]).join(' ')+' '+(p.studying||[]).join(' ')+' '+(p.teaches||[]).join(' ')).toLowerCase())}">
+      <summary>
+        <span class="tm-rk">${rk.n}</span>
+        <span class="tm-who"><span class="tm-av">${esc(ini(p.name))}</span><span class="tm-nm"><b>${esc(p.name)}</b><small>${esc(p.role)}${p.region?' · '+esc(p.region):''}</small></span></span>
+        <span class="tm-chip ${p.role==='Executive Operator'?'ex':''}">${p.role==='Executive Operator'?'Operator':'Pending'}</span>
+        <span class="tm-fg">${p.hours==null?'—':p.hours}<small>Hours</small></span>
+        <span class="tm-car" aria-hidden="true"></span>
+      </summary>
+      <div class="tm-bd">
+        <div class="tm-st">
+          <div><b>${rk.n} <small>of ${people.length}</small></b><span>Rank in the network</span><em>${rk.tied?`Level ${esc(p.role)}, tied with ${rk.tied} other${rk.tied>1?'s':''}`:`Level ${esc(p.role)}`}</em></div>
+          <div><b>${p.hours==null?'—':p.hours+' <small>h</small>'}</b><span>Hours of work</span><em>${p.hoursNote?esc(p.hoursNote):(p.hours==null?'Not synced from the work log yet':'Logged in the work log')}</em></div>
+          <div><b style="font-size:19px;line-height:1.2">${esc(p.role)}</b><span>Level</span><em>${p.region?esc(p.region):'Region to be confirmed'}</em></div>
+        </div>
+        ${p.focus?`<div class="tm-cols tm-fo"><div><h4>Focus</h4><div class="tm-tags"><span>${esc(p.focus)}</span></div></div><div><h4>Operation</h4><div class="tm-tags"><span>${esc(p.operation||'')}</span></div></div></div>`:''}
+        <div class="tm-cols">
+          <div><h4>Skills</h4><div class="tm-tags">${tags(p.skills,'Not added yet')}</div></div>
+          <div><h4>Studying</h4><div class="tm-tags">${tags(p.studying,'Not added yet')}</div></div>
+          <div><h4>Teaches · two at most</h4><div class="tm-tags">${tags(p.teaches,'Not teaching yet')}</div></div>
+        </div>
+        ${p.wallet?`<div class="tm-pay"><span>USDC on Base · ${esc(p.wallet.slice(0,6)+'…'+p.wallet.slice(-4))}</span><button type="button" data-copy="${esc(p.wallet)}">Copy</button><a href="https://basescan.org/address/${esc(p.wallet)}" target="_blank" rel="noopener">BaseScan</a></div>`:''}
+      </div>
+    </details>`}).join('')+'</div></div>').join('');
+  const pills=[...document.querySelectorAll('.lb-pill')], q=document.getElementById('tmq'), none=document.getElementById('tmnone');
+  const apply=()=>{
+    const f=(pills.find(p=>p.getAttribute('aria-pressed')==='true')||{dataset:{f:'all'}}).dataset.f, t=q.value.trim().toLowerCase();
+    let shown=0;
+    document.querySelectorAll('.tm-sec').forEach(sec=>{
+      const kindOk=f==='all'||sec.dataset.k===f; let any=false;
+      sec.querySelectorAll('.tm-row').forEach(r=>{const ok=kindOk&&(!t||(r.dataset.n||'').includes(t));r.hidden=!ok;if(ok)any=true});
+      sec.hidden=!any; if(any&&sec.querySelector('.tm-row[data-n]'))shown++;
+    });
+    none.style.display=(t&&!shown)?'block':'none';
+  };
+  pills.forEach(p=>p.addEventListener('click',()=>{pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));
+  q.addEventListener('input',apply);
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+    const o=b.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=o,1400)};
+    navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy).then(done,done):done()}));
 })();
 </script>
 </body>

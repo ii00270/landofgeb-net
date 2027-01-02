@@ -17,7 +17,6 @@ window.gebTime = (d = new Date()) => {
     ['index.html', 'Home'],
     ['capabilities.html', 'Capabilities'],
     ['about.html', 'About'],
-    ['team.html', 'Team'],
     ['request.html', 'Request'],
     ['releases.html', 'Blitz'],
   ];
